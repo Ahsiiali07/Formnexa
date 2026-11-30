@@ -91,6 +91,18 @@
             </div>
         @endif
 
+        @if(($activeCategory ?? null) === 'pdf-tools')
+            <div class="rounded-2xl bg-[#f8f8f3] border border-[#dfe4df] p-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm font-bold text-[#17211b]">Quick PDF Tools:</div>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <a href="{{ route('convert.tool', 'pdf-to-powerpoint') }}" class="px-3.5 py-2 rounded-xl bg-white border border-[#dfe4df] hover:border-[#184f3a] text-[#17211b] transition">PDF to PowerPoint (PPTX) &rarr;</a>
+                    <a href="{{ route('convert.tool', 'word-to-pdf') }}" class="px-3.5 py-2 rounded-xl bg-white border border-[#dfe4df] hover:border-[#184f3a] text-[#17211b] transition">DOCX to PDF &rarr;</a>
+                    <a href="{{ route('convert.tool', 'pdf-to-word') }}" class="px-3.5 py-2 rounded-xl bg-white border border-[#dfe4df] hover:border-[#184f3a] text-[#17211b] transition">PDF to Word &rarr;</a>
+                    <a href="{{ route('convert.hub') }}" class="px-3.5 py-2 rounded-xl bg-[#184f3a] text-white hover:bg-[#123e2d] transition">All PDF Converters</a>
+                </div>
+            </div>
+        @endif
+
         {{-- Featured Hero Article --}}
         @if($featuredPost)
             <article class="rounded-[28px] bg-[#e8f7ed] border border-[#c8f3dc] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">

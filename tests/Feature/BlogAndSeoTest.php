@@ -213,22 +213,18 @@ class BlogAndSeoTest extends TestCase
 
         foreach ($slugs as $slug) {
             $post = BlogPost::where('slug', $slug)->firstOrFail();
-            $this->assertFalse($post->is_published, "Post {$slug} should start as draft");
+            $this->assertTrue($post->is_published, "Post {$slug} should be published");
             $this->assertGreaterThanOrEqual(900, str_word_count(strip_tags($post->content)), "Post {$slug} word count check");
             $this->assertLessThanOrEqual(60, strlen((string) $post->meta_title), "Post {$slug} meta_title <= 60");
             $this->assertLessThanOrEqual(155, strlen((string) $post->meta_description), "Post {$slug} meta_description <= 155");
 
-            // Guests see 404 for unpublished drafts; admin sees draft preview with full SEO schema
-            $this->get('/blog/' . $slug)->assertStatus(404);
-            $this->actingAs($admin)
-                ->get('/blog/' . $slug)
+            // Published Phase 5 cluster posts render publicly with full SEO schema
+            $this->get('/blog/' . $slug)
                 ->assertStatus(200)
-                ->assertSee('Draft Preview')
                 ->assertSee('Published ')
                 ->assertSee('Updated ')
                 ->assertSee('{"@context":"https://schema.org","@type":"BlogPosting"', false)
                 ->assertSee('{"@context":"https://schema.org","@type":"BreadcrumbList"', false);
-            auth()->logout();
         }
     }
 
@@ -368,5 +364,209 @@ class BlogAndSeoTest extends TestCase
 
         $resumeTemplates = $this->get('/resume-templates')->assertOk()->getContent();
         $this->assertStringContainsString('rel="nofollow"', $resumeTemplates);
+    }
+
+    public function test_prompt_a_pdf_to_word_redirect_kept_post_and_tool_guide_link(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+
+        $this->get('/blog/convert-pdf-to-docx-without-losing-formatting-guide')
+            ->assertStatus(301)
+            ->assertRedirect('/blog/convert-pdf-to-editable-word-without-losing-formatting');
+
+        $keptPost = $this->get('/blog/convert-pdf-to-editable-word-without-losing-formatting')
+            ->assertStatus(200)
+            ->assertSee('<title>Convert PDF to Word Without Losing Formatting (Free)</title>', false)
+            ->assertSee('<meta name="description" content="Convert a PDF to editable Word without breaking fonts, tables or layout. Free step-by-step guide plus a one-click converter.">', false)
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('/convert/pdf-to-word', false)
+            ->assertSee('/convert/word-to-pdf', false)
+            ->assertSee('/blog/word-file-to-pdf-converter-docx-free-guide', false);
+
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $keptPost->getContent()));
+
+        $this->get('/convert/pdf-to-word')
+            ->assertStatus(200)
+            ->assertSee('Read full PDF to Word formatting guide', false)
+            ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false);
+
+        $this->actingAs(User::factory()->create(['is_admin' => true]))
+            ->post('/admin/seo/sitemap')
+            ->assertRedirect('/admin?tab=seo');
+
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false)
+            ->assertDontSee('/blog/convert-pdf-to-docx-without-losing-formatting-guide', false);
+    }
+
+    public function test_prompt_b_ats_explainer_rewritten_with_faq_schema_and_inbound_link(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+
+        $atsExplainer = $this->get('/blog/what-is-an-ats-based-resume-guide')
+            ->assertStatus(200)
+            ->assertSee('<title>What Is an ATS Resume? Meaning, Full Form and Examples</title>', false)
+            ->assertSee('<meta name="description" content="ATS stands for Applicant Tracking System. Learn what an ATS resume is, how it works, and how to make yours pass. Includes examples.">', false)
+            ->assertSee('ATS means Applicant Tracking System, software employers use to collect and filter applications.', false)
+            ->assertSee('ATS Full Form in Resume:', false)
+            ->assertSee('/ats-resume-checker', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $atsExplainer->getContent()));
+
+        $this->get('/blog/convert-cv-to-ats-format-free-guide')
+            ->assertStatus(200)
+            ->assertSee('what is an ATS resume', false)
+            ->assertSee('/blog/what-is-an-ats-based-resume-guide', false);
+    }
+
+    public function test_prompt_c_and_f_seo_updates_and_housekeeping(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+
+        // Prompt C titles, descriptions, and key headings/content
+        $this->get('/convert/word-to-pdf')
+            ->assertStatus(200)
+            ->assertSee('<title>Word to PDF Converter (DOCX to PDF) Free Online</title>', false)
+            ->assertSee('<meta name="description" content="Convert Word and DOCX files to PDF online in seconds. Free, keeps your formatting. Works on desktop and mobile.">', false)
+            ->assertSee('DOCX to PDF', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/convert/pdf-to-powerpoint')
+            ->assertStatus(200)
+            ->assertSee('<title>PDF to PowerPoint Converter: PDF to PPTX Free</title>', false)
+            ->assertSee('<meta name="description" content="Convert PDF to editable PowerPoint (PPTX) online. Free and fast. Keeps text, images and layout as close as possible.">', false)
+            ->assertSee('PDF to PPT', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/blog/category/pdf-tools')
+            ->assertStatus(200)
+            ->assertSee('/convert/pdf-to-powerpoint', false);
+
+        $this->get('/work-order-generator')
+            ->assertStatus(200)
+            ->assertSee('<title>Free Work Order Generator: Create and Download PDF</title>', false)
+            ->assertSee('<meta name="description" content="Create professional work orders online. Add tasks, labour, parts and signatures, then download a PDF. Free.">', false)
+            ->assertSee('Online Work Order Generator', false)
+            ->assertSee('/timesheet-generator', false)
+            ->assertSee('/invoice-generator', false)
+            ->assertSee('/blog/weekly-timesheets-and-work-orders-contractor-guide', false)
+            ->assertSee('"@type":"FAQPage"', false);
+
+        $this->get('/blog/word-file-to-pdf-converter-docx-free-guide')
+            ->assertStatus(200)
+            ->assertSee('<title>How to Convert DOCX to PDF for Free (4 Easy Methods)</title>', false)
+            ->assertSee('/convert/word-to-pdf', false);
+
+        // Prompt F: zero duplicate titles/descriptions across config & published blog posts
+        $titles = [];
+        $descs = [];
+        foreach (config('seo-pages', []) as $k => $v) {
+            $titles[$v['title']][] = $k;
+            $descs[$v['description']][] = $k;
+        }
+        foreach (BlogPost::published()->get() as $post) {
+            $t = $post->meta_title ?: ($post->title . ' | Formnexa');
+            $d = $post->meta_description ?: \Illuminate\Support\Str::limit($post->excerpt, 155, '');
+            $titles[$t][] = $post->slug;
+            $descs[$d][] = $post->slug;
+        }
+        foreach ($titles as $title => $owners) {
+            $this->assertCount(1, $owners, "Duplicate SEO title found: {$title}");
+        }
+        foreach ($descs as $desc => $owners) {
+            $this->assertCount(1, $owners, "Duplicate SEO description found: {$desc}");
+        }
+
+        // Prompt F: robots.txt blocks /api/ and API errors emit X-Robots-Tag: noindex
+        $robotsTxt = file_get_contents(public_path('robots.txt')) ?: '';
+        $this->assertStringContainsString('Disallow: /api/', $robotsTxt);
+        $this->get('/api/invoices')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+
+        // Prompt F: every Section 6 URL is in sitemap.xml, returns 200, and emits index,follow
+        $this->actingAs(User::factory()->create(['is_admin' => true]))
+            ->post('/admin/seo/sitemap')
+            ->assertRedirect('/admin?tab=seo');
+        auth()->logout();
+        $sitemap = $this->get('/sitemap.xml')->assertStatus(200)->getContent();
+
+        foreach ([
+            '/paystub-generator',
+            '/convert/html-to-pdf',
+            '/convert/pdf-to-ats',
+            '/resignation-letter/new-job',
+            '/resignation-letter/relocation',
+            '/resignation-letter/personal-reasons',
+            '/resignation-letter/short-notice',
+            '/blog/what-is-on-a-pay-stub',
+            '/blog/paystub-vs-payslip-vs-salary-slip',
+            '/blog/salary-slip-format-pakistan-india-uae',
+            '/blog/how-to-resign-professionally-checklist',
+        ] as $path) {
+            $this->assertStringContainsString($path, $sitemap);
+            $this->get($path)
+                ->assertStatus(200)
+                ->assertSee('index,follow', false);
+        }
+    }
+
+    public function test_prompt_d_and_e_pakistan_cv_draft_support_and_trust_pages(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+
+        // Prompt D: /resume-templates/pakistan-cv + DOCX download + updated Pakistan guide
+        $pkPage = $this->get('/resume-templates/pakistan-cv')
+            ->assertStatus(200)
+            ->assertSee('<title>Free Pakistani CV Template (Word and PDF, ATS-Friendly)</title>', false)
+            ->assertSee('<meta name="description" content="Download a free CV template made for Pakistani job applications. ATS-friendly, editable, in Word and PDF.">', false)
+            ->assertSee('/resume-builder?template=pakistan-ats-cv', false)
+            ->assertSee('/resume-templates/pakistan-cv/download-docx', false)
+            ->assertSee('/blog/cv-format-for-jobs-in-pakistan-guide', false)
+            ->assertSee('"@type":"FAQPage"', false);
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $pkPage->getContent()));
+
+        $docxRes = $this->get('/resume-templates/pakistan-cv/download-docx')->assertStatus(200);
+        $this->assertStringStartsWith('PK', $docxRes->getContent());
+
+        $this->get('/resume-templates')->assertStatus(200)->assertSee('/resume-templates/pakistan-cv', false);
+        $this->get('/templates')->assertStatus(200)->assertSee('/resume-templates/pakistan-cv', false);
+
+        $this->get('/blog/cv-format-for-jobs-in-pakistan-guide')
+            ->assertStatus(200)
+            ->assertSee('<title>CV Format in Pakistan (2026): Best Layout and Template</title>', false)
+            ->assertSee('<meta name="description" content="The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.">', false)
+            ->assertSee('/resume-templates/pakistan-cv', false);
+
+        // Prompt E: 2 draft support posts + draft trust pages (/about, /how-we-handle-your-files)
+        $admin = User::factory()->create(['is_admin' => true]);
+        foreach (['how-to-convert-pdf-to-powerpoint', 'how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
+            $post = BlogPost::where('slug', $draftSlug)->firstOrFail();
+            $this->assertFalse($post->is_published);
+            $this->get('/blog/' . $draftSlug)->assertStatus(404);
+            $this->actingAs($admin)->get('/blog/' . $draftSlug)->assertStatus(200)->assertSee('Draft Preview');
+            auth()->logout();
+        }
+
+        foreach (['/about', '/how-we-handle-your-files'] as $trustPath) {
+            $res = $this->get($trustPath)
+                ->assertStatus(200)
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertSee('TODO:', false);
+            $this->assertSame(1, preg_match_all('/<h1\b/i', $res->getContent()));
+        }
+
+        $this->get('/convert/word-to-pdf')->assertStatus(200)->assertSee('/how-we-handle-your-files', false);
+        $this->get('/ats-resume-checker')->assertStatus(200)->assertSee('/how-we-handle-your-files', false);
+
+        // Sitemap includes /resume-templates/pakistan-cv and excludes drafts
+        $this->actingAs($admin)->post('/admin/seo/sitemap')->assertRedirect('/admin?tab=seo');
+        auth()->logout();
+        $this->get('/sitemap.xml')
+            ->assertStatus(200)
+            ->assertSee('/resume-templates/pakistan-cv', false)
+            ->assertDontSee('/about', false)
+            ->assertDontSee('/how-we-handle-your-files', false)
+            ->assertDontSee('how-to-convert-pdf-to-powerpoint', false);
     }
 }

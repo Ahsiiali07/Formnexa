@@ -547,8 +547,13 @@
                     ],
                 ];
             @endphp
-            <div class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm">
+            <div class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-4">
                 <x-faq :items="$faqItems" heading="Frequently Asked Questions About ATS Resume Scanning" eyebrow="ATS Help" />
+                <div class="pt-2 text-xs">
+                    <a href="{{ route('trust.files') }}" rel="nofollow" class="font-bold text-[#184f3a] hover:underline">
+                        How Formnexa handles uploaded resume files &rarr;
+                    </a>
+                </div>
             </div>
 
             {{-- 7. Next-Step CTAs & Related Tools --}}

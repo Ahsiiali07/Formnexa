@@ -32,6 +32,10 @@
                        class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-white border border-border-strong text-[#17211b] text-sm font-bold hover:border-[#17211b] transition">
                         <span>+ Start Blank ATS CV</span>
                     </a>
+                    <a href="{{ route('resume.templates.pakistan') }}"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#e8f7ed] border border-[#c8f3dc] text-[#184f3a] text-sm font-bold hover:bg-[#d4eedc] transition">
+                        <span>Pakistani CV Template (Word &amp; PDF) &rarr;</span>
+                    </a>
                 </div>
             </div>
 

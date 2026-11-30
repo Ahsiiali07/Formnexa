@@ -30,6 +30,127 @@ class ResumeController extends Controller
     }
 
     /**
+     * Dedicated Free Pakistani CV Template (Word & PDF, ATS-Friendly) Landing Page.
+     */
+    public function pakistanCv(): View
+    {
+        $template = ResumeCatalog::find('pakistan-ats-cv') ?? ResumeCatalog::templates()[0];
+
+        return view('resume.pakistan-cv', compact('template'));
+    }
+
+    /**
+     * Stream an editable 1-page Pakistani ATS CV template as Microsoft Word (.docx).
+     */
+    public function downloadPakistanCvDocx()
+    {
+        $template = ResumeCatalog::find('pakistan-ats-cv') ?? ResumeCatalog::templates()[0];
+        $content = $template['preset_content'] ?? [];
+        $personal = $content['personal'] ?? [];
+
+        $phpWord = new \PhpOffice\PhpWord\PhpWord();
+        $phpWord->setDefaultFontName('Calibri');
+        $phpWord->setDefaultFontSize(10.5);
+
+        $section = $phpWord->addSection([
+            'marginTop' => 720,
+            'marginBottom' => 720,
+            'marginLeft' => 840,
+            'marginRight' => 840,
+        ]);
+
+        $section->addText(
+            strtoupper((string) ($personal['full_name'] ?? 'ZAINAB TARIQ')),
+            ['bold' => true, 'size' => 16, 'color' => '17211B'],
+            ['spaceAfter' => 40]
+        );
+        $section->addText(
+            (string) ($personal['job_title'] ?? 'Operations & Business Analyst'),
+            ['bold' => true, 'size' => 11, 'color' => '184F3A'],
+            ['spaceAfter' => 60]
+        );
+
+        $contactParts = array_filter([
+            $personal['location'] ?? null,
+            $personal['phone'] ?? null,
+            $personal['email'] ?? null,
+            $personal['linkedin'] ?? null,
+        ]);
+        $section->addText(implode('  |  ', $contactParts), ['size' => 9.5, 'color' => '475569'], ['spaceAfter' => 160]);
+
+        $addHeading = static function (string $title) use ($section): void {
+            $section->addText(
+                $title,
+                ['bold' => true, 'size' => 11, 'color' => '184F3A'],
+                ['spaceBefore' => 120, 'spaceAfter' => 60, 'borderBottomSize' => 6, 'borderBottomColor' => 'C8F3DC']
+            );
+        };
+
+        if (!empty($content['summary'])) {
+            $addHeading('PROFESSIONAL SUMMARY');
+            $section->addText((string) $content['summary'], ['size' => 10, 'color' => '1E293B'], ['spaceAfter' => 120]);
+        }
+
+        if (!empty($content['experience'])) {
+            $addHeading('WORK EXPERIENCE');
+            foreach ($content['experience'] as $exp) {
+                $header = trim(($exp['role'] ?? '') . ' — ' . ($exp['company'] ?? ''));
+                $dates = trim(($exp['start_date'] ?? '') . ' – ' . ($exp['end_date'] ?? ''));
+                $loc = trim((string) ($exp['location'] ?? ''));
+                $meta = implode('  |  ', array_filter([$loc, $dates]));
+
+                $section->addText($header, ['bold' => true, 'size' => 10.5, 'color' => '0F172A'], ['spaceBefore' => 60, 'spaceAfter' => 20]);
+                if ($meta !== '') {
+                    $section->addText($meta, ['italic' => true, 'size' => 9.5, 'color' => '64748B'], ['spaceAfter' => 40]);
+                }
+
+                $lines = preg_split('/\r?\n/', (string) ($exp['bullets_text'] ?? '')) ?: [];
+                foreach ($lines as $line) {
+                    $clean = ltrim(trim($line), "-•* \t");
+                    if ($clean !== '') {
+                        $section->addListItem($clean, 0, ['size' => 10, 'color' => '1E293B'], null, ['spaceAfter' => 30]);
+                    }
+                }
+            }
+        }
+
+        if (!empty($content['education'])) {
+            $addHeading('EDUCATION');
+            foreach ($content['education'] as $edu) {
+                $deg = trim(($edu['degree'] ?? '') . ' — ' . ($edu['school'] ?? ''));
+                $dates = trim(($edu['start_date'] ?? '') . ' – ' . ($edu['end_date'] ?? ''));
+                $details = trim((string) ($edu['details'] ?? ''));
+                $section->addText($deg, ['bold' => true, 'size' => 10.5, 'color' => '0F172A'], ['spaceAfter' => 20]);
+                $meta = implode('  |  ', array_filter([$edu['location'] ?? null, $dates, $details]));
+                if ($meta !== '') {
+                    $section->addText($meta, ['size' => 9.5, 'color' => '475569'], ['spaceAfter' => 80]);
+                }
+            }
+        }
+
+        if (!empty($content['skills'])) {
+            $addHeading('SKILLS');
+            $section->addText(implode('  •  ', $content['skills']), ['size' => 10, 'color' => '1E293B'], ['spaceAfter' => 100]);
+        }
+
+        if (!empty($content['languages'])) {
+            $addHeading('LANGUAGES');
+            $section->addText(implode('  •  ', $content['languages']), ['size' => 10, 'color' => '1E293B'], ['spaceAfter' => 60]);
+        }
+
+        $tmpFile = tempnam(sys_get_temp_dir(), 'fx_pkcv_') . '.docx';
+        \PhpOffice\PhpWord\IOFactory::createWriter($phpWord, 'Word2007')->save($tmpFile);
+        $bytes = (string) file_get_contents($tmpFile);
+        @unlink($tmpFile);
+
+        return response($bytes, 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Disposition' => 'attachment; filename="pakistani-cv-template-ats.docx"',
+            'Cache-Control' => 'no-store, no-cache',
+        ]);
+    }
+
+    /**
      * Dedicated ATS Resume Converter Landing & Tool Page.
      */
     public function atsConverter(): View

@@ -88,6 +88,8 @@ Route::get('/templates', [InvoiceController::class, 'templates'])->name('templat
 // Resume Builder & Templates (No Login Required)
 Route::get('/resume-builder', [ResumeController::class, 'builder'])->name('resume.builder');
 Route::get('/resume-templates', [ResumeController::class, 'templates'])->name('resume.templates');
+Route::get('/resume-templates/pakistan-cv', [ResumeController::class, 'pakistanCv'])->name('resume.templates.pakistan');
+Route::get('/resume-templates/pakistan-cv/download-docx', [ResumeController::class, 'downloadPakistanCvDocx'])->name('resume.templates.pakistan.docx');
 Route::get('/ats-resume-converter', [ResumeController::class, 'atsConverter'])->name('resume.ats_converter');
 Route::get('/ats-resume-checker', [AtsCheckerController::class, 'index'])->name('resume.checker');
 Route::post('/api/resume/check', [AtsCheckerController::class, 'check'])->name('resume.checker.process');
@@ -181,6 +183,12 @@ Route::post('/contact', [ContactController::class, 'store'])->name('contact.stor
 // Legal Pages (Terms of Service & Privacy Policy)
 Route::view('/terms', 'pages.terms')->name('terms');
 Route::view('/privacy', 'pages.privacy')->name('privacy');
+
+// Draft Trust Pages (Prompt E — noindex until reviewed & published)
+Route::middleware('noindex')->group(function () {
+    Route::view('/about', 'pages.about')->name('about');
+    Route::view('/how-we-handle-your-files', 'pages.how-we-handle-your-files')->name('trust.files');
+});
 
 // PDF Conversion Suite (10 Tools: Convert TO PDF & Convert FROM PDF — No Login Required)
 Route::get('/convert', [ConverterController::class, 'hub'])->name('convert.hub');

@@ -61,8 +61,8 @@ return [
         'updated' => $d,
     ],
     'work-order-generator' => [
-        'title' => 'Free Work Order Generator: Create and Download PDF | Formnexa',
-        'description' => 'Create professional work orders online for free. Add tasks, costs and signatures, then download as PDF.',
+        'title' => 'Free Work Order Generator: Create and Download PDF',
+        'description' => 'Create professional work orders online. Add tasks, labour, parts and signatures, then download a PDF. Free.',
         'updated' => $d,
     ],
     'account-statement-generator' => [
@@ -90,6 +90,11 @@ return [
     'resume-templates' => [
         'title' => 'Free ATS Resume Templates (Word and PDF) | Formnexa',
         'description' => 'Download free ATS-friendly resume templates. Clean layouts that pass applicant tracking systems.',
+        'updated' => $d,
+    ],
+    'resume-templates/pakistan-cv' => [
+        'title' => 'Free Pakistani CV Template (Word and PDF, ATS-Friendly)',
+        'description' => 'Download a free CV template made for Pakistani job applications. ATS-friendly, editable, in Word and PDF.',
         'updated' => $d,
     ],
     'ats-resume-checker' => [
@@ -164,8 +169,8 @@ return [
         'updated' => $d,
     ],
     'convert/word-to-pdf' => [
-        'title' => 'Word File to PDF Converter – Free DOCX to PDF Online | Formnexa',
-        'description' => 'Convert Word files (.docx, .doc) to crisp, searchable PDF documents online for free. Keep exact formatting, fonts, and layout with zero watermark.',
+        'title' => 'Word to PDF Converter (DOCX to PDF) Free Online',
+        'description' => 'Convert Word and DOCX files to PDF online in seconds. Free, keeps your formatting. Works on desktop and mobile.',
         'updated' => $d,
     ],
     'convert/powerpoint-to-pdf' => [
@@ -194,8 +199,8 @@ return [
         'updated' => $d,
     ],
     'convert/pdf-to-powerpoint' => [
-        'title' => 'PDF to PowerPoint – Free PDF to PPTX Converter | Formnexa',
-        'description' => 'Turn PDF pages into editable PowerPoint slides online. Free, quick presentation converter with layout intact, zero watermark and no sign-up.',
+        'title' => 'PDF to PowerPoint Converter: PDF to PPTX Free',
+        'description' => 'Convert PDF to editable PowerPoint (PPTX) online. Free and fast. Keeps text, images and layout as close as possible.',
         'updated' => $d,
     ],
     'convert/pdf-to-excel' => [
@@ -283,6 +288,18 @@ return [
     'admin' => [
         'title' => 'Admin Dashboard | Formnexa',
         'description' => 'Manage Formnexa blogs, invoices, resumes, users, and SEO.',
+        'robots' => 'noindex,nofollow',
+        'updated' => $d,
+    ],
+    'about' => [
+        'title' => 'About Formnexa (Draft) | Formnexa',
+        'description' => 'Draft overview of Formnexa free online invoice, ATS resume, and PDF tools. Confirm operator details before publishing.',
+        'robots' => 'noindex,nofollow',
+        'updated' => $d,
+    ],
+    'how-we-handle-your-files' => [
+        'title' => 'How We Handle Your Files (Draft) | Formnexa',
+        'description' => 'Draft technical explanation of how Formnexa processes uploaded PDFs, Word documents, and resumes.',
         'robots' => 'noindex,nofollow',
         'updated' => $d,
     ],

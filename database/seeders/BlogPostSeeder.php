@@ -162,67 +162,83 @@ The moment a client pays via card, bank transfer, or cash, issue proof of settle
 MD,
             ],
             [
-                'title' => 'How to Convert PDF to Editable Word (DOCX) Without Losing Formatting',
+                'title' => 'Convert PDF to Word Without Losing Formatting (Free)',
                 'slug' => 'convert-pdf-to-editable-word-without-losing-formatting',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
-                'focus_keyword' => 'pdf to docx without losing format',
-                'meta_title' => 'Convert PDF to Editable Word Without Losing Layout | Formnexa',
-                'meta_description' => 'Learn how to convert a PDF into an editable DOCX cleanly, what preserves layout best, and how to keep tables, fonts, and margins intact for free.',
+                'focus_keyword' => 'convert pdf to docx without losing format',
+                'meta_title' => 'Convert PDF to Word Without Losing Formatting (Free)',
+                'meta_description' => 'Convert a PDF to editable Word without breaking fonts, tables or layout. Free step-by-step guide plus a one-click converter.',
                 'featured_tool_route' => 'convert.tool:pdf-to-word',
-                'featured_tool_label' => 'Open Free PDF to Word Converter',
-                'reading_time_minutes' => 5,
-                'excerpt' => 'Stop fighting broken tables and scrambled paragraphs. Discover how to convert PDF documents into editable Word (.docx) files while preserving original fonts, margins, and column layouts.',
+                'featured_tool_label' => 'Convert PDF to Word Now (Free)',
+                'reading_time_minutes' => 6,
+                'excerpt' => 'Short answer: upload your PDF, pick Editable Text for rewriting digital pages or Visual Layout for exact page appearance, and download a clean .docx file in seconds with no sign-up.',
                 'published_at' => now()->subDays(4),
                 'content' => <<<'MD'
-> ⚡ **Convert your PDF now:** Use Formnexa's free [PDF to Word Converter](/convert/pdf-to-word) to transform any PDF into an editable `.docx` document in seconds with zero watermarks and no registration required.
+**Quick answer:** To **convert PDF to DOCX without losing format** (whether you search for *pdf to docx without losing format* or *pdf to doc without losing format*), upload your file to Formnexa's free [PDF to Word Converter](/convert/pdf-to-word). Choose **Editable Text** for native Word paragraphs, headings, and lists on digital PDFs, or **Visual Layout** when keeping exact column alignment, tables, or scanned pages intact matters most—with zero watermarks and no sign-up required.
 
-Trying to edit a contract, resume, academic paper, or financial report when you only have the final PDF file is frustrating — especially if copy-pasting scrambles line breaks, misaligns margins, and strips bold headings. Converting **PDF to DOCX** properly saves hours of manual retyping.
+> [Convert PDF to Word Free &rarr;](/convert/pdf-to-word) — Supports `.pdf` files up to **25 MB**, offers dual **Editable Text** and **Visual Layout** modes, and exports a clean `.docx` ready for Microsoft Word, Google Docs, or LibreOffice.
 
 ---
 
-## Why Do Most PDF to Word Converters Break Formatting?
+## Why Formatting Breaks When Converting PDF to Word
 
-PDF and Microsoft Word (.docx) use fundamentally opposing document architectures:
+PDF and Microsoft Word (`.docx`) are built on two completely different layout models:
 
-- **PDF (Vector Coordinate Positioning):** Characters and lines are positioned on rigid 2D $(X, Y)$ coordinate points. The file format does not inherently know what a "paragraph" or "table" is—it only knows where to place visual glyphs.
-- **DOCX (Reflowable Document Flow):** Microsoft Word uses reflowable paragraphs, dynamic margins, table cells, and cascading styles. When text changes, content flows naturally to the next line or page.
+- **PDF uses fixed page coordinates:** Every character, line, and border sits at static $(X, Y)$ coordinates on a page. A standard PDF does not store "paragraphs" or "word-wrapping" rules the way Word does.
+- **DOCX uses reflowable document flow:** Microsoft Word relies on flowing paragraphs, dynamic margins, bullet lists, and style rules that shift whenever you edit a word or change a font size.
 
-A high-quality converter must perform **intelligent layout reconstruction**: identifying which text clusters form headings, calculating table rows and columns, and translating visual margins into native Word document styles.
+Copy-pasting straight out of a PDF strips structural cues, turning headings into plain lines and scrambling multi-column spacing. Using a dedicated converter handles the translation cleanly.
+
+---
+
+## Step-by-Step: How to Convert PDF to Word Without Losing Layout
+
+1. **Open the converter:** Visit Formnexa's [Free PDF to Word Converter](/convert/pdf-to-word).
+2. **Upload your PDF:** Drag and drop or browse for any `.pdf` file up to **25 MB** (no account or email address needed).
+3. **Choose the right mode for your file:**
+   - **Editable Text:** Extracts selectable text from digital PDFs into Microsoft Word headings, bullet points, and editable paragraphs (`Calibri` default styling).
+   - **Visual Layout:** Renders each page cleanly and embeds it inside `.docx` frames (up to **25 pages**) so complex layouts stay visually identical.
+4. **Download and review:** Click **Convert PDF to Word**, download your `.docx` file, and open it in Microsoft Word, Google Docs, or LibreOffice.
+
+---
+
+## Tables, Multi-Column Layouts, and Complex Designs
+
+Simple single-column letters, contracts, and CVs convert cleanly into editable Word text. Multi-column brochures, side-by-side comparison grids, and dense financial tables behave differently:
+
+- **Use Editable Text** when you need to rewrite copy, update numbers, or extract headings and bullet points cleanly.
+- **Use Visual Layout** when the document relies on multi-column grids, decorative sidebars, or complex tables where shifting margins would ruin the visual presentation.
+- Working specifically with tabular numbers you want inside spreadsheet cells? Use our [PDF to Excel Converter](/convert/pdf-to-excel) instead of Word.
+
+---
+
+## Fonts and Embedded Images
+
+Even an accurate PDF-to-DOCX conversion can look slightly different in Word if your original PDF used custom licensed fonts (for example, bespoke display typography) that are not installed on your device:
+
+- In **Editable Text** mode, Word falls back to standard system fonts when custom PDF fonts are absent locally, which can slightly alter line breaks.
+- In **Visual Layout** mode, page visuals retain their exact original font look and embedded imagery inside Word pages without local font substitution.
 
 ---
 
 ## Digital PDFs vs. Scanned Image PDFs
 
-Before converting, it is essential to identify which type of PDF you are starting with:
+Before converting, check whether you can highlight individual words in your PDF viewer:
 
-- **Native / Digital PDFs:** Exported directly from Word, Google Docs, Figma, or Formnexa. Text can be highlighted with your cursor, so text structure, tables, and paragraphs convert cleanly into editable Word runs.
-- **Scanned or Camera PDFs:** Created by a physical office scanner or phone camera. These store pixels rather than selectable characters. In Formnexa, choosing **Visual Layout Mode** preserves exact page snapshots frame-by-frame inside your `.docx` file without distorting graphics.
-
----
-
-## How Formnexa Preserves Document Layout
-
-Formnexa's [PDF to Word Converter](/convert/pdf-to-word) provides dual conversion engines tailored to your specific file needs:
-
-1. **Editable Text Mode:** Reconstructs digital text into native Microsoft Word paragraphs, headings, bullet lists, and tables so you can edit words and rewrite sentences smoothly.
-2. **Visual Layout Mode:** Ideal for complex multi-column brochures, graphic resumes, or image-heavy PDFs where preserving exact visual placement takes priority.
+- **Digital (selectable-text) PDFs:** Exported from Word, Google Docs, Figma, or Formnexa. Both **Editable Text** and **Visual Layout** modes work smoothly.
+- **Scanned or photo PDFs:** Created by a physical scanner or smartphone camera. These contain flat page images rather than selectable text characters, and Formnexa does not run OCR text recognition. When a PDF has no selectable text layer, Formnexa automatically falls back to **Visual Layout** page embedding instead of exporting an empty document.
 
 ---
 
-## Step-by-Step: Converting PDF to DOCX Free
+## Quick Post-Conversion Quality Checklist
 
-1. Go to the [Free PDF to Word Converter](/convert/pdf-to-word).
-2. Drag and drop your `.pdf` file (up to 25 MB).
-3. Select your conversion mode (**Editable Text** for rewriting or **Visual Layout** for exact placement).
-4. Click **Convert PDF to Word**.
-5. Download your crisp `.docx` document and open it in Microsoft Word, Google Docs, or LibreOffice with layout and fonts preserved.
+Before sending your converted Word file to a client or employer, run through these four checks:
 
----
-
-## Need to Convert Back to PDF After Editing?
-
-Once you finish editing your Word contract or CV, lock formatting back down before emailing it externally with our free [Word to PDF Converter](/convert/word-to-pdf). Working with financial tables instead? Extract spreadsheets cleanly using [PDF to Excel](/convert/pdf-to-excel).
+1. Verify section headings and bullet hierarchy open cleanly in Word or Google Docs.
+2. Confirm page breaks fall between logical sections rather than mid-paragraph.
+3. Check whether any custom font fell back to a wider system font and adjust margins if needed.
+4. Once edits are finished, lock layout back into a portable PDF using Formnexa's free [Word to PDF Converter](/convert/word-to-pdf) (or read our [DOCX to PDF formatting guide](/blog/word-file-to-pdf-converter-docx-free-guide)).
 MD,
             ],
             [
@@ -456,40 +472,117 @@ A **packing slip** (also known as a shipping list, bill of parcels, or unpacking
 MD,
             ],
             [
-                'title' => 'Word File to PDF Converter: Convert DOCX to Print-Ready PDF Online Free',
+                'title' => 'How to Convert DOCX to PDF for Free (4 Easy Methods)',
                 'slug' => 'word-file-to-pdf-converter-docx-free-guide',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
-                'focus_keyword' => 'word file to pdf',
-                'meta_title' => 'Word File to PDF Converter – Convert DOCX Online Free | Formnexa',
-                'meta_description' => 'Convert Word files (.docx, .doc) to crisp, searchable PDF documents online for free. Keep exact page formatting, fonts, and hyperlinks with zero watermarks.',
+                'focus_keyword' => 'how to convert docx to pdf',
+                'meta_title' => 'How to Convert DOCX to PDF for Free (4 Easy Methods)',
+                'meta_description' => 'Learn 4 easy ways to convert DOCX to PDF for free while keeping headings, tables, and page breaks intact on desktop and mobile.',
                 'featured_tool_route' => 'convert.tool:word-to-pdf',
-                'featured_tool_label' => 'Convert Word to PDF Free',
-                'reading_time_minutes' => 4,
-                'excerpt' => 'Turn Microsoft Word documents into lock-tight, universally readable PDFs. Keep formatting consistent across iPhones, Androids, Macs, and Windows without installing Office.',
+                'featured_tool_label' => 'Open Free DOCX to PDF Converter',
+                'reading_time_minutes' => 5,
+                'excerpt' => 'Convert Microsoft Word (.docx) files into locked, print-ready PDFs for free on Windows, Mac, Android, or iPhone without broken tables or shifting fonts.',
                 'published_at' => now()->subHours(24),
                 'content' => <<<'MD'
-Sharing Microsoft Word documents (.docx) across different devices frequently results in unintended formatting shifts: missing fonts substitute into default typefaces, line wraps push paragraphs onto unexpected pages, and tables overflow margins. Converting your **Word file to PDF** guarantees that clients, hiring managers, and printers see your document exactly as intended.
+Sharing Microsoft Word documents (`.docx`) across different devices often causes unintended layout shifts: missing fonts switch to wider defaults, line wraps push paragraphs onto extra pages, and tables split awkwardly. Converting **DOCX to PDF** locks your formatting before emailing clients, recruiters, or print shops.
 
-## Top Reasons to Convert Word Documents to PDF Before Sending
+> ⚡ **Fastest option:** Upload your `.docx`, `.rtf`, or `.odt` file to Formnexa's free [Word to PDF Converter (DOCX to PDF)](/convert/word-to-pdf) to download a crisp A4 or US Letter PDF in seconds—no sign-up or watermark.
 
-1. **Universal Visual Fidelity:** A PDF preserves fixed typographical kerning, custom fonts, embedded logos, and exact page breaks regardless of whether the recipient uses an iPhone, Android device, MacBook, or Windows PC.
-2. **Accidental Edit Prevention:** Sending a PDF ensures clients or reviewers do not accidentally overwrite numbers, delete clauses, or alter terms.
-3. **Printing Accuracy:** Commercial print shops and office printers require PDF standards to prevent margin clipping and color mismatches.
-4. **Compact File Size:** Exporting to PDF strips unnecessary Word revision histories and compresses high-resolution assets cleanly.
+---
 
-## Key Checks Before Converting Word to PDF
+## 4 Easy Ways to Convert DOCX to PDF for Free
 
-- **Check Page Breaks:** Ensure section headers do not sit as orphans at the bottom of a page without their following paragraphs.
-- **Verify Hyperlinks:** Digital PDFs preserve clickable URLs and email links when exported properly.
-- **Image Resolution:** Ensure embedded diagrams or photos maintain at least 150–300 DPI for sharp reading.
+### 1. Formnexa Online DOCX to PDF Converter (No Office Needed)
+1. Open Formnexa's free [Word to PDF Converter](/convert/word-to-pdf) on desktop or mobile.
+2. Drop your `.docx` file (up to 25 MB) and choose **A4** or **US Letter** paper size.
+3. Click **Convert Word to PDF** and download your watermark-free PDF immediately.
 
-## How to Convert Word to PDF Free on Formnexa
+### 2. Microsoft Word ("Save As" PDF on Windows or Mac)
+If you already have Microsoft Word installed locally: open your `.docx`, choose **File &rarr; Save As** (or **Export &rarr; Create PDF/XPS**), select **PDF (*.pdf)**, and save.
 
-1. Open the [Word to PDF Converter](/convert/word-to-pdf).
-2. Upload your `.docx` or `.doc` file.
-3. Click **Convert to PDF** — the conversion completes in under a second.
-4. Download your crisp, search-indexed PDF with zero watermarks.
+### 3. Google Docs (Free Browser Upload & Export)
+Upload the `.docx` file to Google Drive, open it in Google Docs, check pagination, and select **File &rarr; Download &rarr; PDF Document (.pdf)**.
+
+### 4. LibreOffice Writer (Free Open-Source Desktop Suite)
+Open your Word document inside LibreOffice Writer and click **File &rarr; Export As &rarr; Export Directly as PDF**.
+
+---
+
+## Quick Pre-Conversion Checklist
+
+- **Check Page Breaks:** Ensure section headings do not sit orphaned at the bottom of a page without following text.
+- **Verify Table Widths:** Keep multi-column tables within standard margins so rows stay readable in portrait PDFs.
+- **Save Legacy `.doc` Files as `.docx`:** Older binary `.doc` files should be saved as `.docx` before uploading to online converters.
+- Need to reverse the process later? Edit any PDF back inside Word using our [PDF to Word Converter](/convert/pdf-to-word).
+MD,
+            ],
+            [
+                'title' => 'How to Convert PDF to PowerPoint (PPTX) Without Losing Layout',
+                'slug' => 'how-to-convert-pdf-to-powerpoint',
+                'category' => 'pdf-tools',
+                'category_label' => 'PDF & File Conversion',
+                'focus_keyword' => 'pdf to pptx',
+                'meta_title' => 'How to Convert PDF to PowerPoint (PPTX) Without Losing Layout',
+                'meta_description' => 'Convert PDF to PowerPoint (PPTX) slides online for free. Learn when to pick Visual Slides vs Editable Text—plus a fast PDF to PPTX tool.',
+                'featured_tool_route' => 'convert.tool:pdf-to-powerpoint',
+                'featured_tool_label' => 'Open Free PDF to PowerPoint Converter',
+                'reading_time_minutes' => 5,
+                'is_published' => false,
+                'excerpt' => 'Turn PDF reports and slide exports back into 16:9 PowerPoint (.pptx) presentations using Visual Slide Fidelity or Editable Text & Bullets.',
+                'published_at' => now(),
+                'content' => <<<'MD'
+> ⚡ **Convert PDF to PPTX now:** Upload your `.pdf` file to Formnexa's free [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint) to build a 16:9 widescreen `.pptx` deck without sign-up or watermarks.
+
+Need to present from a report, handout, or deck that someone only exported as a PDF? Formnexa maps each PDF page onto its own 16:9 widescreen PowerPoint slide cleanly.
+
+## Which Mode Should You Pick: Visual Slides vs. Editable Text?
+
+- **Exact Visual Slides (Recommended for intact graphics):** Renders each PDF page (up to **30 pages**) cleanly and places it centered inside a 16:9 slide frame. Charts, columns, and custom typography stay visually faithful in PowerPoint, Google Slides, or Keynote.
+- **Editable Text & Bullets:** Extracts selectable headings and lines from digital PDFs into editable slide title and bullet text shapes when you need to rewrite copy directly.
+
+## Step-by-Step: How to Convert PDF to PPTX Free
+
+1. Open the [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint).
+2. Drag and drop your `.pdf` document (up to **25 MB**).
+3. Select **Exact Visual Slides** or **Editable Text & Bullets**.
+4. Click **Convert PDF to PowerPoint** and download your `.pptx` deck.
+
+## Important Limitations to Know
+
+- **Scanned image PDFs:** Image-only scans do not contain a selectable text layer for OCR; choose **Exact Visual Slides** so every page renders cleanly on its slide.
+- Need to convert a `.pptx` presentation back into a PDF later? Use Formnexa's [PowerPoint to PDF Converter](/convert/powerpoint-to-pdf) or revisit the [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint) anytime.
+MD,
+            ],
+            [
+                'title' => 'How to Convert PDF to Word on Your Phone',
+                'slug' => 'how-to-convert-pdf-to-word-on-mobile',
+                'category' => 'pdf-tools',
+                'category_label' => 'PDF & File Conversion',
+                'focus_keyword' => 'convert pdf to word on phone',
+                'meta_title' => 'How to Convert PDF to Word on Your Phone',
+                'meta_description' => 'Convert PDF to editable Word (.docx) on iPhone or Android in mobile Chrome or Safari without installing an app. Free and watermark-free.',
+                'featured_tool_route' => 'convert.tool:pdf-to-word',
+                'featured_tool_label' => 'Convert PDF to Word on Phone Free',
+                'reading_time_minutes' => 4,
+                'is_published' => false,
+                'excerpt' => 'Turn any PDF saved on your Android phone or iPhone into an editable .docx file directly inside Chrome or Safari—no app download or account required.',
+                'published_at' => now(),
+                'content' => <<<'MD'
+> ⚡ **Convert right from your phone:** Open Formnexa's mobile-friendly [PDF to Word Converter](/convert/pdf-to-word) in Safari or Chrome to turn PDFs into editable `.docx` files with zero watermarks.
+
+Editing a contract, CV, or assignment PDF on mobile does not require installing heavy third-party apps. Formnexa's responsive converter works directly in iPhone Safari and Android Chrome.
+
+## How to Convert PDF to Word on iPhone or Android (3 Steps)
+
+1. Open [Formnexa PDF to Word](/convert/pdf-to-word) in your mobile browser.
+2. Tap the upload area and pick your `.pdf` (up to **25 MB**) from Apple **Files**, **Google Drive**, or Android **Downloads**.
+3. Pick **Editable Text** (best for rewriting paragraphs or CVs) or **Visual Layout** (best for preserving multi-column pages frame-by-frame up to **25 pages**), then tap **Convert PDF to Word** and save the `.docx` download.
+
+## Tips for Mobile Conversion
+
+- **Scanned camera PDFs:** If you scanned a document with a phone camera, Formnexa does not perform OCR text recognition; it automatically preserves scanned pages in **Visual Layout** mode rather than exporting an empty document.
+- **Next step after editing:** Once edited in Google Docs or mobile Microsoft Word, export back to a locked PDF with [Word to PDF](/convert/word-to-pdf) or open [PDF to Word](/convert/pdf-to-word) again anytime.
 MD,
             ],
             [
@@ -516,7 +609,7 @@ The good news: you do not need to rewrite your career history from scratch. Here
 
 ## What is an ATS CV & Why Do Traditional Resumes Fail?
 
-An **ATS CV** (Applicant Tracking System CV) is a structured document built with predictable reading hierarchy, standard headings, and machine-readable text. 
+An **ATS CV** (Applicant Tracking System CV) is a structured document built with predictable reading hierarchy, standard headings, and machine-readable text. If you are new to how recruiting software evaluates applications, read our full breakdown of [what is an ATS resume](/blog/what-is-an-ats-based-resume-guide) alongside examples.
 
 When you submit a resume created in Canva, Photoshop, or multi-column layout software, ATS parsers often scramble your details:
 - **Nested Columns & Text Boxes:** The bot reads left-to-right across lines, jumbling your job titles with your company dates.
@@ -583,69 +676,69 @@ Ready to improve your interview callback rate? [Browse 29 Free ATS CV Templates]
 MD,
             ],
             [
-                'title' => 'What is an ATS-Based Resume? (How to Score High on the ATS CV Scale in 2026)',
+                'title' => 'What Is an ATS Resume? Meaning, Full Form and Examples',
                 'slug' => 'what-is-an-ats-based-resume-guide',
                 'category' => 'resumes',
                 'category_label' => 'Resumes & ATS',
-                'focus_keyword' => 'what is ats based resume',
-                'meta_title' => 'What Is an ATS Resume? Guide & Examples | Formnexa',
-                'meta_description' => 'An ATS resume is formatted so applicant tracking software can parse it cleanly. Learn how ATS parsing works and check your score free.',
+                'focus_keyword' => 'what is an ats resume',
+                'meta_title' => 'What Is an ATS Resume? Meaning, Full Form and Examples',
+                'meta_description' => 'ATS stands for Applicant Tracking System. Learn what an ATS resume is, how it works, and how to make yours pass. Includes examples.',
                 'featured_tool_route' => 'resume.checker',
-                'featured_tool_label' => 'Scan Your Resume With the Free ATS Checker',
+                'featured_tool_label' => 'Check Your Resume in the Free ATS Checker',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'Learn what an ATS-based resume is, how automated parsers extract your career details, and check your resume compatibility for free.',
+                'excerpt' => 'ATS means Applicant Tracking System, software employers use to collect and filter applications. Learn the full form, what makes a resume ATS-ready, and compare real before-and-after examples.',
                 'published_at' => now(),
                 'content' => <<<'MD'
-When applying for jobs online at modern companies, many submissions are screened, parsed, and organized by an **Applicant Tracking System (ATS)** like Workday, Taleo, Greenhouse, or Lever before reaching human recruiters. You can verify how cleanly software reads your own CV right now using Formnexa's [free ATS resume checker](/ats-resume-checker).
+**ATS means Applicant Tracking System, software employers use to collect and filter applications.** An **ATS resume** (or **ATS CV**) is a resume formatted with selectable text, clean section headings, and clear dates so hiring software extracts your contact details, work history, education, and skills accurately without scrambling the layout.
 
-To pass this digital gatekeeper, you need to understand **what an ATS-based resume is** and how to keep formatting machine-readable.
-
----
-
-## What is an ATS-Based Resume?
-
-An **ATS-based resume** is a professional curriculum vitae engineered specifically so automated resume-parsing software can extract your contact details, employment history, job titles, dates, education, and technical competencies cleanly without parsing errors.
-
-Unlike graphic resumes created in Canva, Photoshop, or multi-column page builders—which confuse bots with floating text boxes, graphic skill bars, and icon graphics—an ATS-friendly resume features:
-
-- **100% Selectable Vector Text:** No flattened image text or unreadable fonts.
-- **Semantic Hierarchy:** Clear standard headings (`Professional Summary`, `Work Experience`, `Education`, `Skills`).
-- **Linear Reading Order:** Content flows sequentially from top to bottom so software doesn't mix two different columns together.
-- **Consistent Date Syntax:** Standard formats (such as `MM/YYYY – MM/YYYY` or `Jan 2022 – Present`) that algorithmic parsers recognize.
+> ⚡ **Test your draft right now:** Upload your PDF or DOCX CV to Formnexa's [free ATS Resume Checker](/ats-resume-checker) to check readability, section detection, and keyword coverage in seconds with no sign-up required.
 
 ---
 
-## How Does the ATS CV Scale Work?
+## ATS Full Form in a Resume & CV Meaning
 
-When an Applicant Tracking System parses your resume, it evaluates your profile against the hiring manager's job requisition and generates a match rating on the **ATS CV scale** (typically scored from **0% to 100%**):
-
-- **Below 60% (Automatic Rejection):** Missing core mandatory keywords, unreadable file format (e.g., raster image PDF), or scrambled section structure.
-- **60% – 79% (Borderline / Waitlist):** The candidate has relevant background but formatting flaws or missing exact keyword phrases prevented higher scoring.
-- **80% – 89% (Qualified / Recruiter Review):** High keyword match, recognized job titles, and standard section hierarchy. Resumes in this tier are sent to human talent acquisition teams.
-- **90% – 100% (Top Tier Shortlist):** Near-perfect keyword alignment with measurable achievements, reverse-chronological dates, and 100% machine-readable formatting.
-
-Formnexa’s free ATS CV templates are pre-configured to score high on the ATS CV scale with clean parsing across common screening portals.
+- **ATS Full Form in Resume:** **Applicant Tracking System**.
+- **What "ATS-Based Resume" / "ATS CV" Means:** A resume engineered for machine parsing as well as human reading—avoiding overlapping text boxes, progress bars, and image-only graphics so tools like Workday, Greenhouse, Taleo, and Lever index your credentials reliably.
+- **Why Formatting Matters:** When software fails to recognize your headings, phone number, or past job titles, recruiters searching the candidate database by job title or required skills may never see your profile.
 
 ---
 
-## 5 Rules to Score Higher on the ATS CV Scale
+## How an ATS Resume Differs From a Graphic Design CV
 
-1. **Use Standard Section Headings:** Always stick to recognized labels: `Professional Summary`, `Work Experience`, `Education`, `Skills`, and `Certifications`. Never use creative labels like *"Where I've Been"* or *"My Passions"*.
-2. **Mirror Job Keywords Honestly:** Analyze the job posting for required technical tools and methodologies (e.g., *Python, SQL, Financial Modeling, Agile Scrum*). Include these exact terms in your Skills list and experience bullets.
-3. **Quantify Your Accomplishments:** Use numbers, percentages, and metrics. For example: *"Reduced AWS cloud infrastructure spend by 28% across 6 production clusters"* performs significantly better than *"Managed cloud servers"*.
-4. **Choose the Best ATS CV Template:** Single-column or clean linear layouts (such as Formnexa's *Linear Founding Engineer* or *Wall Street Classic ATS*) ensure parsers never misread your timeline.
-5. **Download Clean Vector PDF or Word (DOCX):** If the application asks for PDF, use a clean vector PDF. If it specifically requests Word format, use our [PDF to Word Converter](/convert/pdf-to-word) to convert your CV to DOCX that keeps layout as closely as possible.
+Unlike decorative templates made in Photoshop or multi-layer Canva layouts, an ATS-friendly resume uses:
+
+- **100% Selectable Text:** Stored as real characters inside `.pdf` or `.docx`, never as flattened images.
+- **Standard Section Labels:** Clear titles such as `Professional Summary`, `Work Experience`, `Education`, and `Skills`.
+- **Single-Column or Clean Reading Flow:** Top-to-bottom progression so job titles stay paired with their matching dates and employers.
+- **Standard Date Formatting:** Predictable ranges such as `Jan 2022 – Present` or `03/2021 – 11/2024`.
 
 ---
 
-## Free ATS CV Template Word & PDF: How to Start
+## Before-and-After ATS Resume Example
 
-You can build or convert your CV right now in Formnexa without paywalls or subscriptions:
+### Before (Hard for ATS Parsers to Read)
+- Creative heading like **`My Career Story`** instead of `Work Experience`
+- Contact details tucked inside a graphic header image
+- Skills drawn as 5-star icons or horizontal percentage meters (`PHP ████░`)
+- Vague bullet: *"Responsible for customer emails and office sales support."*
 
-1. **Start From Scratch or Convert:** Open the [Free ATS Resume Builder](/resume-builder) or test an existing draft in our [Free ATS Resume Checker](/ats-resume-checker).
-2. **Choose Your Template:** Browse 29 curated designs in our [Resume Templates Gallery](/resume-templates).
-3. **Real-Time Validation:** Review category scores, missing job keywords, and section structure before downloading.
-4. **Instant Download:** Export your print-ready, watermark-free vector PDF or convert it to an editable Word DOCX file in one click.
+### After (Clean ATS-Ready Formatting)
+- Standard section label **`Work Experience`** with selectable contact details (`Name | City, Country | Email | Phone | LinkedIn`) directly in the main body
+- Clean comma- or pipe-separated skills list (`PHP, Laravel, SQL, REST APIs, Customer Support`)
+- Role & dates on one clean line: **`Operations Coordinator — Horizon Retail | Mar 2022 – Present`**
+- Action-driven bullet with impact: *"Resolved 45+ customer billing inquiries daily and cut average ticket turnaround time by 22%."*
+
+---
+
+## Quick ATS Resume Checklist
+
+Before submitting any application, check these five items (or scan automatically with the [ATS Resume Checker](/ats-resume-checker)):
+
+1. Can you highlight and copy every word of text inside your exported PDF?
+2. Are your email address, phone number, city, and LinkedIn URL placed in the main body (not locked inside a floating graphic or header/footer)?
+3. Do your section headers match standard terms (`Summary`, `Work Experience`, `Education`, `Skills`)?
+4. Do your bullets start with strong action verbs and reflect exact tools/skills requested in the job posting?
+5. If your existing draft fails these checks, rebuild it cleanly using our [ATS Resume Converter](/ats-resume-converter) or browse our [Free ATS CV Templates](/resume-templates) and [ATS Resume Builder](/resume-builder).
 MD,
             ],
             [
@@ -856,54 +949,51 @@ To start building your compliant ATS resume right now, browse our [29 Free Resum
 MD,
             ],
             [
-                'title' => 'Standard CV Format for Jobs in Pakistan (With Free Example & Template)',
+                'title' => 'CV Format in Pakistan (2026): Best Layout and Template',
                 'slug' => 'cv-format-for-jobs-in-pakistan-guide',
                 'category' => 'resumes',
                 'category_label' => 'Resumes & ATS',
-                'focus_keyword' => 'CV format for jobs in Pakistan',
-                'meta_title' => 'Standard CV Format for Jobs in Pakistan (With Free Example) | Formnexa',
-                'meta_description' => 'The standard CV format for corporate, IT, banking, and multinational jobs in Pakistan. Understand CNIC rules, photo requirements, degree formatting, and download free PDF.',
-                'featured_tool_route' => 'resume.builder',
-                'featured_tool_label' => 'Create CV Free Online',
+                'focus_keyword' => 'cv format in pakistan',
+                'meta_title' => 'CV Format in Pakistan (2026): Best Layout and Template',
+                'meta_description' => 'The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.',
+                'featured_tool_route' => 'resume.templates.pakistan',
+                'featured_tool_label' => 'Get Free Pakistani CV Template (Word & PDF)',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'A localized guide to the standard CV format expected by multinational corporations, software houses, and banking institutions across Karachi, Lahore, and Islamabad.',
+                'excerpt' => 'The standard CV format for corporate, banking, fintech, and software jobs in Pakistan—including typical sections table, length, photo norms, and a free downloadable Word/PDF template.',
                 'published_at' => now(),
                 'content' => <<<'MD'
 *By Ahsan Ali, Lead Document Engineer at Formnexa*
 
-The hiring landscape in Pakistan has evolved rapidly. While traditional government departments historically required elaborate multi-page bio-data sheets with father's names, religion, and national ID cards, modern employers in Pakistan—including leading tech software houses (Systems Ltd, NetSol, 10Pearls), commercial banks (HBL, Meezan, Bank Alfalah), FMCGs (Unilever, Engro), and multinational subsidiaries—now mandate international, ATS-compliant curriculum vitaes.
+Hiring across Pakistan has shifted sharply toward modern, ATS-readable resumes. Software houses (Systems Ltd, NetSol, 10Pearls), commercial banks (HBL, Meezan, Bank Alfalah), FMCGs, and international remote teams now filter applicants using digital portals—which means bloated bio-data pages get rejected before reaching a recruiter.
 
-Here is the exact standard CV format that hiring managers in Pakistan expect in 2026.
-
----
-
-## Modern Pakistani CV Conventions: What to Include and What to Omit
-
-### 1. What to Omit (Outdated Practices)
-- **CNIC Number:** Never include your 13-digit Computerized National Identity Card number on a public CV. It creates an identity theft risk and is only required after an official job offer during background checks.
-- **Religion, Marital Status & Father's Name:** Modern private employers, software houses, and MNCs in Karachi, Lahore, and Islamabad evaluate merit and technical competencies. Omit personal demographic fields.
-- **Full Street Address:** A simple City and Country (e.g., *Lahore, Pakistan* or *Karachi, Pakistan*) is sufficient and professional.
-
-### 2. What to Include
-- **Full Legal Name & Professional Headline:** E.g., *"Muhammad Bilal — Senior Full-Stack Engineer"*.
-- **Direct Contact Info:** Professional email (`name@gmail.com`), active WhatsApp/mobile phone with `+92` country code, and a customized LinkedIn profile link.
-- **HEC-Recognized Degrees:** Clearly label your degree title (BS Computer Science, BBA, MS Project Management), university name, and graduation year. Include your CGPA only if it is 3.0 or higher.
-- **Technical & Soft Skills Breakdown:** Group skills logically (e.g., *Languages: Python, JavaScript; Frameworks: Laravel, React; Tools: Git, Docker, Postman*).
+> ⚡ **Ready-to-edit template:** Download our [Free Pakistani CV Template (Word and PDF, ATS-Friendly)](/resume-templates/pakistan-cv) or customize it live in the [ATS Resume Builder](/resume-builder?template=pakistan-ats-cv).
 
 ---
 
-## Recommended Section Order for Pakistani Job Applications
+## Typical Pakistani CV Sections (Quick Reference Table)
 
-1. **Header:** Name, Contact details, City, LinkedIn URL.
-2. **Professional Summary:** A concise 3-line overview of your core expertise and notable achievements.
-3. **Work Experience:** Listed reverse-chronologically with measurable bullets.
-4. **Education:** University degrees and academic background.
-5. **Key Skills & Tools:** Bulleted competencies matching the job description.
-6. **Certifications & Trainings:** PM, AWS, HEC, or industry credentials.
+| Section | Recommended Content | Length / Norm |
+|---|---|---|
+| **Contact Header** | Full name, City &amp; Country, `+92` WhatsApp/mobile, email, LinkedIn URL | 2–3 clean lines at top |
+| **Professional Summary** | Target role, years of experience, and 2–3 core skills or domain results | 2–3 concise lines |
+| **Work Experience** | Reverse-chronological roles, employer, city, dates, impact bullets | Most prominent section |
+| **Education** | HEC-recognized degree (BS/BBA/MS), university, years, CGPA if 3.0+ | Place above work only for freshers |
+| **Skills &amp; Tools** | Grouped technical tools, frameworks, or domain competencies | 6–12 relevant keywords |
+| **Languages** | English (Fluent / Professional), Urdu (Native) | Short 1-line summary |
 
 ---
 
-## Complete Real-World Example (Software Engineer in Lahore)
+## Do's and Don'ts for Pakistani Job Applications (Length & Photo)
+
+- **Do keep length concise:** Aim for **1 page** if you are a fresher or have under 5 years of experience, and a clean **2 pages max** for mid-to-senior managers.
+- **Do check photo expectations:** Omit a photo for software houses, multinational corporations, and Gulf/remote applications; only add a clean professional headshot if a local employer explicitly requests one.
+- **Do not put your CNIC number:** Never share your 13-digit CNIC on an open CV—HR will request it only after issuing a conditional job offer.
+- **Do not add bio-data fields:** Skip father's name, religion, sect, or marital status on private-sector CVs.
+- **Do check your file with software first:** Run your draft through Formnexa's [free ATS Resume Checker](/ats-resume-checker) before submitting.
+
+---
+
+## Sample 1-Page Pakistani CV Layout
 
 ```text
 MUHAMMAD BILAL
@@ -911,42 +1001,29 @@ Full-Stack Software Engineer
 Lahore, Pakistan | +92 300 1234567 | m.bilal.dev@gmail.com | linkedin.com/in/mbilal-dev
 
 PROFESSIONAL SUMMARY
-Full-Stack Software Engineer with 4+ years of experience designing and deploying scalable web applications using PHP (Laravel), Vue.js, and MySQL. Proven track record delivering fintech and e-commerce solutions for UK and Middle East clients.
+Full-Stack Software Engineer with 4+ years of experience building web applications using PHP (Laravel), Vue.js, and MySQL for fintech and e-commerce clients.
 
 WORK EXPERIENCE
 Software Engineer | Systems Limited | Lahore, Pakistan | 2023 – Present
-• Architected RESTful microservices supporting 120,000+ daily active users on an enterprise banking portal.
-• Reduced database query latency by 32% via Redis caching and optimized PostgreSQL index schemas.
-• Collaborated with cross-functional agile squads across Dubai and Lahore to ship weekly CI/CD releases.
-
-Associate Software Engineer | Techlogix | Lahore, Pakistan | 2021 – 2023
-• Developed responsive client dashboards using Laravel and Vue.js with Stripe and PayFast payment integrations.
-• Automated test suites achieving 85%+ code coverage, decreasing production bug tickets by 19%.
+• Built RESTful APIs supporting high-traffic portal workflows with Redis caching and query optimization.
+• Collaborated across agile product teams to deliver weekly CI/CD releases.
 
 EDUCATION
 BS in Computer Science | FAST-NUCES, Lahore | 2017 – 2021 | CGPA: 3.42 / 4.00
 
 CORE COMPETENCIES
-• Programming: PHP, JavaScript (ES6+), Python, SQL
-• Frameworks: Laravel, Vue.js, Node.js, Tailwind CSS
-• Databases & Cloud: MySQL, PostgreSQL, Redis, Docker, AWS (EC2, S3), Git
-
-LANGUAGES
-English (Fluent / Professional), Urdu (Native)
+PHP • Laravel • JavaScript (ES6+) • Vue.js • MySQL • Docker • Git • English (Fluent), Urdu (Native)
 ```
 
 ---
 
-## How to Build and Download This CV for Free
+## Download the Free Pakistani CV Template (Word & PDF)
 
-You can format this exact Pakistani CV template in under 5 minutes using Formnexa:
+You can customize and download this layout in minutes:
 
-1. Open the [Free Online CV Maker](/resume-builder).
-2. Choose a clean layout like **Wall Street ATS Classic** or **Zurich Swiss Grid**.
-3. Fill in your experience, education, and skills.
-4. Click **Download PDF** for an instant vector PDF with zero watermarks and no registration fee.
-
-If you are a recent university graduate applying for your first role, read our companion guide on the [CV format for freshers and recent graduates](/blog/cv-format-for-freshers-free-template-guide).
+1. Visit the dedicated [Free Pakistani CV Template page](/resume-templates/pakistan-cv).
+2. Click **Download Editable Word (.docx)** to edit locally in Microsoft Word or Google Docs, or **Open in Resume Builder** to export a clean, watermark-free vector **PDF**.
+3. Applying as a recent university graduate? Read our companion [CV format for freshers guide](/blog/cv-format-for-freshers-free-template-guide).
 MD,
             ],
             [
@@ -2124,7 +2201,7 @@ MD,
         ];
 
         foreach ($posts as $post) {
-            $post['is_published'] = true;
+            $post['is_published'] = $post['is_published'] ?? true;
 
             BlogPost::updateOrCreate(
                 ['slug' => $post['slug']],

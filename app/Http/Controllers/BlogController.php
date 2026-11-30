@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
 use App\Services\IndexNowService;
+use App\Support\BlogFaqCatalog;
 use App\Support\ConverterCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -218,6 +219,7 @@ class BlogController extends Controller
             'post' => $post,
             'toc' => $post->tableOfContents(),
             'renderedHtml' => $post->renderedContent(),
+            'postFaqs' => BlogFaqCatalog::forSlug($post->slug),
             'relatedPosts' => $relatedPosts,
             'resumeTemplates' => $resumeTemplates,
             'seo' => $seo,

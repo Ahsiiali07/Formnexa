@@ -486,6 +486,10 @@
             <div class="max-w-3xl mb-8">
                 <h2 class="text-2xl font-extrabold text-slate-900">How to Use Formnexa Invoice Templates</h2>
                 <p class="text-sm text-slate-600 mt-2">Skip formatting spreadsheets or fighting Word margins. Pick any layout, adjust your colors, and generate a crisp PDF in under a minute.</p>
+                <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
+                    <a href="{{ route('resume.templates') }}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-[#e8f7ed] text-slate-800 hover:text-[#184f3a] transition">Free ATS Resume Templates &rarr;</a>
+                    <a href="{{ route('resume.templates.pakistan') }}" class="px-3.5 py-2 rounded-xl bg-[#e8f7ed] text-[#184f3a] hover:bg-[#d4eedc] transition">Free Pakistani CV Template (Word &amp; PDF) &rarr;</a>
+                </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
                 <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/60">

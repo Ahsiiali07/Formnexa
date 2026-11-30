@@ -158,6 +158,12 @@
                     {!! $renderedHtml !!}
                 </div>
 
+                @if(!empty($postFaqs))
+                    <div class="mt-10 pt-8 border-t border-[#dfe4df]">
+                        <x-faq :items="$postFaqs" heading="Frequently Asked Questions" eyebrow="Quick Answers" />
+                    </div>
+                @endif
+
                 {{-- Mid/End Tool Callout Box --}}
                 @if($post->resolveToolUrl())
                     <div class="mt-10 rounded-[24px] bg-[#e8f7ed] border border-[#c8f3dc] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
