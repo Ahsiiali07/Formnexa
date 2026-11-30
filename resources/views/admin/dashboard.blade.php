@@ -681,7 +681,7 @@
                     <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#184f3a]">XML Sitemap &amp; Indexing</div>
                     <h2 class="font-display text-xl font-extrabold text-[#17211b]">public/sitemap.xml ({{ $sitemapMeta['urls_count'] }} URLs)</h2>
                     <p class="text-xs text-[#536058]">
-                        Includes homepage, 12 generators, 10 converters, template hubs, active blog articles &amp; categories. Auth/private routes use <code class="font-mono">noindex</code>.
+                        Includes homepage, {{ count($generators) }} generators, {{ count($converterTools) }} converters, template hubs, active blog articles &amp; categories. Auth/private routes use <code class="font-mono">noindex</code>.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2 shrink-0">
@@ -708,7 +708,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-white rounded-3xl border border-[#dfe4df] p-6 shadow-sm space-y-3">
-                    <h3 class="font-display text-base font-extrabold text-[#17211b]">12 Business Document Generators</h3>
+                    <h3 class="font-display text-base font-extrabold text-[#17211b]">{{ count($generators) }} Business Document Generators</h3>
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         @foreach($generators as $slug => $gen)
                             <a href="{{ $slug === 'invoice-generator' ? route('invoice.studio') : route('invoice.generator', $slug) }}" target="_blank"

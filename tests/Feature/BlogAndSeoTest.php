@@ -77,8 +77,10 @@ class BlogAndSeoTest extends TestCase
 
         $pdfToWord = $this->get('/convert/pdf-to-word');
         $pdfToWord->assertStatus(200)
-            ->assertSee('PDF to Word Converter: Free, Keeps Formatting | Formnexa', false)
+            ->assertSee('PDF to Word Converter Free Online (.DOCX) | Formnexa', false)
+            ->assertSee('PDF to Word Converter (.DOCX)', false)
             ->assertSee('Word to PDF Converter', false)
+            ->assertSee('All ' . count(\App\Support\ConverterCatalog::all()) . ' PDF Converters', false)
             ->assertSee('UtilitiesApplication', false);
         $this->assertSame(1, preg_match_all('/<h1\b/i', $pdfToWord->getContent()));
 
@@ -376,14 +378,20 @@ class BlogAndSeoTest extends TestCase
 
         $keptPost = $this->get('/blog/convert-pdf-to-editable-word-without-losing-formatting')
             ->assertStatus(200)
-            ->assertSee('<title>Convert PDF to Word Without Losing Formatting (Free)</title>', false)
-            ->assertSee('<meta name="description" content="Convert a PDF to editable Word without breaking fonts, tables or layout. Free step-by-step guide plus a one-click converter.">', false)
+            ->assertSee('<title>Convert PDF to Word Free: Editable vs Visual Mode | Formnexa</title>', false)
+            ->assertSee('<meta name="description" content="Convert PDF to Word (.docx) free. Learn when Editable Text extracts paragraphs cleanly and when Visual Layout keeps complex pages as images.">', false)
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('/convert/pdf-to-word', false)
             ->assertSee('/convert/word-to-pdf', false)
-            ->assertSee('/blog/word-file-to-pdf-converter-docx-free-guide', false);
+            ->assertSee('/blog/word-file-to-pdf-converter-docx-free-guide', false)
+            ->assertDontSee('$(X, Y)', false)
+            ->assertDontSee('&amp;rarr;', false);
 
-        $this->assertSame(1, preg_match_all('/<h1\b/i', $keptPost->getContent()));
+        // Step 3 sub-bullets stay nested inside Step 3 so Step 4 continues in the same <ol>
+        $keptHtml = $keptPost->getContent();
+        $this->assertMatchesRegularExpression('/<ol\b[^>]*>.*?Open the converter:.*?Choose the right mode for your file:.*?<ul\b[^>]*>.*?Editable Text:.*?Visual Layout:.*?<\/ul>.*?Download and review:.*?<\/ol>/s', $keptHtml);
+
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $keptHtml));
 
         $this->get('/convert/pdf-to-word')
             ->assertStatus(200)
@@ -413,7 +421,20 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('/ats-resume-checker', false)
             ->assertSee('"@type":"FAQPage"', false);
 
-        $this->assertSame(1, preg_match_all('/<h1\b/i', $atsExplainer->getContent()));
+        $atsHtml = $atsExplainer->getContent();
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $atsHtml));
+        $this->assertSame(1, substr_count($atsHtml, 'ATS means Applicant Tracking System, software employers use to collect and filter applications.'));
+        $answerPos = strpos($atsHtml, 'id="ats-full-form-in-a-resume-cv-meaning"');
+        $carouselPos = strpos($atsHtml, 'Interactive Resume Studio');
+        $this->assertNotFalse($answerPos);
+        $this->assertNotFalse($carouselPos);
+        $this->assertGreaterThan($answerPos, $carouselPos);
+
+        // Re-seeding does not overwrite existing published_at on already published articles
+        $originalPublishedAt = BlogPost::where('slug', 'what-is-an-ats-based-resume-guide')->value('published_at');
+        $this->travel(2)->days();
+        $this->seed(BlogPostSeeder::class);
+        $this->assertEquals($originalPublishedAt, BlogPost::where('slug', 'what-is-an-ats-based-resume-guide')->value('published_at'));
 
         $this->get('/blog/convert-cv-to-ats-format-free-guide')
             ->assertStatus(200)
@@ -428,9 +449,10 @@ class BlogAndSeoTest extends TestCase
         // Prompt C titles, descriptions, and key headings/content
         $this->get('/convert/word-to-pdf')
             ->assertStatus(200)
-            ->assertSee('<title>Word to PDF Converter (DOCX to PDF) Free Online</title>', false)
-            ->assertSee('<meta name="description" content="Convert Word and DOCX files to PDF online in seconds. Free, keeps your formatting. Works on desktop and mobile.">', false)
+            ->assertSee('<title>Word to PDF Converter (DOCX to PDF) Free | Formnexa</title>', false)
+            ->assertSee('<meta name="description" content="Convert DOCX, RTF, ODT, and TXT files to A4 or US Letter PDF free online. Keeps headings, lists, tables, and images clean.">', false)
             ->assertSee('DOCX to PDF', false)
+            ->assertDontSee('layout never shifts', false)
             ->assertSee('"@type":"FAQPage"', false);
 
         $this->get('/convert/pdf-to-powerpoint')
@@ -538,28 +560,59 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<meta name="description" content="The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.">', false)
             ->assertSee('/resume-templates/pakistan-cv', false);
 
-        // Prompt E: 2 draft support posts + draft trust pages (/about, /how-we-handle-your-files)
+        // Prompt E: 2 draft support posts stay noindex & excluded from sitemap even if published, plus plain-language trust page
         $admin = User::factory()->create(['is_admin' => true]);
         foreach (['how-to-convert-pdf-to-powerpoint', 'how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
             $post = BlogPost::where('slug', $draftSlug)->firstOrFail();
             $this->assertFalse($post->is_published);
             $this->get('/blog/' . $draftSlug)->assertStatus(404);
-            $this->actingAs($admin)->get('/blog/' . $draftSlug)->assertStatus(200)->assertSee('Draft Preview');
-            auth()->logout();
-        }
-
-        foreach (['/about', '/how-we-handle-your-files'] as $trustPath) {
-            $res = $this->get($trustPath)
+            $this->actingAs($admin)->get('/blog/' . $draftSlug)
                 ->assertStatus(200)
                 ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-                ->assertSee('TODO:', false);
-            $this->assertSame(1, preg_match_all('/<h1\b/i', $res->getContent()));
+                ->assertSee('<meta name="robots" content="noindex,nofollow">', false)
+                ->assertSee('Draft Preview');
+            auth()->logout();
+
+            // Even if toggled Active in admin DB, these thin support posts remain noindex and out of sitemap
+            $post->update(['is_published' => true]);
+            $this->get('/blog/' . $draftSlug)
+                ->assertStatus(200)
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
         }
 
-        $this->get('/convert/word-to-pdf')->assertStatus(200)->assertSee('/how-we-handle-your-files', false);
-        $this->get('/ats-resume-checker')->assertStatus(200)->assertSee('/how-we-handle-your-files', false);
+        $aboutRes = $this->get('/about')
+            ->assertStatus(200)
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $aboutRes->getContent()));
 
-        // Sitemap includes /resume-templates/pakistan-cv and excludes drafts
+        $filesRes = $this->get('/how-we-handle-your-files')
+            ->assertStatus(200)
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<title>How Formnexa Handles Your Files | Formnexa</title>', false)
+            ->assertDontSee('Draft', false)
+            ->assertDontSee('TODO:', false)
+            ->assertDontSee('ConverterController', false)
+            ->assertDontSee('DocumentConverter', false)
+            ->assertDontSee('sys_get_temp_dir', false)
+            ->assertDontSee('@unlink', false)
+            ->assertDontSee('/api/convert/', false)
+            ->assertDontSee('pending_builder_import', false);
+        $this->assertSame(1, preg_match_all('/<h1\b/i', $filesRes->getContent()));
+
+        $this->get('/convert/word-to-pdf')->assertStatus(200)->assertDontSee('/how-we-handle-your-files', false);
+        $this->get('/ats-resume-checker')->assertStatus(200)->assertDontSee('/how-we-handle-your-files', false);
+
+        // Dynamic counts agree across nav, sidebar, checker, and converter pages
+        $tplCount = count(\App\Support\ResumeCatalog::templates());
+        $convCount = count(\App\Support\ConverterCatalog::all());
+        $this->get('/ats-resume-checker')
+            ->assertSee($tplCount . ' editorial serif', false)
+            ->assertSee('Loads your content into ' . $tplCount . ' ATS layouts', false);
+        $this->get('/blog/what-is-an-ats-based-resume-guide')
+            ->assertSee('All ' . $convCount . ' PDF Converters', false);
+
+        // Sitemap includes /resume-templates/pakistan-cv and excludes drafts/thin support posts & trust pages
         $this->actingAs($admin)->post('/admin/seo/sitemap')->assertRedirect('/admin?tab=seo');
         auth()->logout();
         $this->get('/sitemap.xml')
@@ -567,6 +620,7 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('/resume-templates/pakistan-cv', false)
             ->assertDontSee('/about', false)
             ->assertDontSee('/how-we-handle-your-files', false)
-            ->assertDontSee('how-to-convert-pdf-to-powerpoint', false);
+            ->assertDontSee('how-to-convert-pdf-to-powerpoint', false)
+            ->assertDontSee('how-to-convert-pdf-to-word-on-mobile', false);
     }
 }

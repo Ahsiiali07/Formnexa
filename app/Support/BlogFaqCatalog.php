@@ -14,16 +14,16 @@ class BlogFaqCatalog
         $items = [
             'convert-pdf-to-editable-word-without-losing-formatting' => [
                 [
-                    'q' => 'How can I convert a PDF to DOCX without losing formatting for free?',
-                    'a' => 'Upload your PDF (up to 25 MB) to Formnexa’s PDF to Word converter, choose Editable Text for rewriting digital documents or Visual Layout for exact visual preservation, and download your watermark-free .docx file with no sign-up required.',
+                    'q' => 'How can I convert a PDF to DOCX for free?',
+                    'a' => 'Upload your PDF (up to 25 MB) to Formnexa’s PDF to Word converter, choose Editable Text to extract headings, lists, and paragraphs as native text or Visual Layout to embed page frames (up to 25 pages), and download a watermark-free .docx file.',
                 ],
                 [
                     'q' => 'What is the difference between Editable Text mode and Visual Layout mode?',
-                    'a' => 'Editable Text extracts digital headings, bullet lists, and paragraphs into native Microsoft Word text you can rewrite directly. Visual Layout embeds exact rendered page frames inside the .docx (up to 25 pages) so multi-column brochures, graphics, and scanned pages keep their original appearance.',
+                    'a' => 'Editable Text extracts digital headings, bullet lists, and paragraphs into native Microsoft Word text styled in Calibri so you can rewrite directly. Visual Layout embeds rendered page images inside the .docx (up to 25 pages) so multi-column brochures, graphics, and scanned pages keep their original appearance.',
                 ],
                 [
-                    'q' => 'Will converting PDF to DOC or DOCX break complex tables and multi-column designs?',
-                    'a' => 'Because PDFs store glyphs at fixed coordinates while Word uses reflowable document flow, complex multi-column magazine layouts and dense tables may simplify in Editable Text mode. Selecting Visual Layout mode preserves exact visual alignment when appearance matters more than editing individual words.',
+                    'q' => 'Does Editable Text reconstruct complex tables and multi-column designs?',
+                    'a' => 'No. Editable Text extracts linear headings, bullet lists, and paragraphs cleanly rather than rebuilding multi-column boxes or nested Word tables cell-by-cell. Pick Visual Layout when keeping complex visual alignment matters more than editing individual words, or use PDF to Excel for tabular data.',
                 ],
                 [
                     'q' => 'Can Formnexa convert a scanned image PDF into editable Word text?',

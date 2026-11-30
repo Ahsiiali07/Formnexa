@@ -26,10 +26,10 @@
             <div class="space-y-4 text-sm text-[#46534b] leading-relaxed">
                 <h2 class="font-display text-xl font-extrabold text-[#17211b]">What Tools Formnexa Provides</h2>
                 <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>12 Business Document Generators:</strong> Invoices, receipts, quotes, estimates, credit notes, purchase orders, sales orders, proforma invoices, timesheets, work orders, account statements, and packing slips.</li>
+                    <li><strong>{{ count(\App\Http\Controllers\InvoiceController::$generators) }} Business Document Generators:</strong> Invoices, receipts, quotes, estimates, credit notes, purchase orders, sales orders, proforma invoices, timesheets, work orders, account statements, and packing slips.</li>
                     <li><strong>ATS Resume Suite:</strong> Live resume builder across {{ count(\App\Support\ResumeCatalog::templates()) }} layouts, existing-CV importer, and diagnostic <a href="{{ route('resume.checker') }}" class="text-[#184f3a] font-semibold underline">ATS Resume Checker</a>.</li>
                     <li><strong>Career &amp; Payroll Makers:</strong> Free Resignation Letter Maker and Paystub / Salary Slip Generator.</li>
-                    <li><strong>10 PDF File Converters:</strong> Bidirectional conversions including PDF to Word, Word (DOCX) to PDF, PDF to PowerPoint, Excel to PDF, JPG to PDF, HTML to PDF, PDF to Excel, and PDF to PDF/A.</li>
+                    <li><strong>{{ count(\App\Support\ConverterCatalog::all()) }} PDF File Converters:</strong> Bidirectional conversions including PDF to Word, Word (DOCX) to PDF, PDF to PowerPoint, Excel to PDF, JPG to PDF, HTML to PDF, PDF to Excel, and PDF to PDF/A.</li>
                 </ul>
             </div>
 

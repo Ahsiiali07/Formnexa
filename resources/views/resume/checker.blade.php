@@ -191,7 +191,7 @@
                             <span>Fix in Resume Builder</span>
                             <span class="ml-1.5">&rarr;</span>
                         </a>
-                        <div class="text-[11px] text-white/70 mt-2">Loads your content into 29 ATS layouts</div>
+                        <div class="text-[11px] text-white/70 mt-2">Loads your content into {{ count(\App\Support\ResumeCatalog::templates()) }} ATS layouts</div>
                     </div>
 
                 </div>
@@ -547,13 +547,8 @@
                     ],
                 ];
             @endphp
-            <div class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-4">
+            <div class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm">
                 <x-faq :items="$faqItems" heading="Frequently Asked Questions About ATS Resume Scanning" eyebrow="ATS Help" />
-                <div class="pt-2 text-xs">
-                    <a href="{{ route('trust.files') }}" rel="nofollow" class="font-bold text-[#184f3a] hover:underline">
-                        How Formnexa handles uploaded resume files &rarr;
-                    </a>
-                </div>
             </div>
 
             {{-- 7. Next-Step CTAs & Related Tools --}}

@@ -8,6 +8,7 @@ use App\Support\BlogFaqCatalog;
 use App\Support\ConverterCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -31,7 +32,10 @@ class BlogController extends Controller
         $categories = BlogPost::categories();
         $search = trim((string) $request->query('q', ''));
 
-        $baseQuery = BlogPost::published()->orderByDesc('published_at')->orderByDesc('id');
+        $baseQuery = BlogPost::published()
+            ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
+            ->orderByDesc('published_at')
+            ->orderByDesc('id');
 
         if ($search !== '') {
             $baseQuery->where(function ($q) use ($search) {
@@ -47,6 +51,7 @@ class BlogController extends Controller
             : null;
 
         $categoryCounts = BlogPost::published()
+            ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
             ->selectRaw('category, COUNT(*) as total')
             ->groupBy('category')
             ->pluck('total', 'category')
@@ -55,9 +60,9 @@ class BlogController extends Controller
         $topicGroups = [];
         if ($search === '' && $posts->currentPage() === 1) {
             $topicGroups = [
-                'Resume and ATS' => BlogPost::published()->where('category', 'resumes')->orderByDesc('published_at')->take(4)->get(),
-                'Careers' => BlogPost::published()->where('category', 'business-docs')->where('slug', 'like', '%resign%')->orderByDesc('published_at')->take(4)->get(),
-                'Invoicing and Payroll' => BlogPost::published()->whereIn('category', ['invoicing', 'global-billing'])->orderByDesc('published_at')->take(4)->get(),
+                'Resume and ATS' => BlogPost::published()->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)->where('category', 'resumes')->orderByDesc('published_at')->take(4)->get(),
+                'Careers' => BlogPost::published()->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)->where('category', 'business-docs')->where('slug', 'like', '%resign%')->orderByDesc('published_at')->take(4)->get(),
+                'Invoicing and Payroll' => BlogPost::published()->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)->whereIn('category', ['invoicing', 'global-billing'])->orderByDesc('published_at')->take(4)->get(),
             ];
         }
 
@@ -103,12 +108,14 @@ class BlogController extends Controller
         $categoryLabel = $categories[$category];
 
         $posts = BlogPost::published()
+            ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
             ->where('category', $category)
             ->orderByDesc('published_at')
             ->orderByDesc('id')
             ->paginate(9);
 
         $categoryCounts = BlogPost::published()
+            ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
             ->selectRaw('category, COUNT(*) as total')
             ->groupBy('category')
             ->pluck('total', 'category')
@@ -177,7 +184,7 @@ class BlogController extends Controller
     /**
      * Individual Blog Post Page (/blog/{slug})
      */
-    public function show(string $slug): View
+    public function show(string $slug): View|Response
     {
         $post = BlogPost::where('slug', $slug)->firstOrFail();
 
@@ -187,6 +194,7 @@ class BlogController extends Controller
 
         $relatedPosts = BlogPost::published()
             ->where('id', '!=', $post->id)
+            ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
             ->orderByRaw('CASE WHEN category = ? THEN 0 ELSE 1 END', [$post->category])
             ->orderByDesc('published_at')
             ->take(3)
@@ -201,7 +209,7 @@ class BlogController extends Controller
             'published_time' => ($post->published_at ?? $post->created_at)?->toIso8601String(),
             'modified_time' => ($post->updated_at ?? $post->published_at ?? $post->created_at)?->toIso8601String(),
         ];
-        if (!$post->is_published) {
+        if ($post->shouldNoindex()) {
             $seo['robots'] = 'noindex,nofollow';
         }
 
@@ -215,7 +223,7 @@ class BlogController extends Controller
             }
         }
 
-        return view('blog.show', [
+        $payload = [
             'post' => $post,
             'toc' => $post->tableOfContents(),
             'renderedHtml' => $post->renderedContent(),
@@ -223,7 +231,14 @@ class BlogController extends Controller
             'relatedPosts' => $relatedPosts,
             'resumeTemplates' => $resumeTemplates,
             'seo' => $seo,
-        ]);
+        ];
+
+        if ($post->shouldNoindex()) {
+            return response()->view('blog.show', $payload)
+                ->header('X-Robots-Tag', 'noindex, nofollow');
+        }
+
+        return view('blog.show', $payload);
     }
 
     /**

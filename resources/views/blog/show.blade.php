@@ -46,9 +46,29 @@
             {{-- Article Prose Body --}}
             <article class="lg:col-span-8 min-w-0">
 
+                @if($post->resolveToolUrl())
+                    <div class="mb-8 rounded-2xl bg-[#f2f8f4] border border-[#c8f3dc] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#184f3a]">Free Formnexa Tool</span>
+                            <div class="font-display text-base sm:text-lg font-extrabold text-[#17211b]">
+                                {{ $post->featured_tool_label ?: 'Open the Matching Formnexa Tool' }}
+                            </div>
+                        </div>
+                        <a href="{{ $post->resolveToolUrl() }}"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#184f3a] hover:bg-[#123e2d] text-white text-xs font-bold transition shrink-0 whitespace-nowrap">
+                            <span>Open Tool</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                @endif
+
+                <div class="max-w-none">
+                    {!! $renderedHtml !!}
+                </div>
+
                 {{-- Prominent ATS Resume Builder & Template Showcase Widget for Resume Guides --}}
                 @if($post->category === 'resumes' && !empty($resumeTemplates))
-                    <div class="mb-10 rounded-3xl bg-gradient-to-b from-[#f2f8f4] to-white border-2 border-[#c8f3dc] p-6 sm:p-8 shadow-sm space-y-6">
+                    <div class="mt-10 rounded-3xl bg-gradient-to-b from-[#f2f8f4] to-white border-2 border-[#c8f3dc] p-6 sm:p-8 shadow-sm space-y-6">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#dfe4df]">
                             <div class="space-y-1">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#c8f3dc] text-[#184f3a] font-mono text-[11px] font-bold uppercase tracking-wider">
@@ -138,26 +158,6 @@
                     </div>
                 @endif
 
-                @if($post->resolveToolUrl())
-                    <div class="mb-8 rounded-2xl bg-[#f2f8f4] border border-[#c8f3dc] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="space-y-0.5">
-                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#184f3a]">Free Formnexa Tool</span>
-                            <div class="font-display text-base sm:text-lg font-extrabold text-[#17211b]">
-                                {{ $post->featured_tool_label ?: 'Open the Matching Formnexa Tool' }}
-                            </div>
-                        </div>
-                        <a href="{{ $post->resolveToolUrl() }}"
-                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#184f3a] hover:bg-[#123e2d] text-white text-xs font-bold transition shrink-0 whitespace-nowrap">
-                            <span>Open Tool</span>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
-                    </div>
-                @endif
-
-                <div class="max-w-none">
-                    {!! $renderedHtml !!}
-                </div>
-
                 @if(!empty($postFaqs))
                     <div class="mt-10 pt-8 border-t border-[#dfe4df]">
                         <x-faq :items="$postFaqs" heading="Frequently Asked Questions" eyebrow="Quick Answers" />
@@ -240,7 +240,7 @@
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
                             <a href="{{ route('convert.hub') }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition">
-                                <span>10 PDF Converters</span>
+                                <span>All {{ count(\App\Support\ConverterCatalog::all()) }} PDF Converters</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>

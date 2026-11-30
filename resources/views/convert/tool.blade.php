@@ -473,11 +473,6 @@
                         <p class="text-xs sm:text-sm text-[#46534b] leading-relaxed">
                             Your uploaded document is processed on-demand strictly for this conversion and delivered directly back to your browser. No account, email address, or permanent cloud storage is required.
                         </p>
-                        <p class="pt-1">
-                            <a href="{{ route('trust.files') }}" rel="nofollow" class="text-xs font-bold text-[#184f3a] hover:underline">
-                                Read how we handle your files &rarr;
-                            </a>
-                        </p>
                     </div>
                 </div>
             </div>

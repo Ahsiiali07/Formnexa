@@ -570,7 +570,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#dfe4df]">
                 <div>
                     <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#184f3a]">Complete Suite Directory</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-[#17211b] mt-0.5 tracking-tight">All 12 document generators and 10 PDF converters</h2>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#17211b] mt-0.5 tracking-tight">All {{ count(\App\Http\Controllers\InvoiceController::$generators) }} document generators and {{ count(\App\Support\ConverterCatalog::all()) }} PDF converters</h2>
                 </div>
                 <div class="inline-flex flex-wrap gap-1.5 bg-white p-1 rounded-xl border border-[#dfe4df]">
                     <button type="button" @click="dirTab = 'docs'"
@@ -1008,7 +1008,7 @@
                 <div class="fn-customer" style="justify-content: center;">
                     <div style="text-align: center;">
                         <strong style="color: #ffffff; font-size: 15px;">Free &amp; Open Document Tools</strong>
-                        <span style="color: var(--mint); font-size: 13px; display: block; margin-top: 2px;">12 Business Generators &bull; 10 PDF Converters &bull; ATS Resume Builder</span>
+                        <span style="color: var(--mint); font-size: 13px; display: block; margin-top: 2px;">{{ count(\App\Http\Controllers\InvoiceController::$generators) }} Business Generators &bull; {{ count(\App\Support\ConverterCatalog::all()) }} PDF Converters &bull; ATS Resume Builder</span>
                     </div>
                 </div>
             </div>

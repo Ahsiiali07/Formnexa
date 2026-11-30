@@ -71,6 +71,7 @@ class GenerateSitemap extends Command
         try {
             if (Schema::hasTable('blog_posts')) {
                 BlogPost::published()
+                    ->whereNotIn('slug', BlogPost::NOINDEX_DRAFT_SLUGS)
                     ->orderByDesc('published_at')
                     ->get(['slug', 'updated_at', 'published_at'])
                     ->each(function (BlogPost $post) use (&$entries, $baseUrl): void {

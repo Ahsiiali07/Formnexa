@@ -33,8 +33,8 @@ The Earnings table records every component of pay **before** taxes or withholdin
 
 | Line Item | How Calculated | Purpose |
 |---|---|---|
-| **Regular Earnings** | Hours &times; Hourly Rate, or fixed period salary | Base pay for standard contracted hours |
-| **Overtime Pay (e.g., 1.5x)** | Overtime Hours &times; Overtime Rate | Extra wages for eligible overtime hours (`TODO: verify` local overtime rules) |
+| **Regular Earnings** | Hours × Hourly Rate, or fixed period salary | Base pay for standard contracted hours |
+| **Overtime Pay (e.g., 1.5x)** | Overtime Hours × Overtime Rate | Extra wages for eligible overtime hours (`TODO: verify` local overtime rules) |
 | **Allowances & Stipends** | Fixed monthly or period allowance | Housing, medical, meal, or transport lines common on international slips |
 | **Bonus / Commission** | Current period amount + YTD | Performance incentives, holiday bonuses, or sales commissions |
 
@@ -110,7 +110,7 @@ Knowing which terminology and format matches your local team keeps HR documentat
 
 | Term | Primary Regions | Common Pay Cycles | Key Structure Characteristics |
 |---|---|---|---|
-| **Paystub / Check Stub** | United States, Canada | Weekly, Bi-Weekly, Semi-Monthly | Hourly &times; rate lines, overtime, EIN, masked SSN, YTD columns |
+| **Paystub / Check Stub** | United States, Canada | Weekly, Bi-Weekly, Semi-Monthly | Hourly × rate lines, overtime, EIN, masked SSN, YTD columns |
 | **Payslip** | UK, Ireland, EU, Australia | Monthly or Weekly | Tax code, National Insurance (UK), Superannuation (AU), pension |
 | **Salary Slip** | Pakistan, India, UAE, Saudi Arabia | Monthly | Basic Salary + itemized House Rent, Medical & Transport allowances |
 
@@ -199,7 +199,7 @@ Understanding exactly how payroll moves from gross pay to net pay prevents confu
 - **Hourly Employees:** Multiply regular hours worked by the hourly rate, add any eligible overtime (`overtime hours × overtime rate`), and add any period bonuses (`TODO: verify` local overtime rules and thresholds).
 
 ### How to Calculate Net Pay
-> **Net Pay = Total Gross Pay &minus; Pre-Tax Benefit Deductions &minus; Payroll &amp; Income Taxes &minus; Post-Tax Deductions**
+> **Net Pay = Total Gross Pay − Pre-Tax Benefit Deductions − Payroll & Income Taxes − Post-Tax Deductions**
 
 *(Technical note: Formnexa's paystub maker multiplies `hours × rate`, totals gross pay, and subtracts your manually entered deduction lines automatically—it does not compute statutory government tax brackets on its own.)*
 
@@ -397,14 +397,14 @@ The foundational fixed pay component (`e.g., PKR 140,000` or `AED 10,000`). Empl
 
 Here is how a clean monthly statement organizes totals for a salaried team member:
 
-> **Company:** Crescent Digital Systems (Pvt.) Ltd. &bull; Tax/Reg #: [Optional NTN / TRN]  
-> **Employee:** Saad Ahmed &bull; Title: Senior Software Engineer &bull; ID: EMP-2041  
-> **Pay Period:** Monthly (`Nov 1 – Nov 30`) &bull; **Payment Method:** Bank Transfer
+> **Company:** Crescent Digital Systems (Pvt.) Ltd. • Tax/Reg #: [Optional NTN / TRN]  
+> **Employee:** Saad Ahmed • Title: Senior Software Engineer • ID: EMP-2041  
+> **Pay Period:** Monthly (`Nov 1 – Nov 30`) • **Payment Method:** Bank Transfer
 >
 > **Earnings:**  
 > - Basic Salary: 140,000.00  
 > - House Rent Allowance: 35,000.00  
-> - Medical &amp; Conveyance Allowance: 15,000.00  
+> - Medical & Conveyance Allowance: 15,000.00  
 > **Total Gross Salary:** 190,000.00
 >
 > **Deductions:**  

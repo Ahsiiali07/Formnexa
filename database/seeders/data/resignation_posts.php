@@ -69,7 +69,7 @@ Close with *"Sincerely,"* and your name. Whenever you have a normal working rela
 ## Ready-to-Use Resignation Letter Sample
 
 > **[Your Name]**  
-> [Your City, State] &bull; [Personal Email] &bull; [Phone Number]
+> [Your City, State] • [Personal Email] • [Phone Number]
 >
 > [Date]
 >

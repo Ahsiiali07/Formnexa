@@ -432,6 +432,8 @@ class ToolSeoCatalog
      */
     public static function converter(string $slug): array
     {
+        $allConvertersLabel = 'All ' . count(ConverterCatalog::all()) . ' PDF Converters';
+
         $items = [
             'jpg-to-pdf' => [
                 'steps' => [
@@ -450,22 +452,22 @@ class ToolSeoCatalog
                 'related' => [
                     ['PDF to JPG Converter', '/convert/pdf-to-jpg'],
                     ['Word to PDF Converter', '/convert/word-to-pdf'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'word-to-pdf' => [
                 'steps' => [
                     'Select your Word file (`.docx`, `.rtf`, `.odt`, or `.txt`) up to 25 MB.',
                     'Choose your paper size (A4 or US Letter) and click Convert Word to PDF.',
-                    'Download your locked-layout PDF immediately on desktop or mobile.',
+                    'Download your share-ready PDF immediately on desktop or mobile.',
                 ],
                 'guide_url' => '/blog/word-file-to-pdf-converter-docx-free-guide',
                 'guide_label' => 'Read the DOCX to PDF conversion guide',
-                'preserved' => 'Converts `.docx` headings, paragraphs, bullet lists, tables, and embedded images cleanly into a portable PDF without watermarks.',
-                'limitations' => 'Legacy binary `.doc` files should be saved as `.docx` first; proprietary desktop fonts not installed in web rendering fall back to clean standard sans-serif typography.',
+                'preserved' => 'Converts `.docx` headings, paragraphs, bullet lists, tables, and embedded images into a clean A4 or US Letter PDF without watermarks.',
+                'limitations' => 'Legacy binary `.doc` files should be saved as `.docx` first; proprietary desktop fonts fall back to standard sans-serif typography (DejaVu Sans / Arial), which can slightly shift line wraps or complex spacing.',
                 'faqs' => [
-                    ['q' => 'How do I convert DOCX to PDF online?', 'a' => 'Upload your `.docx` file (up to 25 MB) into Formnexa’s DOCX to PDF converter, pick A4 or Letter size, and click Convert Word to PDF to download immediately.'],
-                    ['q' => 'Does it keep my Word formatting?', 'a' => 'Yes. Structured DOCX headings, bullet lists, paragraphs, tables, and embedded images render cleanly into A4 or US Letter PDFs so layout never shifts across phones or Macs.'],
+                    ['q' => 'How do I convert DOCX to PDF online?', 'a' => 'Upload your `.docx`, `.rtf`, `.odt`, or `.txt` file (up to 25 MB) into Formnexa’s DOCX to PDF converter, pick A4 or Letter size, and click Convert Word to PDF to download immediately.'],
+                    ['q' => 'Does it keep my Word formatting?', 'a' => 'Structured DOCX headings, bullet lists, paragraphs, tables, and embedded images render cleanly into A4 or US Letter PDFs. Proprietary desktop fonts fall back to standard sans-serif typography (DejaVu Sans / Arial), so tight line breaks or custom floating boxes may reflow slightly.'],
                     ['q' => 'Is this DOCX to PDF converter free?', 'a' => 'Yes—completely free on desktop and mobile with zero watermarks and no sign-up required.'],
                     ['q' => 'Need to edit the PDF back in Word later?', 'a' => 'Use our reverse PDF to Word converter anytime.'],
                 ],
@@ -474,7 +476,7 @@ class ToolSeoCatalog
                     ['PDF to Word Converter', '/convert/pdf-to-word'],
                     ['ATS Resume Builder', '/resume-builder'],
                     ['Excel to PDF Converter', '/convert/excel-to-pdf'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'powerpoint-to-pdf' => [
@@ -494,7 +496,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['PDF to PowerPoint Converter', '/convert/pdf-to-powerpoint'],
                     ['Word to PDF Converter', '/convert/word-to-pdf'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'excel-to-pdf' => [
@@ -514,7 +516,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['PDF to Excel Converter', '/convert/pdf-to-excel'],
                     ['Free Invoice Generator', '/invoice-generator'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'html-to-pdf' => [
@@ -534,7 +536,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['PDF to JPG Converter', '/convert/pdf-to-jpg'],
                     ['Free Invoice Generator', '/invoice-generator'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'pdf-to-jpg' => [
@@ -554,23 +556,24 @@ class ToolSeoCatalog
                 'related' => [
                     ['JPG to PDF Converter', '/convert/jpg-to-pdf'],
                     ['PDF to Word Converter', '/convert/pdf-to-word'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'pdf-to-word' => [
                 'steps' => [
                     'Drop your `.pdf` file (up to 25 MB) into the upload box.',
-                    'Choose Editable Text mode to edit paragraphs and headings, or Visual Layout mode to keep multi-column pages intact.',
+                    'Choose Editable Text mode to extract headings, lists, and paragraphs, or Visual Layout mode to embed exact page images (up to 25 pages).',
                     'Click Convert and download your `.docx` file ready for Microsoft Word, Google Docs, or LibreOffice.',
                 ],
                 'guide_url' => '/blog/convert-pdf-to-editable-word-without-losing-formatting',
                 'guide_label' => 'Read full PDF to Word formatting guide',
-                'preserved' => 'In Editable Text mode, digital PDF headings, bullet lists, and paragraphs extract into native `.docx` text. In Visual Layout mode (up to 25 pages), exact page appearance and graphics stay intact inside Word.',
-                'limitations' => 'Scanned image-only PDFs do not have an embedded text layer for OCR, so Formnexa automatically uses Visual Layout mode rather than returning an empty file.',
+                'preserved' => 'In Editable Text mode, digital PDF headings, bullet lists, and paragraphs extract into native `.docx` text styled cleanly in Calibri. In Visual Layout mode (up to 25 pages), rendered page images keep multi-column alignment and graphics intact inside Word.',
+                'limitations' => 'Editable Text does not rebuild complex multi-column grids or editable Word tables cell-by-cell, and custom PDF fonts switch to Word typography. Scanned image-only PDFs have no text layer for OCR, so Formnexa automatically uses Visual Layout page images instead of returning an empty file.',
                 'faqs' => [
-                    ['q' => 'How can I convert PDF to DOCX without losing formatting?', 'a' => 'Formnexa reconstructs paragraphs, headings, tables, and alignment so your converted Word (.docx) file matches the original PDF layout cleanly without scrambling.'],
-                    ['q' => 'Which mode should I pick — Editable or Visual?', 'a' => 'Choose Editable Text when you want to edit paragraphs or copy text inside Word; choose Visual Layout when exact visual appearance matters most.'],
-                    ['q' => 'Will scanned PDFs become editable text?', 'a' => 'Scanned image PDFs have no embedded text layer, so Visual Mode preserves exact page graphics cleanly without distorting them.'],
+                    ['q' => 'How can I convert a PDF to DOCX for free?', 'a' => 'Upload your PDF (up to 25 MB), pick Editable Text to extract headings, bullet lists, and paragraphs into native Word text, or choose Visual Layout to embed rendered page frames (up to 25 pages) inside `.docx`.'],
+                    ['q' => 'Which mode should I pick — Editable or Visual?', 'a' => 'Choose Editable Text when you want to edit headings, lists, and paragraphs directly in Word (`Calibri` default styling); choose Visual Layout when keeping complex multi-column designs or graphics visually intact matters more than editing individual words.'],
+                    ['q' => 'Does Editable Text preserve complex Word tables and columns?', 'a' => 'No. Editable Text extracts linear headings, bullet lists, and paragraphs rather than reconstructing nested tables or floating columns. Use Visual Layout (up to 25 pages) to preserve exact page visuals, or use PDF to Excel for tabular data.'],
+                    ['q' => 'Will scanned PDFs become editable text?', 'a' => 'No. Scanned image PDFs have no embedded text layer and Formnexa does not perform OCR, so it automatically preserves scanned pages as Visual Layout page images cleanly inside `.docx`.'],
                     ['q' => 'Is PDF to Word free without page watermarks?', 'a' => 'Yes, downloaded `.docx` files contain zero watermarks.'],
                     ['q' => 'Need to turn edited Word docs back into PDF?', 'a' => 'Use our Word to PDF converter once your edits are done.'],
                 ],
@@ -579,7 +582,7 @@ class ToolSeoCatalog
                     ['Word to PDF Converter', '/convert/word-to-pdf'],
                     ['PDF to Excel Converter', '/convert/pdf-to-excel'],
                     ['PDF to PowerPoint Converter', '/convert/pdf-to-powerpoint'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'pdf-to-powerpoint' => [
@@ -600,7 +603,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['PowerPoint to PDF Converter', '/convert/powerpoint-to-pdf'],
                     ['PDF to Word Converter', '/convert/pdf-to-word'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'pdf-to-excel' => [
@@ -620,7 +623,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['Excel to PDF Converter', '/convert/excel-to-pdf'],
                     ['PDF to Word Converter', '/convert/pdf-to-word'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
             'pdf-to-pdfa' => [
@@ -640,7 +643,7 @@ class ToolSeoCatalog
                 'related' => [
                     ['PDF to Word Converter', '/convert/pdf-to-word'],
                     ['Word to PDF Converter', '/convert/word-to-pdf'],
-                    ['All 10 PDF Converters', '/convert'],
+                    [$allConvertersLabel, '/convert'],
                 ],
             ],
         ];

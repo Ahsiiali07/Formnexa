@@ -133,10 +133,10 @@
                                     </div>
                                 </a>
                                 <a href="{{ route('resume.templates') }}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f8f8f3] transition group border-t border-[#dfe4df] pt-2.5">
-                                    <span class="w-8 h-8 rounded-lg bg-[#fff0e8] text-[#b45309] border border-[#fed7c3] flex items-center justify-center shrink-0 font-mono font-bold text-[11px]">29</span>
+                                    <span class="w-8 h-8 rounded-lg bg-[#fff0e8] text-[#b45309] border border-[#fed7c3] flex items-center justify-center shrink-0 font-mono font-bold text-[11px]">{{ count(\App\Support\ResumeCatalog::templates()) }}</span>
                                     <div>
                                         <div class="text-xs font-bold text-[#17211b] group-hover:text-[#184f3a]">Resume Templates Gallery</div>
-                                        <div class="text-[11px] text-[#68736d] mt-0.5">29 editorial serif &amp; ATS themes</div>
+                                        <div class="text-[11px] text-[#68736d] mt-0.5">{{ count(\App\Support\ResumeCatalog::templates()) }} editorial serif &amp; ATS themes</div>
                                     </div>
                                 </a>
                                 <a href="{{ route('letter.resignation') }}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f8f8f3] transition group border-t border-[#dfe4df] pt-2.5">

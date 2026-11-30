@@ -7,7 +7,7 @@ return [
     'default_image' => 'images/og/default.jpg', // 1200x630 px
     'defaults' => [
         'title' => 'Free Invoice Maker, ATS Resume Builder & PDF Tools | Formnexa',
-        'description' => 'Create invoices, build ATS-friendly resumes and convert PDF to Word online. 12 business document tools and 10 PDF converters. Free, no watermark.',
+        'description' => 'Create invoices, build ATS-friendly resumes and convert PDF to Word online. ' . count(\App\Http\Controllers\InvoiceController::$generators) . ' business document tools and ' . count(\App\Support\ConverterCatalog::all()) . ' PDF converters. Free, no watermark.',
         'robots' => 'index,follow,max-image-preview:large',
         'type' => 'website',
     ],

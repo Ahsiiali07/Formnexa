@@ -5,7 +5,7 @@ $d = '2026-11-19';
 return [
     '/' => [
         'title' => 'Free Invoice Maker, ATS Resume Builder & PDF Tools | Formnexa',
-        'description' => 'Create invoices, build ATS-friendly resumes and convert PDF to Word online. 12 business document tools and 10 PDF converters. Free, no watermark.',
+        'description' => 'Create invoices, build ATS-friendly resumes and convert PDF to Word online. ' . count(\App\Http\Controllers\InvoiceController::$generators) . ' business document tools and ' . count(\App\Support\ConverterCatalog::all()) . ' PDF converters. Free, no watermark.',
         'updated' => $d,
     ],
 
@@ -154,7 +154,7 @@ return [
 
     // ---------- PDF converters ----------
     'convert' => [
-        'title' => 'Free Online PDF Converter – 10 Tools | Formnexa',
+        'title' => 'Free Online PDF Converter – ' . count(\App\Support\ConverterCatalog::all()) . ' Tools | Formnexa',
         'description' => 'Convert JPG, Word, Excel, PowerPoint and HTML to PDF, or turn PDFs into Word, Excel, JPG and more. Free online file converters with zero watermark.',
         'updated' => $d,
     ],
@@ -169,8 +169,8 @@ return [
         'updated' => $d,
     ],
     'convert/word-to-pdf' => [
-        'title' => 'Word to PDF Converter (DOCX to PDF) Free Online',
-        'description' => 'Convert Word and DOCX files to PDF online in seconds. Free, keeps your formatting. Works on desktop and mobile.',
+        'title' => 'Word to PDF Converter (DOCX to PDF) Free | Formnexa',
+        'description' => 'Convert DOCX, RTF, ODT, and TXT files to A4 or US Letter PDF free online. Keeps headings, lists, tables, and images clean.',
         'updated' => $d,
     ],
     'convert/powerpoint-to-pdf' => [
@@ -194,8 +194,8 @@ return [
         'updated' => $d,
     ],
     'convert/pdf-to-word' => [
-        'title' => 'PDF to Word Converter: Free, Keeps Formatting | Formnexa',
-        'description' => 'Turn any PDF into an editable Word document in seconds. Free, no signup, layout preserved.',
+        'title' => 'PDF to Word Converter Free Online (.DOCX) | Formnexa',
+        'description' => 'Convert PDF to Word (.docx) free with no sign-up. Choose Editable Text for paragraphs and lists, or Visual Layout to embed page frames.',
         'updated' => $d,
     ],
     'convert/pdf-to-powerpoint' => [
@@ -298,8 +298,8 @@ return [
         'updated' => $d,
     ],
     'how-we-handle-your-files' => [
-        'title' => 'How We Handle Your Files (Draft) | Formnexa',
-        'description' => 'Draft technical explanation of how Formnexa processes uploaded PDFs, Word documents, and resumes.',
+        'title' => 'How Formnexa Handles Your Files | Formnexa',
+        'description' => 'Plain-language summary of how Formnexa handles uploaded PDFs, Word documents, and resumes.',
         'robots' => 'noindex,nofollow',
         'updated' => $d,
     ],

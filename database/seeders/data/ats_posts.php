@@ -81,7 +81,7 @@ If your scan lands below 75, these five focused updates usually resolve most war
 4. **Keep contact info inside the body:** Move phone numbers, email addresses, and LinkedIn links out of document headers or footers into the main page body below your name.
 5. **Tailor keywords honestly:** Paste the specific role requirements into the [free ATS resume checker](/ats-resume-checker), review the missing terms list, and add only authentic skills you have genuinely applied on the job.
 
-For step-by-step instructions on checking formatting manually, read [how to check if your resume is ATS-friendly](/blog/how-to-check-if-your-resume-is-ats-friendly), or review our guide on [what an ATS-based resume looks like](/blog/what-is-an-ats-based-resume-guide). Ready to start fresh? Browse [29 ATS-friendly resume templates](/resume-templates) built with clean, linear hierarchy. For broader federal guidance on plain-English resume structure, see [USAJOBS Resume Tips](https://www.usajobs.gov/Help/faq/application/documents/resume/what-to-include/).
+For step-by-step instructions on checking formatting manually, read [how to check if your resume is ATS-friendly](/blog/how-to-check-if-your-resume-is-ats-friendly), or review our guide on [what an ATS-based resume looks like](/blog/what-is-an-ats-based-resume-guide). Ready to start fresh? Browse [__TEMPLATE_COUNT__ ATS-friendly resume templates](/resume-templates) built with clean, linear hierarchy. For broader federal guidance on plain-English resume structure, see [USAJOBS Resume Tips](https://www.usajobs.gov/Help/faq/application/documents/resume/what-to-include/).
 MD,
     ],
     [
@@ -146,7 +146,7 @@ Once your document passes the manual text test, run a full diagnostic audit usin
 1. **Upload or paste text:** Drop in your `.pdf`, `.docx`, or `.txt` resume (max 10 MB), or paste raw resume text directly. No sign-up is required, and scans are unlimited.
 2. **Optionally add a target job description:** Paste the role's responsibilities and requirements to inspect matched and missing keywords side by side.
 3. **Inspect all five audit cards:** Review Contact Information, Section Structure, Impact & Action Verbs, ATS Formatting Safety, and Target Keyword Match.
-4. **Apply fixes fast:** Update wording locally, or click **Fix in Resume Builder** to import your parsed content directly into any of Formnexa's [29 ATS-friendly templates](/resume-templates).
+4. **Apply fixes fast:** Update wording locally, or click **Fix in Resume Builder** to import your parsed content directly into any of Formnexa's [__TEMPLATE_COUNT__ ATS-friendly templates](/resume-templates).
 
 ## Quick Troubleshooting Guide for Failed Checks
 

@@ -3,7 +3,9 @@
 namespace Database\Seeders;
 
 use App\Models\BlogPost;
+use App\Support\ResumeCatalog;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Carbon;
 
 class BlogPostSeeder extends Seeder
 {
@@ -112,7 +114,7 @@ Already have an outdated PDF or DOCX resume sitting on your laptop? You do not n
 
 - Open the [Free ATS Resume Builder](/resume-builder) and click **Import CV / Paste Text**.
 - Upload your existing PDF, DOCX, or TXT resume or paste raw LinkedIn profile text.
-- Review the parsed sections, switch instantly across **29 curated CV templates**, and export a watermark-free A4 PDF.
+- Review the parsed sections, switch instantly across **__TEMPLATE_COUNT__ curated CV templates**, and export a watermark-free A4 PDF.
 
 If a job application specifically asks for a `.docx` version alongside your PDF, you can pair the builder with our [PDF to Word Converter](/convert/pdf-to-word).
 MD,
@@ -162,63 +164,60 @@ The moment a client pays via card, bank transfer, or cash, issue proof of settle
 MD,
             ],
             [
-                'title' => 'Convert PDF to Word Without Losing Formatting (Free)',
+                'title' => 'How to Convert PDF to Word (.DOCX) Free: Editable Text vs. Visual Layout',
                 'slug' => 'convert-pdf-to-editable-word-without-losing-formatting',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
                 'focus_keyword' => 'convert pdf to docx without losing format',
-                'meta_title' => 'Convert PDF to Word Without Losing Formatting (Free)',
-                'meta_description' => 'Convert a PDF to editable Word without breaking fonts, tables or layout. Free step-by-step guide plus a one-click converter.',
+                'meta_title' => 'Convert PDF to Word Free: Editable vs Visual Mode | Formnexa',
+                'meta_description' => 'Convert PDF to Word (.docx) free. Learn when Editable Text extracts paragraphs cleanly and when Visual Layout keeps complex pages as images.',
                 'featured_tool_route' => 'convert.tool:pdf-to-word',
                 'featured_tool_label' => 'Convert PDF to Word Now (Free)',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'Short answer: upload your PDF, pick Editable Text for rewriting digital pages or Visual Layout for exact page appearance, and download a clean .docx file in seconds with no sign-up.',
+                'excerpt' => 'Short answer: pick Editable Text to extract headings, lists, and paragraphs into native Word text, or Visual Layout to embed page frames (up to 25 pages) inside .docx.',
                 'published_at' => now()->subDays(4),
                 'content' => <<<'MD'
-**Quick answer:** To **convert PDF to DOCX without losing format** (whether you search for *pdf to docx without losing format* or *pdf to doc without losing format*), upload your file to Formnexa's free [PDF to Word Converter](/convert/pdf-to-word). Choose **Editable Text** for native Word paragraphs, headings, and lists on digital PDFs, or **Visual Layout** when keeping exact column alignment, tables, or scanned pages intact matters most—with zero watermarks and no sign-up required.
+**Quick answer:** To convert a PDF into a `.docx` document for free, upload your file to Formnexa's [PDF to Word Converter](/convert/pdf-to-word). Pick **Editable Text** to extract digital headings, bullet lists, and paragraphs into native Word text (`Calibri` default styling), or choose **Visual Layout** when you want exact page frames (up to **25 pages**) embedded inside `.docx` so multi-column graphics and scanned pages keep their original appearance.
 
-> [Convert PDF to Word Free &rarr;](/convert/pdf-to-word) — Supports `.pdf` files up to **25 MB**, offers dual **Editable Text** and **Visual Layout** modes, and exports a clean `.docx` ready for Microsoft Word, Google Docs, or LibreOffice.
+> [Convert PDF to Word Free →](/convert/pdf-to-word) — Supports `.pdf` files up to **25 MB**, offers dual **Editable Text** and **Visual Layout** modes, and exports a `.docx` ready for Microsoft Word, Google Docs, or LibreOffice.
 
 ---
 
-## Why Formatting Breaks When Converting PDF to Word
+## Why Formatting Changes Between PDF and Word
 
 PDF and Microsoft Word (`.docx`) are built on two completely different layout models:
 
-- **PDF uses fixed page coordinates:** Every character, line, and border sits at static $(X, Y)$ coordinates on a page. A standard PDF does not store "paragraphs" or "word-wrapping" rules the way Word does.
+- **PDF uses fixed page coordinates:** Every character, line, and border sits at static horizontal and vertical (X/Y) coordinates on a page. A standard PDF does not store "paragraphs" or "word-wrapping" rules the way Word does.
 - **DOCX uses reflowable document flow:** Microsoft Word relies on flowing paragraphs, dynamic margins, bullet lists, and style rules that shift whenever you edit a word or change a font size.
 
 Copy-pasting straight out of a PDF strips structural cues, turning headings into plain lines and scrambling multi-column spacing. Using a dedicated converter handles the translation cleanly.
 
 ---
 
-## Step-by-Step: How to Convert PDF to Word Without Losing Layout
+## Step-by-Step: How to Convert PDF to Word
 
 1. **Open the converter:** Visit Formnexa's [Free PDF to Word Converter](/convert/pdf-to-word).
 2. **Upload your PDF:** Drag and drop or browse for any `.pdf` file up to **25 MB** (no account or email address needed).
 3. **Choose the right mode for your file:**
    - **Editable Text:** Extracts selectable text from digital PDFs into Microsoft Word headings, bullet points, and editable paragraphs (`Calibri` default styling).
-   - **Visual Layout:** Renders each page cleanly and embeds it inside `.docx` frames (up to **25 pages**) so complex layouts stay visually identical.
+   - **Visual Layout:** Renders each page cleanly and embeds it inside `.docx` frames (up to **25 pages**) so complex layouts stay visually identical as page images.
 4. **Download and review:** Click **Convert PDF to Word**, download your `.docx` file, and open it in Microsoft Word, Google Docs, or LibreOffice.
 
 ---
 
 ## Tables, Multi-Column Layouts, and Complex Designs
 
-Simple single-column letters, contracts, and CVs convert cleanly into editable Word text. Multi-column brochures, side-by-side comparison grids, and dense financial tables behave differently:
+Single-column letters, reports, and text-based CVs convert cleanly into **Editable Text** headings, bullet lists, and paragraphs. Multi-column brochures, decorative sidebars, and nested tables behave differently because **Editable Text** reads text linearly rather than reconstructing floating text boxes or Word tables cell-by-cell:
 
-- **Use Editable Text** when you need to rewrite copy, update numbers, or extract headings and bullet points cleanly.
-- **Use Visual Layout** when the document relies on multi-column grids, decorative sidebars, or complex tables where shifting margins would ruin the visual presentation.
+- **Use Editable Text** when you want to rewrite copy, update numbers, or extract headings and bullet points cleanly into native Word text.
+- **Use Visual Layout** (up to **25 pages**) when the document relies on multi-column grids, decorative sidebars, or complex tables where preserving visual alignment matters more than editing individual words.
 - Working specifically with tabular numbers you want inside spreadsheet cells? Use our [PDF to Excel Converter](/convert/pdf-to-excel) instead of Word.
 
 ---
 
 ## Fonts and Embedded Images
 
-Even an accurate PDF-to-DOCX conversion can look slightly different in Word if your original PDF used custom licensed fonts (for example, bespoke display typography) that are not installed on your device:
-
-- In **Editable Text** mode, Word falls back to standard system fonts when custom PDF fonts are absent locally, which can slightly alter line breaks.
-- In **Visual Layout** mode, page visuals retain their exact original font look and embedded imagery inside Word pages without local font substitution.
+In **Editable Text** mode, output `.docx` documents standardize typography to `Calibri` so paragraphs flow predictably in Microsoft Word, Google Docs, and LibreOffice—meaning custom PDF display fonts are not carried over. In **Visual Layout** mode, each rendered page preserves the exact visual typography and graphics from the original PDF as an embedded image inside Word.
 
 ---
 
@@ -478,16 +477,16 @@ MD,
                 'category_label' => 'PDF & File Conversion',
                 'focus_keyword' => 'how to convert docx to pdf',
                 'meta_title' => 'How to Convert DOCX to PDF for Free (4 Easy Methods)',
-                'meta_description' => 'Learn 4 easy ways to convert DOCX to PDF for free while keeping headings, tables, and page breaks intact on desktop and mobile.',
+                'meta_description' => 'Learn 4 easy ways to convert DOCX to PDF for free while keeping headings, bullet lists, and tables clean on desktop and mobile.',
                 'featured_tool_route' => 'convert.tool:word-to-pdf',
                 'featured_tool_label' => 'Open Free DOCX to PDF Converter',
                 'reading_time_minutes' => 5,
-                'excerpt' => 'Convert Microsoft Word (.docx) files into locked, print-ready PDFs for free on Windows, Mac, Android, or iPhone without broken tables or shifting fonts.',
+                'excerpt' => 'Convert Microsoft Word (.docx) files into shareable PDFs for free on Windows, Mac, Android, or iPhone without needing desktop Office installed.',
                 'published_at' => now()->subHours(24),
                 'content' => <<<'MD'
-Sharing Microsoft Word documents (`.docx`) across different devices often causes unintended layout shifts: missing fonts switch to wider defaults, line wraps push paragraphs onto extra pages, and tables split awkwardly. Converting **DOCX to PDF** locks your formatting before emailing clients, recruiters, or print shops.
+Sharing Microsoft Word documents (`.docx`) across different devices can change how text wraps when recipients lack the same desktop fonts. Converting **DOCX to PDF** turns your headings, paragraphs, bullet lists, tables, and embedded images into a clean A4 or US Letter PDF ready to email or print.
 
-> ⚡ **Fastest option:** Upload your `.docx`, `.rtf`, or `.odt` file to Formnexa's free [Word to PDF Converter (DOCX to PDF)](/convert/word-to-pdf) to download a crisp A4 or US Letter PDF in seconds—no sign-up or watermark.
+> ⚡ **Fastest option:** Upload your `.docx`, `.rtf`, `.odt`, or `.txt` file to Formnexa's free [Word to PDF Converter (DOCX to PDF)](/convert/word-to-pdf) to download a crisp A4 or US Letter PDF in seconds—no sign-up or watermark. (Note: proprietary desktop fonts fall back to standard sans-serif typography during web conversion, so tightly packed line wraps may adjust slightly.)
 
 ---
 
@@ -499,13 +498,13 @@ Sharing Microsoft Word documents (`.docx`) across different devices often causes
 3. Click **Convert Word to PDF** and download your watermark-free PDF immediately.
 
 ### 2. Microsoft Word ("Save As" PDF on Windows or Mac)
-If you already have Microsoft Word installed locally: open your `.docx`, choose **File &rarr; Save As** (or **Export &rarr; Create PDF/XPS**), select **PDF (*.pdf)**, and save.
+If you already have Microsoft Word installed locally: open your `.docx`, choose **File → Save As** (or **Export → Create PDF/XPS**), select **PDF (*.pdf)**, and save.
 
 ### 3. Google Docs (Free Browser Upload & Export)
-Upload the `.docx` file to Google Drive, open it in Google Docs, check pagination, and select **File &rarr; Download &rarr; PDF Document (.pdf)**.
+Upload the `.docx` file to Google Drive, open it in Google Docs, check pagination, and select **File → Download → PDF Document (.pdf)**.
 
 ### 4. LibreOffice Writer (Free Open-Source Desktop Suite)
-Open your Word document inside LibreOffice Writer and click **File &rarr; Export As &rarr; Export Directly as PDF**.
+Open your Word document inside LibreOffice Writer and click **File → Export As → Export Directly as PDF**.
 
 ---
 
@@ -625,7 +624,7 @@ By contrast, an ATS-friendly CV uses a clean linear structure that maps seamless
 Formnexa makes it easy to modernize your CV with zero manual retyping:
 
 1. **Upload or Paste Your Old Resume:** Go to the [Free ATS Resume Builder](/resume-builder) and click **Convert CV to ATS / Import**. Upload your existing Word (.docx) or PDF file, or paste raw text from your LinkedIn profile.
-2. **Select an ATS Template:** Choose from 29 curated layouts in our [Resume Templates Gallery](/resume-templates). Formnexa's parsing engine automatically maps your experience, education, skills, and contact information into standard ATS sections.
+2. **Select an ATS Template:** Choose from __TEMPLATE_COUNT__ curated layouts in our [Resume Templates Gallery](/resume-templates). Formnexa's parsing engine automatically maps your experience, education, skills, and contact information into standard ATS sections.
 3. **Download or Export:** Download your verified ATS CV as a crisp, watermark-free vector PDF. If the employer requests Word format, convert it to DOCX in one click with our built-in [PDF to Word Converter](/convert/pdf-to-word).
 
 ---
@@ -667,12 +666,12 @@ If you already have an existing resume saved as a PDF or DOCX file, you do not n
 
 Formnexa includes an active **ATS CV checker** directly inside the builder. As you customize your CV, the system checks:
 
-- &check; **100% Selectable Text:** Ensures no flattened bitmap images or unreadable vector paths.
-- &check; **Reverse-Chronological Date Syntax:** Formats employment dates cleanly (`03/2022 – Present` or `Mar 2022 – Present`).
-- &check; **Standard Section Ordering:** Keeps contact info, summary, experience, and education in the exact sequence expected by recruiters.
-- &check; **Zero Watermarks or Hidden Fees:** Unlimited free downloads with no sign-up required.
+- ✓ **100% Selectable Text:** Ensures no flattened bitmap images or unreadable vector paths.
+- ✓ **Reverse-Chronological Date Syntax:** Formats employment dates cleanly (`03/2022 – Present` or `Mar 2022 – Present`).
+- ✓ **Standard Section Ordering:** Keeps contact info, summary, experience, and education in the exact sequence expected by recruiters.
+- ✓ **Zero Watermarks or Hidden Fees:** Unlimited free downloads with no sign-up required.
 
-Ready to improve your interview callback rate? [Browse 29 Free ATS CV Templates](/resume-templates) and convert your CV to ATS format today.
+Ready to improve your interview callback rate? [Browse __TEMPLATE_COUNT__ Free ATS CV Templates](/resume-templates) and convert your CV to ATS format today.
 MD,
             ],
             [
@@ -686,8 +685,8 @@ MD,
                 'featured_tool_route' => 'resume.checker',
                 'featured_tool_label' => 'Check Your Resume in the Free ATS Checker',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'ATS means Applicant Tracking System, software employers use to collect and filter applications. Learn the full form, what makes a resume ATS-ready, and compare real before-and-after examples.',
-                'published_at' => now(),
+                'excerpt' => 'Learn the full form of ATS, why clean headings and selectable text help hiring software parse your CV, and compare before-and-after resume examples.',
+                'published_at' => Carbon::parse('2026-11-18 05:36:27'),
                 'content' => <<<'MD'
 **ATS means Applicant Tracking System, software employers use to collect and filter applications.** An **ATS resume** (or **ATS CV**) is a resume formatted with selectable text, clean section headings, and clear dates so hiring software extracts your contact details, work history, education, and skills accurately without scrambling the layout.
 
@@ -809,7 +808,7 @@ Tap the green **Download PDF** button in the mobile header:
 - **Review Before Submitting:** Open the downloaded PDF in your phone's PDF viewer to confirm spacing and verify that there are no accidental autocorrect typos.
 - **No Watermarks, No Paywall:** Formnexa exports clean, vector-rendered PDFs with selectable text. You do not need to enter credit card details or sign up for a trial.
 
-Need to customize an existing resume layout? You can also explore our [29 ATS CV Templates](/resume-templates) or learn [how to edit a PDF CV online for free](/blog/how-to-edit-pdf-cv-online-free-guide).
+Need to customize an existing resume layout? You can also explore our [__TEMPLATE_COUNT__ ATS CV Templates](/resume-templates) or learn [how to edit a PDF CV online for free](/blog/how-to-edit-pdf-cv-online-free-guide).
 MD,
             ],
             [
@@ -945,7 +944,7 @@ You don't have to choose exclusively between visual aesthetics and automated com
 1. **Your Primary ATS CV:** Build a clean, single-column resume on Formnexa's [Free CV Maker](/resume-builder) using templates like *Wall Street ATS Classic* or *Atlantic Flow*. Use this document for all corporate website applications, job boards, and automated portals.
 2. **Your Visual Showcase CV:** Create a styled visual resume or portfolio on Canva to attach when emailing a hiring manager directly, or to bring physically to an in-person interview.
 
-To start building your compliant ATS resume right now, browse our [29 Free Resume Templates](/resume-templates). If you already have a visual resume you want to test and rebuild, try our [ATS Resume Converter](/ats-resume-converter).
+To start building your compliant ATS resume right now, browse our [__TEMPLATE_COUNT__ Free Resume Templates](/resume-templates). If you already have a visual resume you want to test and rebuild, try our [ATS Resume Converter](/ats-resume-converter).
 MD,
             ],
             [
@@ -974,11 +973,11 @@ Hiring across Pakistan has shifted sharply toward modern, ATS-readable resumes. 
 
 | Section | Recommended Content | Length / Norm |
 |---|---|---|
-| **Contact Header** | Full name, City &amp; Country, `+92` WhatsApp/mobile, email, LinkedIn URL | 2–3 clean lines at top |
+| **Contact Header** | Full name, City & Country, `+92` WhatsApp/mobile, email, LinkedIn URL | 2–3 clean lines at top |
 | **Professional Summary** | Target role, years of experience, and 2–3 core skills or domain results | 2–3 concise lines |
 | **Work Experience** | Reverse-chronological roles, employer, city, dates, impact bullets | Most prominent section |
 | **Education** | HEC-recognized degree (BS/BBA/MS), university, years, CGPA if 3.0+ | Place above work only for freshers |
-| **Skills &amp; Tools** | Grouped technical tools, frameworks, or domain competencies | 6–12 relevant keywords |
+| **Skills & Tools** | Grouped technical tools, frameworks, or domain competencies | 6–12 relevant keywords |
 | **Languages** | English (Fluent / Professional), Urdu (Native) | Short 1-line summary |
 
 ---
@@ -1302,14 +1301,14 @@ A compliant Haas resume template consists of five standardized sections in stric
 
 The defining characteristic of a Haas-style resume is how accomplishments are framed. Haas career coaches instruct candidates to use the **Action + Context + Quantified Impact** formula:
 
-$$\text{Strong Action Verb} + \text{Specific Business Context} + \text{Measurable Quantified Result}$$
+> **Formula:** **Strong Action Verb** + **Specific Business Context** + **Measurable Quantified Result**
 
 ### Before vs. After Example:
 - ❌ **Weak (Passive):** *"Responsible for managing sales team and improving customer retention."*
-- &check; **Haas Standard (Active & Quantified):** *"Directed a cross-functional team of 8 account executives, reducing customer churn by 22% and generating $1.4M in incremental annual recurring revenue (ARR)."*
+- ✓ **Haas Standard (Active & Quantified):** *"Directed a cross-functional team of 8 account executives, reducing customer churn by 22% and generating $1.4M in incremental annual recurring revenue (ARR)."*
 
 - ❌ **Weak (Passive):** *"Worked on website performance and database optimization."*
-- &check; **Haas Standard (Active & Quantified):** *"Architected automated caching layer across 14 microservices, decreasing 95th-percentile API response latency from 450ms to 85ms."*
+- ✓ **Haas Standard (Active & Quantified):** *"Architected automated caching layer across 14 microservices, decreasing 95th-percentile API response latency from 450ms to 85ms."*
 
 ---
 
@@ -2011,7 +2010,7 @@ You don't need to pay $80/quarter for services like Jobscan. Formnexa provides a
 3. *(Optional)* Paste the target job description to run an automated keyword gap analysis.
 4. Click **Check My ATS Score**.
 5. Instantly review your overall **ATS Pass Rating (0–100%)**, category scores, power verb counts, and missing skills.
-6. Click **"Fix in Resume Builder"** to load your content directly into any of Formnexa's 29 ATS-friendly templates with zero watermarks!
+6. Click **"Fix in Resume Builder"** to load your content directly into any of Formnexa's __TEMPLATE_COUNT__ ATS-friendly templates with zero watermarks!
 MD,
             ],
             [
@@ -2200,8 +2199,25 @@ MD,
             ],
         ];
 
+        $templateCount = (string) count(ResumeCatalog::templates());
+
         foreach ($posts as $post) {
             $post['is_published'] = $post['is_published'] ?? true;
+            $post['content'] = str_replace('__TEMPLATE_COUNT__', $templateCount, $post['content']);
+
+            $existing = BlogPost::where('slug', $post['slug'])->first();
+            if ($existing) {
+                if (
+                    $post['slug'] === 'what-is-an-ats-based-resume-guide'
+                    && $existing->created_at !== null
+                    && $existing->created_at->lt(Carbon::parse('2026-11-29'))
+                    && ($existing->published_at === null || $existing->published_at->gte(Carbon::parse('2026-11-29')))
+                ) {
+                    $post['published_at'] = $existing->created_at;
+                } elseif ($existing->published_at !== null) {
+                    unset($post['published_at']);
+                }
+            }
 
             BlogPost::updateOrCreate(
                 ['slug' => $post['slug']],

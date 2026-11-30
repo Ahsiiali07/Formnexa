@@ -348,7 +348,7 @@
                         </a>
                         <a href="{{ route('convert.hub') }}"
                            class="p-3 rounded-2xl bg-white/90 border border-[#dfe5e0] hover:border-[#184f3a] text-[#17211b] hover:text-[#184f3a] transition-all duration-150 flex items-center justify-between shadow-xs">
-                            <span class="truncate">10 PDF Tools</span>
+                            <span class="truncate">{{ count(\App\Support\ConverterCatalog::all()) }} PDF Tools</span>
                             <span class="text-[#184f3a]">&rarr;</span>
                         </a>
                         <a href="{{ route('blog.index') }}"

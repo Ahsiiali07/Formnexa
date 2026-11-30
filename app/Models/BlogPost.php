@@ -11,6 +11,16 @@ use Illuminate\Support\Str;
 
 class BlogPost extends Model
 {
+    /**
+     * Slugs kept as noindex/excluded from sitemaps and feeds until expanded.
+     *
+     * @var list<string>
+     */
+    public const NOINDEX_DRAFT_SLUGS = [
+        'how-to-convert-pdf-to-powerpoint',
+        'how-to-convert-pdf-to-word-on-mobile',
+    ];
+
     protected $fillable = [
         'user_id',
         'title',
@@ -87,6 +97,11 @@ class BlogPost extends Model
         return 'slug';
     }
 
+    public function shouldNoindex(): bool
+    {
+        return !$this->is_published || in_array($this->slug, self::NOINDEX_DRAFT_SLUGS, true);
+    }
+
     public function resolveToolUrl(): ?string
     {
         if (!$this->featured_tool_route) {
@@ -137,10 +152,20 @@ class BlogPost extends Model
         $html = '';
         $inUl = false;
         $inOl = false;
+        $olItemOpen = false;
+        $inSubUl = false;
         $inTable = false;
         $tableHeaderDone = false;
 
-        $closeLists = static function () use (&$html, &$inUl, &$inOl, &$inTable, &$tableHeaderDone): void {
+        $closeLists = static function () use (&$html, &$inUl, &$inOl, &$olItemOpen, &$inSubUl, &$inTable, &$tableHeaderDone): void {
+            if ($inSubUl) {
+                $html .= "</ul>\n";
+                $inSubUl = false;
+            }
+            if ($olItemOpen) {
+                $html .= "</li>\n";
+                $olItemOpen = false;
+            }
             if ($inUl) {
                 $html .= "</ul>\n";
                 $inUl = false;
@@ -245,8 +270,26 @@ class BlogPost extends Model
                 continue;
             }
 
+            // Indented bullet nested inside an active numbered list step
+            if ($inOl && preg_match('/^\s{2,}[-*]\s+(.+)$/', $rawLine, $subM)) {
+                if (!$inSubUl) {
+                    $html .= "\n" . '<ul class="mt-2 space-y-1.5 pl-5 list-disc marker:text-[#184f3a]">' . "\n";
+                    $inSubUl = true;
+                }
+                $html .= '<li>' . $inline(trim($subM[1])) . "</li>\n";
+                continue;
+            }
+
             if (preg_match('/^[-*]\s+(.+)$/', $line, $m)) {
                 if ($inOl) {
+                    if ($inSubUl) {
+                        $html .= "</ul>\n";
+                        $inSubUl = false;
+                    }
+                    if ($olItemOpen) {
+                        $html .= "</li>\n";
+                        $olItemOpen = false;
+                    }
                     $html .= "</ol>\n";
                     $inOl = false;
                 }
@@ -275,7 +318,15 @@ class BlogPost extends Model
                     $html .= '<ol class="my-4 space-y-2.5 pl-5 list-decimal marker:font-bold marker:text-[#184f3a] text-[#46534b] leading-relaxed">' . "\n";
                     $inOl = true;
                 }
-                $html .= '<li>' . $inline($m[1]) . "</li>\n";
+                if ($inSubUl) {
+                    $html .= "</ul>\n";
+                    $inSubUl = false;
+                }
+                if ($olItemOpen) {
+                    $html .= "</li>\n";
+                }
+                $html .= '<li>' . $inline($m[1]);
+                $olItemOpen = true;
                 continue;
             }
 
