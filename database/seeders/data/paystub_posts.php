@@ -188,7 +188,9 @@ MD,
         'is_published' => true,
         'published_at' => now()->subHours(10),
         'content' => <<<'MD'
-**Gross pay** is the total compensation an employee earns during a pay period before any taxes or benefit deductions are removed, whereas **net pay** (often called take-home pay) is the exact amount deposited to the employee after all withholdings and deductions are subtracted. Employers can present both numbers side by side on a clean PDF statement using Formnexa's [free paystub generator](/paystub-generator).
+> ⚡ **Format your pay figures free:** Calculate gross-to-net totals and download a clean PDF statement using our [Free Paystub Generator](/paystub-generator) or [Regional Salary Slip Generator](/salary-slip-generator).
+
+**Gross pay** (or *gross salary*) is the total compensation an employee earns during a pay period before any taxes or benefit deductions are removed, whereas **net pay** (also called **net salary** or take-home pay) is the final amount paid to the employee after all withholdings and deductions are subtracted. Employers can present both numbers side by side on a clean PDF statement using Formnexa's pay statement studio.
 
 Understanding exactly how payroll moves from gross pay to net pay prevents confusion during salary negotiations and makes payday reconciliation straightforward for small teams.
 

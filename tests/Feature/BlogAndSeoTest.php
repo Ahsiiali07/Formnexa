@@ -623,4 +623,93 @@ class BlogAndSeoTest extends TestCase
             ->assertDontSee('how-to-convert-pdf-to-powerpoint', false)
             ->assertDontSee('how-to-convert-pdf-to-word-on-mobile', false);
     }
+
+    public function test_growth_guide_steps_1_to_9_links_analytics_og_hygiene_and_draft_clusters(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        // Step 1 & 2: Footer & strongest ATS post internal links
+        $this->get('/')->assertStatus(200)
+            ->assertSee('/convert/html-to-pdf', false)
+            ->assertSee('/convert/pdf-to-ats', false);
+
+        $this->get('/blog/convert-cv-to-ats-format-free-guide')
+            ->assertStatus(200)
+            ->assertSee("Check your resume's ATS score free")
+            ->assertSee('/ats-resume-checker', false)
+            ->assertSee('/convert/pdf-to-ats', false)
+            ->assertSee('/resume-builder', false)
+            ->assertSee('/blog/what-is-an-ats-based-resume-guide', false)
+            ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false)
+            ->assertSee('Next Steps', false);
+
+        // Step 3: Privacy-respecting telemetry events & updated /privacy policy
+        $this->get('/paystub-generator')->assertStatus(200)
+            ->assertSee('tool_view', false)
+            ->assertSee('tool_start', false)
+            ->assertSee('tool_success', false)
+            ->assertSee('"paystub-generator"', false);
+        $this->get('/privacy')->assertStatus(200)
+            ->assertSee('tool_view', false)
+            ->assertSee('tool_start', false)
+            ->assertSee('tool_success', false)
+            ->assertSee('tool_name', false)
+            ->assertSee('page_path', false);
+
+        // Step 5: Per-tool & category OG PNG images resolve cleanly
+        $this->get('/convert/html-to-pdf')->assertStatus(200)
+            ->assertSee('images/og/convert-html-to-pdf.png', false);
+        $this->get('/blog/category/resumes')->assertStatus(200)
+            ->assertSee('images/og/blog-category-resumes.png', false);
+
+        // Step 6: Paginated blog self-canonical & unique title + real 404 + clean sitemap
+        $this->get('/blog?page=2')->assertStatus(200)
+            ->assertSee('Page 2', false)
+            ->assertSee('<link rel="canonical" href="http://localhost/blog?page=2">', false);
+        $this->get('/non-existent-seo-hygiene-check-404')->assertStatus(404);
+
+        // Step 7: PDF-to-PowerPoint post expanded to 900+ words, has 5 FAQs, still draft/noindex
+        $pptDraft = BlogPost::where('slug', 'how-to-convert-pdf-to-powerpoint')->firstOrFail();
+        $this->assertFalse($pptDraft->is_published);
+        $this->assertGreaterThanOrEqual(850, str_word_count(strip_tags($pptDraft->content)));
+        $this->actingAs($admin)->get('/blog/how-to-convert-pdf-to-powerpoint')
+            ->assertStatus(200)
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('"@type":"FAQPage"', false)
+            ->assertSee('/convert/powerpoint-to-pdf', false)
+            ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false);
+
+        // Step 8: 3 ATS resume example posts are unpublished/noindex drafts >= 900 words with sample text & FAQs
+        foreach ([
+            'ats-resume-example-fresher-pakistan',
+            'ats-resume-example-accountant',
+            'ats-resume-example-software-engineer',
+        ] as $exampleSlug) {
+            $ex = BlogPost::where('slug', $exampleSlug)->firstOrFail();
+            $this->assertFalse($ex->is_published);
+            $this->assertGreaterThanOrEqual(1000, str_word_count(strip_tags($ex->content)), "Example {$exampleSlug} length");
+            $this->assertLessThanOrEqual(60, strlen((string) $ex->meta_title));
+            $this->assertLessThanOrEqual(155, strlen((string) $ex->meta_description));
+            auth()->logout();
+            $this->get('/blog/' . $exampleSlug)->assertStatus(404);
+            $this->actingAs($admin)->get('/blog/' . $exampleSlug)
+                ->assertStatus(200)
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertSee('"@type":"FAQPage"', false)
+                ->assertSee('/ats-resume-checker', false);
+        }
+
+        // Step 9: Weak posts rewritten answer-first with FAQPage schema
+        foreach ([
+            'proforma-invoice-vs-commercial-invoice-guide',
+            'gross-pay-vs-net-pay-explained',
+            'how-to-make-receipt-for-small-business-guide',
+            'credit-note-format-when-to-issue-guide',
+        ] as $rewrittenSlug) {
+            $this->get('/blog/' . $rewrittenSlug)
+                ->assertStatus(200)
+                ->assertSee('"@type":"FAQPage"', false);
+        }
+    }
 }

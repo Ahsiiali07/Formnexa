@@ -594,6 +594,7 @@
                     'ats-resume-score-explained',
                     'how-to-check-if-your-resume-is-ats-friendly',
                     'ats-resume-keywords-how-to-match-a-job-description',
+                    'how-to-check-if-resume-passes-ats-free-guide',
                 ]) as $clusterPost) {
                     $relatedTools[] = [
                         'title' => $clusterPost->title,
@@ -629,6 +630,9 @@ function atsCheckerStudio() {
             this.file = f;
             this.fileName = f.name;
             this.errorMessage = '';
+            if (typeof window.track === 'function') {
+                window.track('tool_start', { tool_name: 'ats-resume-checker' });
+            }
         },
 
         loadSampleResume() {
@@ -668,6 +672,9 @@ Tools & Cloud: Docker, AWS, Git, CI/CD, Redis, PostgreSQL`;
         async runAtsCheck() {
             this.errorMessage = '';
             this.scanning = true;
+            if (typeof window.track === 'function') {
+                window.track('tool_start', { tool_name: 'ats-resume-checker' });
+            }
 
             const fd = new FormData();
             if (this.inputMode === 'file' && this.file) {
@@ -700,6 +707,9 @@ Tools & Cloud: Docker, AWS, Git, CI/CD, Redis, PostgreSQL`;
 
                 this.results = data;
                 this.scanning = false;
+                if (typeof window.track === 'function') {
+                    window.track('tool_success', { tool_name: 'ats-resume-checker' });
+                }
 
                 // Smooth scroll to results
                 this.$nextTick(() => {

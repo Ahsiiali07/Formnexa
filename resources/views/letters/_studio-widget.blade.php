@@ -361,6 +361,10 @@ function resignationStudio(presetReason = @js($presetReason), presetTone = @js($
         },
 
         copyLetterText() {
+            if (typeof window.track === 'function') {
+                window.track('tool_start', { tool_name: 'resignation-letter-generator' });
+                window.track('tool_success', { tool_name: 'resignation-letter-generator' });
+            }
             const fullText = `${this.employee_name}\n${this.employee_title}\n${this.employee_address}\n${this.employee_email} | ${this.employee_phone}\n\n${this.letter_date}\n\n${this.manager_name}\n${this.manager_title}\n${this.company_name}\n${this.company_address}\n\nDear ${this.manager_name},\n\n${this.letter_body}\n\nSincerely,\n\n${this.employee_name}\n${this.employee_title}`;
             navigator.clipboard.writeText(fullText);
             this.copied = true;
@@ -368,12 +372,20 @@ function resignationStudio(presetReason = @js($presetReason), presetTone = @js($
         },
 
         downloadPdf() {
+            if (typeof window.track === 'function') {
+                window.track('tool_start', { tool_name: 'resignation-letter-generator' });
+                window.track('tool_success', { tool_name: 'resignation-letter-generator' });
+            }
             const form = document.getElementById('letterExportForm');
             form.action = '/resignation-letter/pdf';
             form.submit();
         },
 
         downloadWord() {
+            if (typeof window.track === 'function') {
+                window.track('tool_start', { tool_name: 'resignation-letter-generator' });
+                window.track('tool_success', { tool_name: 'resignation-letter-generator' });
+            }
             const form = document.getElementById('letterExportForm');
             form.action = '/resignation-letter/doc';
             form.submit();

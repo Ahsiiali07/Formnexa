@@ -138,9 +138,18 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CUZdtHSf.js",
+    "file": "assets/app-Dlm8GzfA.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/pdf-tools.js"
+    ]
+  },
+  "resources/js/pdf-tools.js": {
+    "file": "assets/pdf-tools-DVAkndFQ.js",
+    "name": "pdf-tools",
+    "src": "resources/js/pdf-tools.js",
+    "isDynamicEntry": true
   }
 }

@@ -193,10 +193,10 @@
                         Cookies, Local Storage &amp; Analytics
                     </h2>
                     <p class="text-slate-600 mb-3">
-                        Formnexa uses essential session cookies required for website operation, user session continuity, and CSRF security verification. In addition, we utilize <strong>Google Tag Manager (GTM)</strong> and <strong>Google Analytics 4 (GA4)</strong> to gather aggregated, anonymized usage telemetry (such as page visits, tool usage steps, file conversion counts, and technical performance metrics) to evaluate platform reliability and enhance our tools.
+                        Formnexa uses essential session cookies required for website operation, user session continuity, and CSRF security verification. In addition, we load <strong>Google Tag Manager (GTM)</strong> / <strong>Google Analytics 4 (GA4)</strong> (deferred until after initial load or user interaction) to measure aggregate usage events: <code class="font-mono text-xs">tool_view</code> (when a tool loads), <code class="font-mono text-xs">tool_start</code> (when you begin using a tool), and <code class="font-mono text-xs">tool_success</code> (when a conversion, scan, or download completes). These events include <strong>only</strong> the tool name (<code class="font-mono text-xs">tool_name</code>) and page path (<code class="font-mono text-xs">page_path</code>).
                     </p>
                     <p class="text-slate-600 mb-3">
-                        <strong>Zero Personal Data in Telemetry:</strong> In accordance with our privacy commitments, we strictly forbid and enforce that no personally identifiable information (PII)—including names, email addresses, resume or CV text, invoice balances, recipient details, or original personal file names—is ever sent to Google Tag Manager, Google Analytics, or third-party analytical services. We do not use third-party invasive behavioral advertising cookies or cross-site remarketing pixels.
+                        <strong>Zero Personal Data in Telemetry:</strong> We enforce in code that no file names, uploaded file contents, pasted resume text, personal names, email addresses, invoice balances, recipient details, or form field inputs are ever transmitted in analytics events. We do not use invasive cross-site advertising pixels or remarketing trackers.
                     </p>
                 </div>
 

@@ -31,7 +31,6 @@ class LetterController extends Controller
             'seo' => [
                 'title' => $page['title'],
                 'description' => $page['description'],
-                'image' => 'images/og/resignation-letter-generator.jpg',
             ],
         ]);
     }

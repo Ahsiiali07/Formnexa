@@ -182,7 +182,7 @@
                                 <template x-for="(item, idx) in selectedFiles" :key="item.uid">
                                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-2 flex flex-col justify-between gap-2">
                                         <div class="aspect-[3/4] rounded-lg overflow-hidden bg-white border border-slate-200/80 flex items-center justify-center relative">
-                                            <img :src="item.previewUrl" :alt="item.name ? item.name + ' preview' : 'File preview'" class="w-full h-full object-contain">
+                                            <img :src="item.previewUrl" alt="Uploaded file preview" :alt="item.name ? item.name + ' preview' : 'File preview'" width="240" height="320" loading="lazy" class="w-full h-full object-contain">
                                             <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold" x-text="'#' + (idx + 1)"></span>
                                         </div>
                                         <div class="text-[10.5px] font-semibold text-slate-700 truncate" x-text="item.name"></div>
@@ -231,7 +231,7 @@
                                 <template x-for="pg in renderedJpgPages" :key="pg.pageNumber">
                                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-2.5 space-y-2 flex flex-col justify-between">
                                         <div class="aspect-[1/1.41] rounded-lg overflow-hidden bg-white border border-slate-200 relative">
-                                            <img :src="pg.dataUrl" :alt="'PDF page ' + pg.pageNumber + ' rendered JPG preview'" class="w-full h-full object-contain">
+                                            <img :src="pg.dataUrl" alt="Rendered PDF page preview" :alt="'PDF page ' + pg.pageNumber + ' rendered JPG preview'" width="240" height="338" loading="lazy" class="w-full h-full object-contain">
                                             <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-slate-900/80 text-white text-[10px] font-bold" x-text="'Page ' + pg.pageNumber"></span>
                                         </div>
                                         <div class="flex items-center justify-between gap-2 text-[10.5px]">
@@ -646,14 +646,23 @@ function pdfConverterTool(meta) {
 </html>`;
         },
 
+        async ensurePdfTools() {
+            if (window.FormnexaPdf) return window.FormnexaPdf;
+            if (typeof window.loadFormnexaPdf === 'function') {
+                return await window.loadFormnexaPdf();
+            }
+            return null;
+        },
+
         async renderPdfPreview() {
             const f = this.selectedFiles[0]?.file;
-            if (!f || !window.FormnexaPdf) return;
+            const pdfTools = await this.ensurePdfTools();
+            if (!f || !pdfTools) return;
             this.renderingPdf = true;
             this.errorMsg = '';
             this.renderedJpgPages = [];
             try {
-                const res = await window.FormnexaPdf.renderPdfPagesToJpgs(f, {
+                const res = await pdfTools.renderPdfPagesToJpgs(f, {
                     scale: Number(this.opts.scale || 2.0),
                     quality: 0.90,
                     maxPages: 40,
@@ -669,13 +678,16 @@ function pdfConverterTool(meta) {
             }
         },
 
-        downloadSingleJpg(pg) {
+        async downloadSingleJpg(pg) {
             if (typeof window.track === 'function') {
                 window.track('document_downloaded', { tool_name: this.meta.slug, format: 'jpg' });
             }
             const base = (this.selectedFiles[0]?.name || 'document').replace(/\.pdf$/i, '');
             const padded = String(pg.pageNumber).padStart(2, '0');
-            window.FormnexaPdf.downloadBlob(pg.blob, `${base}-page-${padded}.jpg`);
+            const pdfTools = await this.ensurePdfTools();
+            if (pdfTools) {
+                pdfTools.downloadBlob(pg.blob, `${base}-page-${padded}.jpg`);
+            }
         },
 
         async downloadAllJpgs() {
@@ -685,13 +697,17 @@ function pdfConverterTool(meta) {
             }
             const base = this.selectedFiles[0]?.name || 'pdf-pages';
             if (this.renderedJpgPages.length === 1) {
-                this.downloadSingleJpg(this.renderedJpgPages[0]);
+                await this.downloadSingleJpg(this.renderedJpgPages[0]);
                 return;
             }
-            await window.FormnexaPdf.downloadJpgsZip(this.renderedJpgPages, base);
+            const pdfTools = await this.ensurePdfTools();
+            if (pdfTools) {
+                await pdfTools.downloadJpgsZip(this.renderedJpgPages, base);
+            }
         },
 
         async runConversion() {
+            this.markStarted();
             this.errorMsg = '';
 
             if (this.meta.slug === 'pdf-to-jpg') {
@@ -699,7 +715,8 @@ function pdfConverterTool(meta) {
                     this.errorMsg = 'Please select a PDF file first.';
                     return;
                 }
-                if (window.FormnexaPdf) {
+                const pdfTools = await this.ensurePdfTools();
+                if (pdfTools) {
                     if (!this.renderedJpgPages.length) {
                         await this.renderPdfPreview();
                     }
@@ -765,19 +782,22 @@ function pdfConverterTool(meta) {
                     || (this.meta.slug === 'pdf-to-word' && this.opts.mode === 'visual')
                 );
 
-                if (needsFrames && this.selectedFiles[0]?.file && window.FormnexaPdf) {
-                    try {
-                        const rendered = await window.FormnexaPdf.renderPdfPagesToJpgs(this.selectedFiles[0].file, {
-                            scale: 1.75,
-                            quality: 0.88,
-                            maxPages: 25,
-                            onProgress: (p, tot) => { this.statusText = `Preparing page ${p} of ${tot}...`; },
-                        });
-                        rendered.pages.forEach((pg, idx) => {
-                            if (pg.blob) fd.append('page_frames[]', pg.blob, `page-${idx + 1}.jpg`);
-                        });
-                    } catch (renderErr) {
-                        console.warn('Client PDF rasterizer skipped, using server parser fallback:', renderErr);
+                if (needsFrames && this.selectedFiles[0]?.file) {
+                    const pdfTools = await this.ensurePdfTools();
+                    if (pdfTools) {
+                        try {
+                            const rendered = await pdfTools.renderPdfPagesToJpgs(this.selectedFiles[0].file, {
+                                scale: 1.75,
+                                quality: 0.88,
+                                maxPages: 25,
+                                onProgress: (p, tot) => { this.statusText = `Preparing page ${p} of ${tot}...`; },
+                            });
+                            rendered.pages.forEach((pg, idx) => {
+                                if (pg.blob) fd.append('page_frames[]', pg.blob, `page-${idx + 1}.jpg`);
+                            });
+                        } catch (renderErr) {
+                            console.warn('Client PDF rasterizer skipped, using server parser fallback:', renderErr);
+                        }
                     }
                 }
 

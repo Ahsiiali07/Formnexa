@@ -13,10 +13,14 @@
     $resolvedTitle = $title ?? ($seo['title'] ?? 'Formnexa — Invoices, Resumes & PDF Tools');
     $resolvedDesc = $description ?? ($seo['description'] ?? '');
     $resolvedCanonical = $canonical ?? ($seo['canonical'] ?? url()->current());
-    $rawImage = $image ?? ($seo['image'] ?? config('seo.default_image', 'images/og/default.jpg'));
-    $resolvedImage = (str_starts_with($rawImage, 'http://') || str_starts_with($rawImage, 'https://'))
-        ? $rawImage
-        : asset($rawImage);
+    $defaultImg = config('seo.default_image', 'images/og/default.jpg');
+    $rawImage = $image ?? ($seo['image'] ?? $defaultImg);
+    if (str_starts_with($rawImage, 'http://') || str_starts_with($rawImage, 'https://')) {
+        $resolvedImage = $rawImage;
+    } else {
+        $rel = ltrim($rawImage, '/');
+        $resolvedImage = asset(file_exists(public_path($rel)) ? $rel : $defaultImg);
+    }
     $resolvedRobots = $robots ?? ($seo['robots'] ?? 'index,follow,max-image-preview:large');
     $resolvedType = $type ?? ($seo['type'] ?? 'website');
     $resolvedPublished = $publishedTime ?? ($seo['published_time'] ?? null);

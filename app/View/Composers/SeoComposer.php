@@ -47,10 +47,26 @@ class SeoComposer
 
         // Strip query strings (?import=1, ?utm_*, ?q=...) from canonical URLs by default
         $seo['canonical'] = $seo['canonical'] ?? url()->current();
-        $rawImage = $seo['image'] ?? config('seo.default_image', 'images/og/default.jpg');
-        $seo['image'] = (str_starts_with($rawImage, 'http://') || str_starts_with($rawImage, 'https://'))
-            ? $rawImage
-            : asset($rawImage);
+        $defaultImage = config('seo.default_image', 'images/og/default.jpg');
+        $rawImage = $seo['image'] ?? null;
+
+        if (is_string($rawImage) && (str_starts_with($rawImage, 'http://') || str_starts_with($rawImage, 'https://'))) {
+            $seo['image'] = $rawImage;
+        } else {
+            $chosen = null;
+            if (is_string($rawImage) && $rawImage !== '' && file_exists(public_path(ltrim($rawImage, '/')))) {
+                $chosen = ltrim($rawImage, '/');
+            } elseif ($path !== '/' && !str_starts_with($view->name(), 'blog.show')) {
+                $slugFile = str_replace('/', '-', $path);
+                foreach (["images/og/{$slugFile}.png", "images/og/{$slugFile}.jpg"] as $candidate) {
+                    if (file_exists(public_path($candidate))) {
+                        $chosen = $candidate;
+                        break;
+                    }
+                }
+            }
+            $seo['image'] = asset($chosen ?? $defaultImage);
+        }
 
         $view->with('seo', $seo);
     }

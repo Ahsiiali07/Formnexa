@@ -3,24 +3,96 @@
 <head>
     @php
         $gtmId = config('services.gtm.id', 'GTM-53575H77');
+        $trackedToolName = null;
+        if (request()->routeIs('invoice.studio')) {
+            $trackedToolName = 'invoice-generator';
+        } elseif (request()->routeIs('invoice.generator')) {
+            $trackedToolName = (string) request()->route('type');
+        } elseif (request()->routeIs('convert.tool')) {
+            $trackedToolName = (string) request()->route('tool');
+        } elseif (request()->routeIs('convert.pdf_to_ats')) {
+            $trackedToolName = 'pdf-to-ats';
+        } elseif (request()->routeIs('resume.builder')) {
+            $trackedToolName = 'resume-builder';
+        } elseif (request()->routeIs('resume.ats_converter')) {
+            $trackedToolName = 'ats-resume-converter';
+        } elseif (request()->routeIs('resume.checker')) {
+            $trackedToolName = 'ats-resume-checker';
+        } elseif (request()->routeIs('letter.resignation') || request()->routeIs('letter.resignation.landing')) {
+            $trackedToolName = 'resignation-letter-generator';
+        } elseif (request()->routeIs('paystub.studio')) {
+            $trackedToolName = 'paystub-generator';
+        } elseif (request()->routeIs('paystub.salary_slip')) {
+            $trackedToolName = 'salary-slip-generator';
+        }
     @endphp
-    @if(!empty($gtmId) && !app()->environment('testing'))
-        <!-- Google Tag Manager / Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtm.js?id={{ $gtmId }}"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-        </script>
-    @endif
-    <!-- Global GTM dataLayer Event Helper -->
+    <!-- Privacy-Respecting GTM dataLayer Event Helper (GTM loads deferred / after interaction) -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function track(event, params = {}) {
-            window.dataLayer.push(Object.assign({ event: event }, params));
+            var path = window.location.pathname || '/';
+            var raw = (params && typeof params === 'object') ? params : {};
+            var toolName = raw.tool_name ? String(raw.tool_name) : @json($trackedToolName);
+
+            if (event === 'tool_view' || event === 'tool_start' || event === 'tool_success') {
+                window.dataLayer.push({
+                    event: event,
+                    tool_name: toolName || 'unknown',
+                    page_path: path
+                });
+                return;
+            }
+
+            var safe = { event: event, page_path: path };
+            if (toolName) safe.tool_name = toolName;
+            if (raw.format) safe.format = String(raw.format);
+            if (raw.file_type) safe.file_type = String(raw.file_type);
+            if (raw.template_name) safe.template_name = String(raw.template_name);
+            window.dataLayer.push(safe);
+
+            if (event === 'tool_started') {
+                window.dataLayer.push({ event: 'tool_start', tool_name: toolName || 'unknown', page_path: path });
+            } else if (event === 'conversion_completed') {
+                window.dataLayer.push({ event: 'tool_success', tool_name: toolName || 'unknown', page_path: path });
+            }
         }
         window.track = track;
     </script>
+    @if(!empty($trackedToolName))
+        <script>
+            window.addEventListener('DOMContentLoaded', function() {
+                window.track('tool_view', { tool_name: @json($trackedToolName) });
+            });
+        </script>
+    @endif
+    @if(!empty($gtmId) && !app()->environment('testing'))
+        <script>
+            (function() {
+                var loaded = false;
+                function loadGtm() {
+                    if (loaded) return;
+                    loaded = true;
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                    var s = document.createElement('script');
+                    s.async = true;
+                    s.defer = true;
+                    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + @json($gtmId);
+                    document.head.appendChild(s);
+                }
+                ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(evt) {
+                    window.addEventListener(evt, loadGtm, { once: true, passive: true });
+                });
+                window.addEventListener('load', function() {
+                    if ('requestIdleCallback' in window) {
+                        requestIdleCallback(loadGtm, { timeout: 2500 });
+                    } else {
+                        setTimeout(loadGtm, 2000);
+                    }
+                }, { once: true });
+            })();
+        </script>
+    @endif
     @if(session('signup_completed'))
         <script>
             window.addEventListener('DOMContentLoaded', function() {
@@ -565,6 +637,8 @@
                         <li><a href="{{ route('convert.tool', 'pdf-to-word') }}" class="hover:text-white transition-colors">PDF to Word</a></li>
                         <li><a href="{{ route('convert.tool', 'jpg-to-pdf') }}" class="hover:text-white transition-colors">JPG to PDF</a></li>
                         <li><a href="{{ route('convert.tool', 'word-to-pdf') }}" class="hover:text-white transition-colors">Word to PDF</a></li>
+                        <li><a href="{{ route('convert.tool', 'html-to-pdf') }}" class="hover:text-white transition-colors">HTML to PDF</a></li>
+                        <li><a href="{{ route('convert.pdf_to_ats') }}" class="hover:text-white transition-colors">PDF to ATS Converter</a></li>
                     </ul>
                 </div>
 

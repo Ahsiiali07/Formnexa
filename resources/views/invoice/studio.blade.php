@@ -1467,6 +1467,7 @@ document.addEventListener('alpine:init', () => {
                 if (data && data.pdf_url) {
                     if (typeof window.track === 'function') {
                         window.track('document_downloaded', { tool_name: config?.slug || 'invoice_studio', format: 'pdf' });
+                        window.track('tool_success', { tool_name: config?.slug || 'invoice-generator' });
                     }
                     window.location.href = data.pdf_url;
                 }

@@ -363,7 +363,17 @@ function paystubStudio(defaultData) {
             this.recalculateTotals();
         },
 
+        trackStartOnce() {
+            if (this._startedTracked) return;
+            this._startedTracked = true;
+            if (typeof window.track === 'function') {
+                const name = window.location.pathname.includes('salary-slip') ? 'salary-slip-generator' : 'paystub-generator';
+                window.track('tool_start', { tool_name: name });
+            }
+        },
+
         calculateLineAmount(earn) {
+            this.trackStartOnce();
             if (earn.hours > 0 && earn.rate > 0) {
                 earn.amount = Math.round((earn.hours * earn.rate) * 100) / 100;
             }
@@ -436,6 +446,11 @@ function paystubStudio(defaultData) {
         },
 
         downloadPdf() {
+            this.trackStartOnce();
+            if (typeof window.track === 'function') {
+                const name = window.location.pathname.includes('salary-slip') ? 'salary-slip-generator' : 'paystub-generator';
+                window.track('tool_success', { tool_name: name });
+            }
             const form = document.getElementById('paystubExportForm');
             form.innerHTML = `@csrf`;
             const appendField = (name, val) => {

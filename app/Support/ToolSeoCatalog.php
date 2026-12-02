@@ -44,6 +44,7 @@ class ToolSeoCatalog
                     ['Credit Note Generator', '/credit-note-generator'],
                     ['Account Statement Generator', '/account-statement-generator'],
                     ['Invoice Templates Gallery', '/templates'],
+                    ['How Freelancers Get Paid Faster', '/blog/how-freelancers-get-paid-faster-invoice-payment-links'],
                 ],
             ],
             'receipt-generator' => [
@@ -78,6 +79,7 @@ class ToolSeoCatalog
                 ],
                 'related' => [
                     ['Free Invoice Generator', '/invoice-generator'],
+                    ['Paystub Generator', '/paystub-generator'],
                     ['Account Statement Generator', '/account-statement-generator'],
                     ['Credit Note Generator', '/credit-note-generator'],
                     ['Invoice Templates', '/templates'],
@@ -341,6 +343,7 @@ class ToolSeoCatalog
                 ],
                 'related' => [
                     ['Timesheet Generator', '/timesheet-generator'],
+                    ['Paystub Generator', '/paystub-generator'],
                     ['Free Invoice Generator', '/invoice-generator'],
                     ['Purchase Order Generator', '/purchase-order-generator'],
                     ['Contractor Timesheets & Work Orders Guide', '/blog/weekly-timesheets-and-work-orders-contractor-guide'],

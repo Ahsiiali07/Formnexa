@@ -112,31 +112,26 @@ return [
     'resignation-letter/new-job' => [
         'title' => 'Resignation Letter for a New Job (Free Template)',
         'description' => 'Write a polite resignation letter for a new job. Customize your last day, download PDF or Word, and keep things professional.',
-        'image' => 'images/og/resignation-letter-generator.jpg',
         'updated' => $d,
     ],
     'resignation-letter/two-weeks-notice' => [
         'title' => 'Two Weeks Notice Letter Generator (Free PDF & Word)',
         'description' => 'Create a clean two weeks notice letter in under a minute. Auto-calculates 14 days out with instant PDF and Word download.',
-        'image' => 'images/og/resignation-letter-generator.jpg',
         'updated' => $d,
     ],
     'resignation-letter/relocation' => [
         'title' => 'Resignation Letter for Moving or Relocation (Free)',
         'description' => 'Write a thoughtful resignation letter when relocating or moving away. Pick your tone and download a free PDF or Word document.',
-        'image' => 'images/og/resignation-letter-generator.jpg',
         'updated' => $d,
     ],
     'resignation-letter/personal-reasons' => [
         'title' => 'Resignation Letter for Personal Reasons (Private)',
         'description' => 'Write a respectful resignation letter for personal or family reasons without oversharing private details. Free PDF & Word.',
-        'image' => 'images/og/resignation-letter-generator.jpg',
         'updated' => $d,
     ],
     'resignation-letter/short-notice' => [
         'title' => 'Short Notice & Immediate Resignation Letter Maker',
         'description' => 'Draft a professional short-notice or immediate resignation letter when you cannot give two weeks. Download free PDF or Word.',
-        'image' => 'images/og/resignation-letter-generator.jpg',
         'updated' => $d,
     ],
     'paystub-generator' => [
@@ -148,7 +143,6 @@ return [
     'salary-slip-generator' => [
         'title' => 'Free Salary Slip Generator for Pakistan, India and UAE',
         'description' => 'Create employee salary slips in PKR, INR, AED, or SAR online. Add allowances, deductions, and YTD totals, then download a clean PDF.',
-        'image' => 'images/og/paystub-generator.jpg',
         'updated' => $d,
     ],
 
