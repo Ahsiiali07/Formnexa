@@ -132,6 +132,11 @@
     @php
         $converterGroups = \App\Support\ConverterCatalog::grouped();
         $converterCount = count(\App\Support\ConverterCatalog::all());
+        $generatorCount = count(\App\Http\Controllers\InvoiceController::$generators);
+        $invoiceTemplateCount = count(\App\Support\TemplateCatalog::templates());
+        $invoiceStyleCount = count(\App\Support\TemplateCatalog::styles());
+        $resumeTemplateCount = count(\App\Support\ResumeCatalog::templates());
+        $resumeStyleCount = count(\App\Support\ResumeCatalog::styles());
     @endphp
 
     <!-- Floating Glass-Effect Navigation Header (Figma Make FormNexa Aesthetic) -->
@@ -277,7 +282,7 @@
                         </div>
                     </div>
 
-                    <!-- 4. Templates & 12 Document Tools Mega Dropdown -->
+                    <!-- Document Tools Mega Dropdown -->
                     <div class="relative" x-data="{ openTools: false }" @mouseenter="openTools = true" @mouseleave="openTools = false">
                         <button type="button" @click="openTools = !openTools" @click.outside="openTools = false"
                                 class="px-3 py-2 rounded-lg flex items-center gap-1 transition-colors whitespace-nowrap cursor-pointer {{ request()->routeIs('templates.*') ? 'text-[#184f3a] bg-[#e8f7ed] font-semibold' : 'text-[#3f4a43] hover:text-[#17211b] hover:bg-[#f2f6f3]' }}">
@@ -296,23 +301,23 @@
                             <div class="bg-white rounded-2xl shadow-xl shadow-[#17211b]/8 border border-[#dfe4df] p-4 text-xs space-y-3">
                                 <div class="grid grid-cols-2 gap-2.5 pb-3 border-b border-[#dfe4df]">
                                     <a href="{{ route('templates.index') }}" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#f8f8f3] hover:bg-[#e8f7ed] transition group">
-                                        <span class="w-9 h-9 rounded-lg bg-[#e8f7ed] text-[#184f3a] border border-[#c8f3dc] flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">24</span>
+                                        <span class="w-9 h-9 rounded-lg bg-[#e8f7ed] text-[#184f3a] border border-[#c8f3dc] flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">{{ $invoiceTemplateCount }}</span>
                                         <div>
                                             <div class="font-bold text-[#17211b] group-hover:text-[#184f3a]">Invoice Templates</div>
-                                            <div class="text-[11px] text-[#68736d]">6 layouts &amp; 24 designs</div>
+                                            <div class="text-[11px] text-[#68736d]">{{ $invoiceStyleCount }} layouts &amp; {{ $invoiceTemplateCount }} designs</div>
                                         </div>
                                     </a>
                                     <a href="{{ route('resume.templates') }}" class="flex items-center gap-3 p-2.5 rounded-xl bg-[#f8f8f3] hover:bg-[#f0ebff] transition group">
-                                        <span class="w-9 h-9 rounded-lg bg-[#f0ebff] text-[#6142be] border border-[#ddd2fb] flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">{{ count(\App\Support\ResumeCatalog::templates()) }}</span>
+                                        <span class="w-9 h-9 rounded-lg bg-[#f0ebff] text-[#6142be] border border-[#ddd2fb] flex items-center justify-center shrink-0 font-mono text-xs font-extrabold">{{ $resumeTemplateCount }}</span>
                                         <div>
                                             <div class="font-bold text-[#17211b] group-hover:text-[#6142be]">Resume Templates</div>
-                                            <div class="text-[11px] text-[#68736d]">{{ count(\App\Support\ResumeCatalog::styles()) }} layouts &amp; {{ count(\App\Support\ResumeCatalog::templates()) }} designs</div>
+                                            <div class="text-[11px] text-[#68736d]">{{ $resumeStyleCount }} layouts &amp; {{ $resumeTemplateCount }} designs</div>
                                         </div>
                                     </a>
                                 </div>
 
                                 <div>
-                                    <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68736d] px-2 mb-2">12 Billing &amp; Business Document Generators</div>
+                                    <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#68736d] px-2 mb-2">{{ $generatorCount }} Billing &amp; Business Document Generators</div>
                                     <div class="grid grid-cols-2 gap-1">
                                         @foreach([
                                             ['invoice-generator', 'Invoice Generator'],
@@ -451,7 +456,7 @@
                            class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#e8f7ed] border border-[#c8f3dc] text-[#17211b] font-bold text-xs">
                             <span class="flex items-center gap-2">
                                 <x-icon name="receipt" class="w-[18px] h-[18px] text-[#184f3a]" />
-                                <span>Invoice Maker &amp; 12 Document Tools</span>
+                                <span>Invoice Maker &amp; {{ $generatorCount }} Document Tools</span>
                             </span>
                             <x-icon name="arrow-right" class="w-4 h-4 text-[#184f3a]" />
                         </a>
@@ -471,12 +476,12 @@
                     <a href="{{ route('templates.index') }}" @click="mobileMenu = false"
                        class="flex items-center justify-between gap-1 px-3 py-2.5 rounded-xl bg-[#f8f8f3] border border-[#dfe4df] text-[#17211b] font-bold text-xs">
                         <span>Invoices</span>
-                        <span class="font-mono text-[10px] font-bold text-[#184f3a]">24</span>
+                        <span class="font-mono text-[10px] font-bold text-[#184f3a]">{{ $invoiceTemplateCount }}</span>
                     </a>
                     <a href="{{ route('resume.templates') }}" @click="mobileMenu = false"
                        class="flex items-center justify-between gap-1 px-3 py-2.5 rounded-xl bg-[#f8f8f3] border border-[#dfe4df] text-[#17211b] font-bold text-xs">
                         <span>CVs</span>
-                        <span class="font-mono text-[10px] font-bold text-[#6142be]">{{ count(\App\Support\ResumeCatalog::templates()) }}</span>
+                        <span class="font-mono text-[10px] font-bold text-[#6142be]">{{ $resumeTemplateCount }}</span>
                     </a>
                     <a href="{{ route('blog.index') }}" @click="mobileMenu = false"
                        class="flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl bg-[#e8f7ed] border border-[#c8f3dc] text-[#184f3a] font-bold text-xs">
@@ -502,11 +507,11 @@
                     </div>
                 </div>
 
-                <!-- Collapsible 12 Document Generators Section -->
+                <!-- Collapsible Document Generators Section -->
                 <div class="border border-[#dfe4df] rounded-xl overflow-hidden">
                     <button type="button" @click="mobileSection = (mobileSection === 'generators' ? '' : 'generators')"
                             class="w-full px-3.5 py-2.5 bg-[#f8f8f3] flex items-center justify-between text-xs font-bold text-[#17211b]">
-                        <span>12 Document Generators</span>
+                        <span>{{ $generatorCount }} Document Generators</span>
                         <x-icon name="chevron-down" class="w-[18px] h-[18px] text-[#68736d] transition-transform" ::class="mobileSection === 'generators' ? 'rotate-180' : ''" />
                     </button>
                     <div x-show="mobileSection === 'generators'" class="p-2.5 grid grid-cols-2 gap-1.5 bg-white">

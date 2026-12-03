@@ -89,7 +89,9 @@ Route::get('/templates', [InvoiceController::class, 'templates'])->name('templat
 Route::get('/resume-builder', [ResumeController::class, 'builder'])->name('resume.builder');
 Route::get('/resume-templates', [ResumeController::class, 'templates'])->name('resume.templates');
 Route::get('/resume-templates/pakistan-cv', [ResumeController::class, 'pakistanCv'])->name('resume.templates.pakistan');
-Route::get('/resume-templates/pakistan-cv/download-docx', [ResumeController::class, 'downloadPakistanCvDocx'])->name('resume.templates.pakistan.docx');
+Route::get('/resume-templates/pakistan-cv/download-docx', [ResumeController::class, 'downloadPakistanCvDocx'])
+    ->middleware('noindex')
+    ->name('resume.templates.pakistan.docx');
 Route::get('/ats-resume-converter', [ResumeController::class, 'atsConverter'])->name('resume.ats_converter');
 Route::get('/ats-resume-checker', [AtsCheckerController::class, 'index'])->name('resume.checker');
 Route::post('/api/resume/check', [AtsCheckerController::class, 'check'])->name('resume.checker.process');

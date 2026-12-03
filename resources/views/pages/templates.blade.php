@@ -21,7 +21,7 @@
                 <!-- Left Copy -->
                 <div class="lg:col-span-6 space-y-5 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-border-subtle text-[#184f3a] font-mono text-[11px] font-semibold uppercase tracking-wider shadow-sm">
-                        100% Free &bull; 6 Visual Layouts &bull; 24 Industry Templates
+                        100% Free &bull; {{ count($styles) }} Visual Layouts &bull; {{ count($templates) }} Industry Templates
                     </div>
                     <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-[#17211b] tracking-[-0.03em] leading-[1.08]">
                         Invoice Templates
@@ -94,11 +94,11 @@
         </div>
     </section>
 
-    <!-- 6 Visual Design Layouts Showcase -->
+    <!-- Visual Design Layouts Showcase -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">6 Custom Layout Styles</h2>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">{{ count($styles) }} Custom Layout Styles</h2>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1">Filter by layout style below, or switch layouts anytime inside the Invoice Studio.</p>
             </div>
             <button type="button" x-show="selectedStyle !== 'all'" @click="selectedStyle = 'all'" class="text-xs font-bold text-blue-600 hover:underline self-start sm:self-auto">

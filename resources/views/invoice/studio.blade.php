@@ -887,7 +887,7 @@
                 </div>
 
                 <div class="p-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
-                    <a href="{{ route('templates.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition">Browse 24 Templates</a>
+                    <a href="{{ route('templates.index') }}" class="text-xs font-bold text-slate-600 hover:text-slate-900 transition">Browse {{ count($allTemplates ?? \App\Support\TemplateCatalog::templates()) }} Templates</a>
                     <button type="button" @click="templateDrawerOpen = false" class="px-5 py-2 rounded-full bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">Done</button>
                 </div>
             </div>

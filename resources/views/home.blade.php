@@ -22,7 +22,7 @@
         ],
         [
             'q' => 'How many document types does Formnexa support?',
-            'a' => 'Alongside our Resume Builder and Smart CV Importer, you get 12 business document generators (Invoices, Receipts, Quotes, Estimates, Credit Notes, Purchase Orders, Sales Orders, Proforma Invoices, Timesheets, Work Orders, Account Statements, and Packing Slips) plus ' . count($converterAll) . ' PDF conversion tools.',
+            'a' => 'Alongside our Resume Builder and Smart CV Importer, you get ' . count(\App\Http\Controllers\InvoiceController::$generators) . ' business document generators (Invoices, Receipts, Quotes, Estimates, Credit Notes, Purchase Orders, Sales Orders, Proforma Invoices, Timesheets, Work Orders, Account Statements, and Packing Slips) plus ' . count($converterAll) . ' PDF conversion tools.',
         ],
         [
             'q' => 'Will my resume work cleanly with ATS hiring software?',
@@ -244,7 +244,7 @@
                             </div>
                             <a href="{{ route('templates.index') }}"
                                class="fn-opt-card hover:border-[#184f3a] transition block no-underline text-[#17211b]">
-                                <span>24 Templates</span>
+                                <span>{{ count(\App\Support\TemplateCatalog::templates()) }} Templates</span>
                                 <strong class="text-[#184f3a]">Browse Invoice Themes &rarr;</strong>
                             </a>
                         </div>
@@ -405,7 +405,7 @@
                 <div>
                     <span class="fn-card-index">02</span>
                     <h3>Invoice &amp; Doc Maker</h3>
-                    <p>Create branded invoices, quotes, receipts, packing slips &amp; 12 business documents with live taxes, currencies, and shareable links.</p>
+                    <p>Create branded invoices, quotes, receipts, packing slips &amp; {{ count(\App\Http\Controllers\InvoiceController::$generators) }} business documents with live taxes, currencies, and shareable links.</p>
                     <a href="{{ route('invoice.studio') }}" class="fn-card-link">
                         <span>Create Free Invoice</span>
                         <span aria-hidden="true">&rarr;</span>
@@ -565,7 +565,7 @@
             </div>
         </div>
 
-        {{-- Compact Quick Directory for All 12 Generators, 10 Converters & Galleries --}}
+        {{-- Compact Quick Directory for All Generators, Converters & Galleries --}}
         <div class="mt-14 bg-[#f8f8f3] border border-[#dfe4df] rounded-[26px] p-5 sm:p-7">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#dfe4df]">
                 <div>
@@ -687,7 +687,7 @@
                 <a href="{{ route('templates.index') }}"
                    class="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#dfe4df] hover:border-[#184f3a] transition">
                     <div class="flex items-center gap-3.5 min-w-0">
-                        <span class="w-11 h-11 rounded-xl bg-[#e8f7ed] text-[#184f3a] flex items-center justify-center font-display font-extrabold text-sm shrink-0">24</span>
+                        <span class="w-11 h-11 rounded-xl bg-[#e8f7ed] text-[#184f3a] flex items-center justify-center font-display font-extrabold text-sm shrink-0">{{ count(\App\Support\TemplateCatalog::templates()) }}</span>
                         <div class="min-w-0">
                             <div class="text-sm font-bold text-[#17211b] group-hover:text-[#184f3a] truncate">Invoice &amp; Business Presets</div>
                             <div class="text-xs text-[#68736d] truncate">Modern presets with custom branding swatches</div>
@@ -982,7 +982,7 @@
             <article>
                 <span>01</span>
                 <h3>Pick a tool</h3>
-                <p>Choose Resume Builder, Invoice Maker, any of the 12 business generators, or a PDF converter.</p>
+                <p>Choose Resume Builder, Invoice Maker, any of the {{ count(\App\Http\Controllers\InvoiceController::$generators) }} business generators, or a PDF converter.</p>
             </article>
             <article>
                 <span>02</span>

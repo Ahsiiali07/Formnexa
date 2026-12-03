@@ -130,7 +130,7 @@ MD,
                 'meta_title' => 'Invoice vs Receipt vs Quote vs Proforma Explained | Formnexa',
                 'meta_description' => 'Clear up billing confusion. Compare when to send a quote, proforma invoice, commercial invoice, and payment receipt — with free generators.',
                 'featured_tool_route' => 'invoice.studio',
-                'featured_tool_label' => 'Try All 12 Document Generators',
+                'featured_tool_label' => 'Try All __GENERATOR_COUNT__ Document Generators',
                 'reading_time_minutes' => 5,
                 'excerpt' => 'Sending the wrong document slows down client sign-off and accounting. Here is the exact lifecycle order from initial quote to final payment receipt.',
                 'published_at' => now()->subDays(3),
@@ -2299,10 +2299,14 @@ MD,
         $posts = array_merge($posts, require __DIR__ . '/data/ats_examples_posts.php');
 
         $templateCount = (string) count(ResumeCatalog::templates());
+        $generatorCount = (string) count(\App\Http\Controllers\InvoiceController::$generators);
 
         foreach ($posts as $post) {
             $post['is_published'] = $post['is_published'] ?? true;
             $post['content'] = str_replace('__TEMPLATE_COUNT__', $templateCount, $post['content']);
+            if (isset($post['featured_tool_label'])) {
+                $post['featured_tool_label'] = str_replace('__GENERATOR_COUNT__', $generatorCount, $post['featured_tool_label']);
+            }
 
             $existing = BlogPost::where('slug', $post['slug'])->first();
             if ($existing) {

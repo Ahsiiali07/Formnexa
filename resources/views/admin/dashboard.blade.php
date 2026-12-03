@@ -80,7 +80,7 @@
             <button type="button" @click="tab = 'resumes'" class="text-left bg-white rounded-2xl border border-[#dfe4df] hover:border-[#7655d7] p-5 shadow-sm transition cursor-pointer">
                 <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6142be]">Resumes Built</div>
                 <div class="font-display text-3xl font-extrabold text-[#17211b] mt-1">{{ $stats['resumes_total'] }}</div>
-                <div class="text-[11px] text-[#536058] mt-1">{{ $stats['resume_templates_count'] }} templates &bull; 10 engines</div>
+                <div class="text-[11px] text-[#536058] mt-1">{{ $stats['resume_templates_count'] }} templates &bull; {{ count(\App\Support\ResumeCatalog::styles()) }} layout styles</div>
             </button>
 
             <button type="button" @click="tab = 'users'" class="text-left bg-white rounded-2xl border border-[#dfe4df] hover:border-[#184f3a] p-5 shadow-sm transition cursor-pointer">

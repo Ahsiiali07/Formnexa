@@ -5,7 +5,7 @@ namespace App\Support;
 class ToolSeoCatalog
 {
     /**
-     * Unique SEO content, checklists, comparisons, FAQs, and internal links for all 12 document generators.
+     * Unique SEO content, checklists, comparisons, FAQs, and internal links for all document generators.
      *
      * @return array<string, mixed>
      */
@@ -429,7 +429,7 @@ class ToolSeoCatalog
     }
 
     /**
-     * Unique SEO content, formatting notes, privacy details & FAQs for all 10 PDF converters.
+     * Unique SEO content, formatting notes, privacy details & FAQs for all PDF converters.
      *
      * @return array<string, mixed>
      */

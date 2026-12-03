@@ -318,7 +318,7 @@ class ResumeCatalog
     }
 
     /**
-     * 29 curated modern designer templates combining ResumeBuilder Pro, 2026 Bento, Stripe Minimal, FlowCV & Figma Community aesthetics.
+     * Curated modern and ATS resume templates combining ResumeBuilder Pro, 2026 Bento, Stripe Minimal, FlowCV & Figma Community aesthetics.
      *
      * @return array<int, array<string, mixed>>
      */

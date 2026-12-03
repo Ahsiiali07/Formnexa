@@ -5,7 +5,7 @@ namespace App\Support;
 class ConverterCatalog
 {
     /**
-     * All 10 PDF conversion tools split cleanly into CONVERT TO PDF & CONVERT FROM PDF.
+     * All PDF conversion tools split cleanly into CONVERT TO PDF & CONVERT FROM PDF.
      *
      * @return array<int, array<string, mixed>>
      */

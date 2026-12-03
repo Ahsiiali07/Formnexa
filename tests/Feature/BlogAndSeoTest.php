@@ -548,7 +548,9 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('"@type":"FAQPage"', false);
         $this->assertSame(1, preg_match_all('/<h1\b/i', $pkPage->getContent()));
 
-        $docxRes = $this->get('/resume-templates/pakistan-cv/download-docx')->assertStatus(200);
+        $docxRes = $this->get('/resume-templates/pakistan-cv/download-docx')
+            ->assertStatus(200)
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $this->assertStringStartsWith('PK', $docxRes->getContent());
 
         $this->get('/resume-templates')->assertStatus(200)->assertSee('/resume-templates/pakistan-cv', false);

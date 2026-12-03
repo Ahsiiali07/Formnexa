@@ -50,6 +50,7 @@
                             <span>Open in Resume Builder (Export PDF) &rarr;</span>
                         </a>
                         <a href="{{ route('resume.templates.pakistan.docx') }}"
+                           rel="nofollow"
                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#c6d1ca] hover:border-[#184f3a] text-[#17211b] text-sm font-bold transition">
                             <span>Download Editable Word (.docx)</span>
                         </a>
