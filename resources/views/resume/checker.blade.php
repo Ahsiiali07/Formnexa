@@ -26,7 +26,7 @@
         <div class="flex items-center justify-center gap-2 mb-4">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#e8f7ed] text-[#184f3a] border border-[#c8f3dc]">
                 <span class="w-2 h-2 rounded-full bg-[#184f3a] animate-pulse"></span>
-                100% Free &bull; Unlimited Scans &bull; No Sign-up Required
+                100% Free &bull; Up to 10 MB Uploads &bull; No Sign-up Required
             </span>
         </div>
 

@@ -7,7 +7,7 @@
     badge="Free Forever"
     title="Create your free account"
     subtitle="Sign up in seconds and verify your inbox with a 6-digit OTP code to unlock synced document history."
-    panelTitle="Build, save &amp; track every document."
+    panelTitle="Build, save & track every document."
     panelSubtitle="Create invoices, receipts, resignation letters, paystubs, and ATS-ready resumes—backed by verified account security."
     :steps="['Create Account', 'Verify Email OTP', 'Enter Workspace']"
     :activeStep="1"

@@ -560,11 +560,18 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<meta name="description" content="The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.">', false)
             ->assertSee('/resume-templates/pakistan-cv', false);
 
-        // Prompt E: 2 draft support posts stay noindex & excluded from sitemap even if published, plus plain-language trust page
+        // Prompt E: 2 support posts are seeded active so db:seed never deactivates admin toggles, yet stay noindex & excluded from sitemap
         $admin = User::factory()->create(['is_admin' => true]);
         foreach (['how-to-convert-pdf-to-powerpoint', 'how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
             $post = BlogPost::where('slug', $draftSlug)->firstOrFail();
-            $this->assertFalse($post->is_published);
+            $this->assertTrue($post->is_published);
+            $this->get('/blog/' . $draftSlug)
+                ->assertStatus(200)
+                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+                ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
+
+            // When deactivated in admin, guests get 404 and admin sees Draft Preview with noindex
+            $post->update(['is_published' => false]);
             $this->get('/blog/' . $draftSlug)->assertStatus(404);
             $this->actingAs($admin)->get('/blog/' . $draftSlug)
                 ->assertStatus(200)
@@ -572,13 +579,7 @@ class BlogAndSeoTest extends TestCase
                 ->assertSee('<meta name="robots" content="noindex,nofollow">', false)
                 ->assertSee('Draft Preview');
             auth()->logout();
-
-            // Even if toggled Active in admin DB, these thin support posts remain noindex and out of sitemap
             $post->update(['is_published' => true]);
-            $this->get('/blog/' . $draftSlug)
-                ->assertStatus(200)
-                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-                ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
         }
 
         $aboutRes = $this->get('/about')
@@ -669,35 +670,33 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<link rel="canonical" href="http://localhost/blog?page=2">', false);
         $this->get('/non-existent-seo-hygiene-check-404')->assertStatus(404);
 
-        // Step 7: PDF-to-PowerPoint post expanded to 900+ words, has 5 FAQs, still draft/noindex
+        // Step 7: PDF-to-PowerPoint post expanded to 850+ words, has 5 FAQs, stays noindex even when active
         $pptDraft = BlogPost::where('slug', 'how-to-convert-pdf-to-powerpoint')->firstOrFail();
-        $this->assertFalse($pptDraft->is_published);
+        $this->assertTrue($pptDraft->is_published);
         $this->assertGreaterThanOrEqual(850, str_word_count(strip_tags($pptDraft->content)));
-        $this->actingAs($admin)->get('/blog/how-to-convert-pdf-to-powerpoint')
+        $this->get('/blog/how-to-convert-pdf-to-powerpoint')
             ->assertStatus(200)
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('/convert/powerpoint-to-pdf', false)
             ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false);
 
-        // Step 8: 3 ATS resume example posts are unpublished/noindex drafts >= 900 words with sample text & FAQs
+        // Step 8: 3 ATS resume example posts are published (>= 1000 words) with sample text & FAQs
         foreach ([
             'ats-resume-example-fresher-pakistan',
             'ats-resume-example-accountant',
             'ats-resume-example-software-engineer',
         ] as $exampleSlug) {
             $ex = BlogPost::where('slug', $exampleSlug)->firstOrFail();
-            $this->assertFalse($ex->is_published);
+            $this->assertTrue($ex->is_published);
             $this->assertGreaterThanOrEqual(1000, str_word_count(strip_tags($ex->content)), "Example {$exampleSlug} length");
             $this->assertLessThanOrEqual(60, strlen((string) $ex->meta_title));
             $this->assertLessThanOrEqual(155, strlen((string) $ex->meta_description));
-            auth()->logout();
-            $this->get('/blog/' . $exampleSlug)->assertStatus(404);
-            $this->actingAs($admin)->get('/blog/' . $exampleSlug)
+            $exampleRes = $this->get('/blog/' . $exampleSlug)
                 ->assertStatus(200)
-                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
                 ->assertSee('"@type":"FAQPage"', false)
                 ->assertSee('/ats-resume-checker', false);
+            $this->assertNull($exampleRes->headers->get('X-Robots-Tag'));
         }
 
         // Step 9: Weak posts rewritten answer-first with FAQPage schema
@@ -710,6 +709,81 @@ class BlogAndSeoTest extends TestCase
             $this->get('/blog/' . $rewrittenSlug)
                 ->assertStatus(200)
                 ->assertSee('"@type":"FAQPage"', false);
+        }
+    }
+
+    public function test_published_sitemap_pages_render_without_cleanup_sweep_leftovers(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+
+        $this->assertSame(0, BlogPost::where('is_published', false)->count());
+
+        $sitemapPath = public_path('sitemap.xml');
+        $originalSitemap = file_exists($sitemapPath) ? file_get_contents($sitemapPath) : null;
+
+        try {
+            \Illuminate\Support\Facades\Artisan::call('seo:sitemap', [
+                '--url' => 'https://formnexa.dcpakpattan.gov.pk',
+            ]);
+
+            $xml = simplexml_load_string((string) file_get_contents($sitemapPath));
+            $this->assertNotFalse($xml, 'Generated sitemap.xml must be valid XML');
+
+            $paths = [];
+            foreach ($xml->url as $urlNode) {
+                $path = parse_url((string) $urlNode->loc, PHP_URL_PATH) ?: '/';
+                $paths[] = $path;
+            }
+
+            $this->assertNotEmpty($paths);
+            $this->assertNotContains('/about', $paths);
+            $this->assertNotContains('/how-we-handle-your-files', $paths);
+            $this->assertNotContains('/blog/how-to-convert-pdf-to-powerpoint', $paths);
+            $this->assertNotContains('/blog/how-to-convert-pdf-to-word-on-mobile', $paths);
+
+            // Wait-exclude /content-todo.md from being served anywhere
+            $this->get('/content-todo.md')->assertStatus(404);
+
+            $exactForbidden = [
+                'TODO',
+                'FX-AUTHENTIC',
+                'ATS-certified',
+                '$(',
+                '$$',
+                '&amp;rarr;',
+                '&amp;amp;',
+                'Draft Preview',
+                'DRAFT',
+            ];
+
+            foreach ($paths as $path) {
+                $response = $this->get($path);
+                $response->assertStatus(200);
+
+                // Skip any route explicitly marked noindex
+                $robotsHeader = strtolower((string) $response->headers->get('X-Robots-Tag', ''));
+                if (str_contains($robotsHeader, 'noindex')) {
+                    continue;
+                }
+
+                $visibleHtml = (string) preg_replace('#<(script|style)\b[^>]*>.*?</\1>#is', '', $response->getContent());
+
+                foreach ($exactForbidden as $token) {
+                    $this->assertFalse(
+                        str_contains($visibleHtml, $token),
+                        "Published page [{$path}] rendered forbidden text [{$token}]"
+                    );
+                }
+
+                $this->assertFalse(
+                    stripos($visibleHtml, 'lorem') !== false,
+                    "Published page [{$path}] rendered forbidden text [lorem]"
+                );
+            }
+        } finally {
+            if ($originalSitemap !== null) {
+                file_put_contents($sitemapPath, $originalSitemap);
+            }
         }
     }
 }

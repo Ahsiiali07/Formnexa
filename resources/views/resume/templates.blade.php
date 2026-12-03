@@ -233,7 +233,7 @@
                     <div class="divide-y divide-[#dfe4df]">
                         <div class="p-3 grid grid-cols-2 gap-2">
                             <span class="font-bold text-slate-700">Formnexa ATS Templates</span>
-                            <span class="text-emerald-700 font-semibold">&check; 100% Machine Readable</span>
+                            <span class="text-emerald-700 font-semibold">&check; Selectable Vector Text</span>
                         </div>
                         <div class="p-3 grid grid-cols-2 gap-2">
                             <span class="font-bold text-slate-700">Word ATS CV Template (.docx)</span>
@@ -276,7 +276,7 @@
                     ],
                     [
                         'q' => 'Can I download an ATS CV template in Word (DOCX) and PDF?',
-                        'a' => 'Yes. Every ATS CV template on Formnexa exports as a crisp, vector A4 PDF. If your recruiter specifically requests a Word ATS CV template (.docx), simply use our integrated free PDF to Word tool to convert your CV into an editable Microsoft Word document while keeping layout as closely as possible.'
+                        'a' => 'Yes. Every ATS CV template on Formnexa exports as a crisp, vector A4 PDF. If your recruiter specifically requests a Word ATS CV template (.docx), simply use our integrated free PDF to Word tool to convert your CV into a Microsoft Word document using Editable Text for linear paragraphs and lists, or Visual Layout to embed rendered page frames.'
                     ],
                     [
                         'q' => 'Does Formnexa have a free ATS CV checker?',
@@ -290,7 +290,7 @@
                         'q' => 'What is the difference between a CV ATS and a traditional graphic resume?',
                         'a' => 'A CV ATS is formatted with linear reading order and selectable vector text that ATS bots can parse into applicant fields like \'Job Title\' and \'Years of Experience\'. Graphic resumes built in design software often place text inside multi-layer frames, floating text boxes, or graphic icons that bot parsers fail to read, causing immediate automatic rejection.'
                     ],
-                ]" heading="Free ATS CV Templates — Frequently Asked Questions" eyebrow="ATS CV Guide &amp; FAQ" />
+                ]" heading="Free ATS CV Templates — Frequently Asked Questions" eyebrow="ATS CV Guide & FAQ" />
             </div>
 
             <x-related-tools :tools="[

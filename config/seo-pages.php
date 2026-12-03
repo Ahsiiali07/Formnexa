@@ -179,7 +179,7 @@ return [
     ],
     'convert/html-to-pdf' => [
         'title' => 'Free HTML to PDF Converter – Convert Web Page to PDF | Formnexa',
-        'description' => 'Free HTML to PDF converter. Convert HTML files or web page URLs into clean vector PDFs. Preserves layout, styles, and fonts with zero watermark.',
+        'description' => 'Free HTML to PDF converter. Convert HTML files (up to 10 MB), pasted markup, or public web URLs into A4 or US Letter PDFs with zero watermark and no sign-up.',
         'updated' => $d,
     ],
     'convert/pdf-to-jpg' => [

@@ -264,7 +264,7 @@
                         <div class="flex items-start gap-3 p-3 rounded-2xl bg-[#fafbf9] border border-[#edf1ed]">
                             <div class="w-6 h-6 rounded-lg bg-[#eaf7ee] text-[#184f3a] flex items-center justify-center shrink-0 mt-0.5 font-bold">🛡</div>
                             <div>
-                                <strong class="block text-[#17211b] font-bold">Privacy Guaranteed</strong>
+                                <strong class="block text-[#17211b] font-bold">No Data Resale</strong>
                                 <span>Your details are never sold, rented, or added to advertising databases.</span>
                             </div>
                         </div>

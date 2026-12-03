@@ -80,12 +80,11 @@
             ],
         ])
 
-        {{-- UNIQUE REGIONAL SALARY SLIP CONTENT (MARKED DRAFT FOR REVIEW) --}}
+        {{-- UNIQUE REGIONAL SALARY SLIP CONTENT --}}
         <div class="mt-16 pt-12 border-t border-[#e2e8e3] space-y-12">
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <section class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-3">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider">DRAFT</span>
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b] tracking-tight">
                         Monthly Salary Slip Format Across South Asia &amp; the Gulf
                     </h2>
@@ -93,12 +92,11 @@
                         Employers in Pakistan, India, the UAE, and Saudi Arabia typically issue monthly salary slips rather than bi-weekly paystubs. Compensation is commonly broken down into <strong>Basic Salary</strong> plus structured allowances such as <strong>House Rent Allowance (HRA)</strong>, <strong>Medical Allowance</strong>, and <strong>Conveyance / Transport Allowance</strong>.
                     </p>
                     <p class="text-sm text-[#536058] leading-relaxed">
-                        Statutory deductions and labor requirements differ by country and company size (for example, salary tax withholdings or provident contributions—<em>TODO: verify local statutory rules before citing specific mandates</em>). Use the manual deduction lines to match your company&rsquo;s exact payroll breakdown.
+                        Payroll deductions and reporting rules differ by country, employer size, and labor agreement. Use the manual deduction lines above to match your company&rsquo;s exact payroll breakdown.
                     </p>
                 </section>
 
                 <section class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-3">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider">DRAFT</span>
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b] tracking-tight">
                         Common Regional Fields You Can Customize
                     </h2>
@@ -136,7 +134,7 @@
                 ];
             @endphp
             <div class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm">
-                <x-faq :items="$regionalFaqs" heading="Frequently Asked Questions About Salary Slips (DRAFT)" eyebrow="Regional FAQ" />
+                <x-faq :items="$regionalFaqs" heading="Frequently Asked Questions About Salary Slips" eyebrow="Regional FAQ" />
             </div>
 
             {{-- Related Tools --}}

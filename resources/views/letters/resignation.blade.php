@@ -125,7 +125,7 @@
                 </div>
             </div>
 
-            {{-- 4. Three Sample Letters in Visible Text (DRAFT Copy, 100-150 words each) --}}
+            {{-- 4. Three Sample Letters in Visible Text --}}
             <section class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -134,7 +134,6 @@
                             Three Resignation Letter Samples (Copy &amp; Customize)
                         </h2>
                     </div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider">DRAFT SAMPLES</span>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">

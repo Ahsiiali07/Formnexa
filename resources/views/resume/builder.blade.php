@@ -970,7 +970,7 @@
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#184f3a]">Free Online CV Maker</span>
                 <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b]">Create a CV free online and download as PDF</h2>
                 <p class="text-xs sm:text-sm text-[#46534b] leading-relaxed">
-                    Building a professional curriculum vitae should not require getting trapped behind a surprise subscription paywall or paying a recurring fee just to export your document. Formnexa's free online CV maker enables you to select an executive layout, enter your career milestones, and download a crisp vector PDF directly from your browser in minutes. Every exported CV is 100% watermark-free with selectable text, allowing you to submit your job application immediately. If a recruiter or hiring manager specifically requests an editable Word document, you can also convert your finished resume with our <a href="{{ route('convert.tool', 'pdf-to-word') }}" class="text-[#184f3a] font-bold hover:underline">PDF to Word Converter</a> without losing formatting.
+                    Building a professional curriculum vitae should not require getting trapped behind a surprise subscription paywall or paying a recurring fee just to export your document. Formnexa's free online CV maker enables you to select an executive layout, enter your career milestones, and download a crisp vector PDF directly from your browser in minutes. Every exported CV is 100% watermark-free with selectable text, allowing you to submit your job application immediately. If a recruiter or hiring manager specifically requests an editable Word document, you can also convert your finished resume with our <a href="{{ route('convert.tool', 'pdf-to-word') }}" class="text-[#184f3a] font-bold hover:underline">PDF to Word Converter</a> using Editable Text for headings, bullet lists, and paragraphs, or Visual Layout (up to 25 pages) to embed rendered page frames.
                 </p>
             </div>
 
@@ -1037,7 +1037,7 @@
                 'badge' => count($allTemplates) . ' Designs',
                 'cta' => 'Browse Templates',
             ],
-        ]" heading="Test &amp; Enhance Your Resume" eyebrow="Career Tools" />
+        ]" heading="Test & Enhance Your Resume" eyebrow="Career Tools" />
     </section>
 
 </div>

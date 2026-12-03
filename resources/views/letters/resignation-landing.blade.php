@@ -57,7 +57,6 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {{-- Scenario Advice --}}
                 <section class="bg-white rounded-3xl border border-[#e2e8e3] p-6 sm:p-8 shadow-sm space-y-4">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider">DRAFT</span>
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b] tracking-tight">
                         {{ $page['when_to_use']['heading'] }}
                     </h2>
@@ -88,7 +87,6 @@
                     <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b] tracking-tight">
                         {{ $page['sample_heading'] }}
                     </h2>
-                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold uppercase tracking-wider">DRAFT COPY</span>
                 </div>
                 <pre class="bg-[#f8f8f3] border border-[#dfe4df] rounded-2xl p-5 sm:p-6 text-xs sm:text-sm text-[#17211b] font-sans whitespace-pre-wrap leading-relaxed">{{ $page['sample_letter'] }}</pre>
             </section>

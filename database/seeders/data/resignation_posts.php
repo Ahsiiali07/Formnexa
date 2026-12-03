@@ -25,7 +25,7 @@ Because your resignation letter goes directly into your permanent Human Resource
 Follow these five straightforward steps to draft a polished letter in minutes:
 
 ### Step 1: Check Your Employment Contract and Notice Period First
-Before choosing a departure date, review your signed offer letter, employment agreement, or company handbook. While giving two weeks notice is the traditional US workplace custom, contracts in many industries, executive roles, and countries outside the United States (such as the UK, Europe, UAE, India, or Pakistan) frequently specify 30 days, one month, or longer notice windows (`TODO: verify` specific statutory notice obligations under your local labor laws).
+Before choosing a departure date, review your signed offer letter, written employment agreement, or company employee handbook carefully. While giving two weeks notice is a common workplace custom in the US, contracts in many industries, executive roles, and countries outside the United States frequently specify longer notice windows depending on written agreement terms and local employment rules.
 
 ### Step 2: Add Your Header, Date, and Recipient Details
 Place your full name, personal email address, and reachable phone number at the top, followed by the submission date and your manager's name, job title, and organization name. Providing a personal email makes it straightforward for HR to deliver year-end tax forms and final pay statements after your company email closes.
@@ -112,7 +112,7 @@ MD,
         'content' => <<<'MD'
 A **two weeks notice letter** formally alerts your employer that you are resigning and sets your final working day 14 calendar days ahead. Below are five copy-ready templates designed for distinct situations—or you can pre-fill dates automatically and export PDF or Word right inside Formnexa's [free two weeks notice generator](/resignation-letter/two-weeks-notice).
 
-Before locking in 14 days, check your signed employment agreement or company handbook first: senior positions, fixed-term contracts, or employers outside the US frequently specify one month or more (`TODO: verify` notice requirements under your contract and local labor law).
+Before locking in 14 days, check your signed employment agreement or company handbook first: senior positions, fixed-term contracts, or employers outside the US frequently specify one month or more depending on contract terms and local workplace rules.
 
 ## 1. Standard Polite Two Weeks Notice (No Reason Stated)
 
@@ -199,7 +199,7 @@ If you deliver your signed notice PDF by email right after speaking with your ma
 - **Count 14 calendar days carefully:** Submitting notice on a Monday places two weeks out on Monday two weeks later (ten standard Monday–Friday workdays). Check whether company holidays affect payroll cutoff dates.
 - **Keep pay and next employer private:** Avoid naming your new company or discussing salary inside a formal notice letter unless specific conflict-of-interest policies require disclosure.
 - **Tell your manager verbally first:** A brief five-minute conversation before sending the written email shows professionalism and prevents surprises.
-- **Confirm final pay and PTO rules:** Ask HR politely when your final paycheck processes and whether accrued vacation pays out under company policy and local labor law (`TODO: verify` regional PTO payout rules).
+- **Confirm final pay and PTO rules:** Ask HR politely when your final paycheck processes and whether accrued vacation pays out under company policy and applicable local rules.
 
 Want automatic date calculation and clean PDF/Word letterhead? Open Formnexa's [free resignation letter generator](/resignation-letter-generator). Next, review our [how to resign professionally checklist](/blog/how-to-resign-professionally-checklist) or refresh your CV for future opportunities with our [free ATS resume builder](/resume-builder). For UK workers checking minimum notice laws, [Acas Notice Periods Guidance](https://www.acas.org.uk/notice-periods) explains statutory rules clearly.
 MD,
@@ -227,7 +227,7 @@ Even if you feel completely ready to move on, leaving thoughtfully preserves you
 
 Before scheduling any meeting, verify these three details privately:
 1. **Confirm your offer is unconditional:** If moving to a new employer, wait until you have a signed written offer and completed background or reference contingencies.
-2. **Review your employment agreement:** Check your contract for required notice length (two weeks custom in the US, often one month or more elsewhere—`TODO: verify` local statutory rules), repayment clauses on relocation/tuition stipends, or bonus vesting dates.
+2. **Review your employment agreement:** Check your contract for required notice length (notice customs and employment rules vary by country), repayment clauses on relocation/tuition stipends, or bonus vesting dates.
 3. **Collect strictly personal HR records:** Save copies of your own paystubs, annual tax forms (like W-2 or P60), performance reviews, and benefit contacts to your personal email. Never copy proprietary source code, customer lists, pricing sheets, or internal company files.
 
 ## Step 2: Tell Your Direct Manager First
@@ -259,7 +259,7 @@ If HR invites you to an exit interview:
 ## Step 6: Confirm Final Pay, Leave, Benefits & Returns
 
 Before signing off on your last day, verify these administrative items in writing with HR:
-1. **Final paycheck & leave payout:** Ask when your final pay arrives and whether accrued vacation/PTO pays out under your contract, company handbook, and state/local labor law (`TODO: verify` local final pay rules).
+1. **Final paycheck & leave payout:** Ask when your final pay arrives and whether accrued vacation/PTO pays out under your contract, company handbook, and applicable workplace rules.
 2. **Benefits & insurance end date:** Confirm exact end dates for medical coverage and any continuation options (such as COBRA notices in the US; see [U.S. Department of Labor COBRA Overview](https://www.dol.gov/agencies/ebsa/laws-and-regulations/laws/cobra)).
 3. **Personal email & mailing address:** Verify HR holds your updated address for year-end tax statements.
 4. **Hardware & badge return:** Return laptops, keys, and badges cleanly and request a written or email acknowledgement receipt.
@@ -275,7 +275,7 @@ Before signing off on your last day, verify these administrative items in writin
 Listen politely and ask for 24 hours to reflect. Before changing your mind, ask whether the non-salary reasons you started job hunting (workload, growth ceiling, commute, or management style) will actually change over the next six months.
 
 ### What If My Employer Rejects My Two Weeks Notice Period?
-Some roles—especially in sales, finance, or security-sensitive engineering—choose to revoke system access on the same day you resign while paying you through part or all of your notice period (`TODO: verify` local final pay rules for early notice release). Keep a personal backup copy of your sent letter and date-stamped HR reply.
+Some roles—especially in sales, finance, or security-sensitive engineering—choose to revoke system access on the same day you resign while paying you through part or all of your notice period depending on company policy and applicable local rules. Keep a personal backup copy of your sent letter and date-stamped HR reply.
 
 ### Can I Withdraw My Resignation Later?
 You may submit a written request asking to rescind your notice as soon as possible, though employers are generally under no obligation to reinstate an accepted resignation. Think carefully before initiating a formal exit.
@@ -312,7 +312,7 @@ Writing briefly that you have accepted *"a new opportunity"*—or omitting your 
 
 Why keeping specifics out of HR paperwork makes sense:
 - Your signed letter stays permanently inside HR personnel files.
-- Naming a direct competitor prematurely can sometimes prompt immediate access revocation or awkward questioning (`TODO: verify` any non-compete or conflict-of-interest disclosure clauses in your signed contract).
+- Naming a direct competitor prematurely can sometimes prompt immediate access revocation or follow-up questions; review any non-compete or conflict-of-interest clauses in your signed contract before sharing details.
 - You can always tell close mentors or trusted teammates where you are headed informally after your notice is acknowledged.
 
 ## Sample 1: Warm & Appreciative Resignation Letter for a New Job

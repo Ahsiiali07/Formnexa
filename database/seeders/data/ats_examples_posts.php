@@ -12,7 +12,7 @@ return [
         'featured_tool_route' => 'resume.templates.pakistan',
         'featured_tool_label' => 'Open Free Pakistani CV Template',
         'reading_time_minutes' => 6,
-        'is_published' => false,
+        'is_published' => true,
         'excerpt' => 'A complete single-column ATS resume example built for fresh graduates in Pakistan, including visible text template, project bullets, and formatting checklist.',
         'published_at' => now(),
         'content' => <<<'MD'
@@ -81,7 +81,7 @@ Fresh graduates across software engineering, business administration, and engine
 
 - **Software & IT Freshers:** Name the specific programming languages, frameworks, and databases used in your Final Year Project (FYP) and GitHub repositories (`PHP`, `Laravel`, `Python`, `React`, `MySQL`). Link directly to your clean GitHub profile in your header line alongside your `+92` contact details.
 - **Finance, BBA & Operations Freshers:** Highlight Excel modeling, university case competitions, campus society treasury roles, or bank/audit summer internships (`Excel Pivot Tables`, `Financial Statement Analysis`, `Customer Operations`).
-- **Fresh Engineering Graduates:** Place laboratory instrumentation, CAD/simulation tools (`MATLAB`, `AutoCAD`, `SolidWorks`), and industrial site training right under your degree section (`TODO: verify` exact Pakistan Engineering Council registration wording before listing PEC registration status).
+- **Fresh Engineering Graduates:** Place laboratory instrumentation, CAD/simulation tools (`MATLAB`, `AutoCAD`, `SolidWorks`), senior design projects, and industrial site training directly beneath your university degree section.
 
 ### Before-and-After Fresher Bullet Examples
 - **Weak:** *"Worked on final year web project with classmates."*
@@ -93,7 +93,7 @@ Fresh graduates across software engineering, business administration, and engine
 
 ## Common ATS Resume Mistakes Freshers in Pakistan Make
 
-1. **Adding legacy "Bio-Data" fields:** Placing father's name, full CNIC number, religion, sect, domicile, or marital status takes up scarce space on page one and exposes sensitive identity details too early (`TODO: verify` local public-sector / government application exceptions where bio-data forms are still requested separately).
+1. **Adding legacy "Bio-Data" fields:** Placing father's name, full CNIC number, religion, sect, domicile, or marital status takes up scarce space on page one and exposes sensitive personal identity details too early in initial corporate screening—only include extra personal fields when an official recruitment form explicitly requests them separately.
 2. **Writing a vague "Career Objective":** Generic lines like *"Seeking a challenging environment to utilize my potential"* add zero searchable job keywords. Replace it with a factual two-line `Professional Summary` naming your degree, main tools, and target role.
 3. **Splitting sections into multi-column Canva sidebars:** Decorative two-column graphics often scramble education dates next to skill icons when parsed by corporate portals.
 4. **Submitting an image-only scan:** Exporting from graphic design tools as flattened images prevents software from selecting any characters. Always test copy-paste (`Ctrl + A`) before sending.
@@ -123,7 +123,7 @@ MD,
         'featured_tool_route' => 'resume.checker',
         'featured_tool_label' => 'Check Your Accountant Resume ATS Score',
         'reading_time_minutes' => 7,
-        'is_published' => false,
+        'is_published' => true,
         'excerpt' => 'A single-column ATS resume example for accountants and finance professionals, covering ledger workflows, truthful accounting keywords, and parsing mistakes to avoid.',
         'published_at' => now(),
         'content' => <<<'MD'
@@ -173,7 +173,7 @@ CERTIFICATIONS & LICENSES
 
 ## Accountant Keywords & Where to Use Them Honestly
 
-Recruiting systems scan finance applications for exact workflow terms and software platforms. Include **only systems, standards, and processes you have personally operated** (`TODO: verify` exact local statutory credential naming such as CPA, ACCA, or CA rules in your target jurisdiction):
+Recruiting systems scan finance applications for exact workflow terms and software platforms. Include **only systems, standards, and active credentials you hold**:
 
 - **In `Core Accounting Skills`:** Group exact software platforms (`QuickBooks Online`, `Xero`, `SAP`, `NetSuite`, `TallyPrime`, `Advanced Excel`) alongside accounting methods (`GAAP`, `IFRS`, `Accrual Accounting`, `Fixed Assets`).
 - **In `Professional Summary`:** Name your level (`Staff Accountant`, `Senior Accountant`, `Accounts Payable Specialist`), core reporting domain, and top ERP/spreadsheet tools.
@@ -199,7 +199,7 @@ Strong accounting bullets combine the exact financial cycle (`month-end close`, 
 - **Accounts Payable & Receivable Specialists:** Call out three-way PO matching, vendor statement cleanup, payment batch preparation, and collections aging schedules using factual monthly volume figures only where directly verifiable.
 
 ### Choosing PDF vs. Word (.DOCX) for Finance Applications
-Most corporate finance portals parse selectable vector PDFs exported directly from a structured builder cleanly, locking column alignment across Windows and Mac viewers. When staffing agencies request an editable `.docx` copy, verify that every heading uses plain paragraph styles rather than floating boxes (`TODO: verify` specific agency submission rules when sending formatted files).
+Most corporate finance portals parse selectable vector PDFs exported directly from a structured builder cleanly, locking column alignment across Windows and Mac viewers. When staffing agencies request an editable `.docx` copy, verify that every heading uses plain paragraph styles rather than floating boxes and check the agency's submission instructions before sending formatted files.
 
 ---
 
@@ -216,7 +216,7 @@ Most corporate finance portals parse selectable vector PDFs exported directly fr
 
 - Plain single-column layout exported as selectable vector PDF (or `.docx` when an employer explicitly asks for Word).
 - Standard headings (`Professional Summary`, `Core Accounting Skills`, `Work Experience`, `Education`, `Certifications`).
-- Authentic credentials and active license statuses clearly separated from exams still in progress (`TODO: verify` local licensing rules for wording candidate/part-qualified status).
+- Authentic credentials and active license statuses clearly separated from exams still in progress using only titles permitted by the issuing licensing body.
 - Tested alongside the target accounting job description inside Formnexa's [Free ATS Resume Checker](/ats-resume-checker) and refined in the [Free ATS Resume Builder](/resume-builder).
 
 Also review our guides on [what an ATS resume is](/blog/what-is-an-ats-based-resume-guide) and [how to match ATS keywords cleanly](/blog/ats-resume-keywords-how-to-match-a-job-description).
@@ -233,7 +233,7 @@ MD,
         'featured_tool_route' => 'resume.builder',
         'featured_tool_label' => 'Build Your Engineering CV Free',
         'reading_time_minutes' => 7,
-        'is_published' => false,
+        'is_published' => true,
         'excerpt' => 'A single-column ATS resume template and example for software engineers, pairing clean technical stack grouping with impact-driven engineering bullets.',
         'published_at' => now(),
         'content' => <<<'MD'

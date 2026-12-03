@@ -6,7 +6,6 @@ class ResignationCatalog
 {
     /**
      * Unique landing page definitions for high-intent resignation scenarios.
-     * Draft copy is marked with [DRAFT] for owner review as requested.
      *
      * @return array<string, array<string, mixed>>
      */
@@ -24,7 +23,6 @@ class ResignationCatalog
                 'preset_reason' => 'new_job',
                 'preset_tone' => 'grateful',
                 'preset_days' => 14,
-                'draft_note' => 'DRAFT — Please review and approve final copy for the New Job landing page.',
                 'when_to_use' => [
                     'heading' => 'Should You Mention Your New Job in Writing?',
                     'paragraphs' => [
@@ -32,7 +30,7 @@ class ResignationCatalog
                         'Saying simply that you have accepted a new opportunity is polite and standard. If your current employer asks during an exit conversation, you can decide how much detail you feel comfortable sharing verbally.',
                     ],
                 ],
-                'sample_heading' => 'Sample Resignation Letter for a New Job (DRAFT)',
+                'sample_heading' => 'Sample Resignation Letter for a New Job',
                 'sample_letter' => "Dear [Manager Name],\n\nPlease accept this letter as formal notice that I am resigning from my role as [Job Title] at [Company Name] to accept a new career opportunity. My last working day will be [Date].\n\nThank you sincerely for the guidance, trust, and opportunities for growth you have given me during my time here. Working with this team has taught me a great deal that I will carry forward.\n\nOver my remaining two weeks, I will document my active projects and help train whoever takes over my responsibilities so the transition stays smooth.\n\nSincerely,\n[Your Name]",
                 'tips' => [
                     'Wait until your new offer letter is signed and background checks clear before handing in your notice.',
@@ -71,7 +69,6 @@ class ResignationCatalog
                 'preset_reason' => 'no_reason',
                 'preset_tone' => 'formal',
                 'preset_days' => 14,
-                'draft_note' => 'DRAFT — Please review and approve final copy for the Two Weeks Notice landing page.',
                 'when_to_use' => [
                     'heading' => 'How to Count Your Two Weeks Notice Correctly',
                     'paragraphs' => [
@@ -79,7 +76,7 @@ class ResignationCatalog
                         'Check your employment agreement, offer letter, and company handbook first—senior roles, union contracts, or employers outside the US frequently require 30 days, one month, or longer notice periods.',
                     ],
                 ],
-                'sample_heading' => 'Standard Two Weeks Notice Letter Sample (DRAFT)',
+                'sample_heading' => 'Standard Two Weeks Notice Letter Sample',
                 'sample_letter' => "Dear [Manager Name],\n\nPlease accept this letter as formal notice that I am resigning from my position as [Job Title] at [Company Name]. In accordance with standard two weeks notice, my final day of employment will be [Date].\n\nI appreciate the support and experience I have gained while working with the team. During the next two weeks, I will wrap up my pending assignments, update documentation, and support a smooth handover.\n\nPlease let me know how I can best assist with transition tasks before my departure date.\n\nSincerely,\n[Your Name]",
                 'tips' => [
                     'Include the exact calendar date of your final working day so payroll and HR have zero ambiguity.',
@@ -118,7 +115,6 @@ class ResignationCatalog
                 'preset_reason' => 'relocation',
                 'preset_tone' => 'grateful',
                 'preset_days' => 14,
-                'draft_note' => 'DRAFT — Please review and approve final copy for the Relocation landing page.',
                 'when_to_use' => [
                     'heading' => 'Handling a Relocation Resignation Professionally',
                     'paragraphs' => [
@@ -126,7 +122,7 @@ class ResignationCatalog
                         'If you would be open to working remotely from your new city, consider mentioning that in person before submitting your written notice—occasionally an employer may offer a hybrid or remote arrangement instead.',
                     ],
                 ],
-                'sample_heading' => 'Sample Resignation Letter for Moving / Relocation (DRAFT)',
+                'sample_heading' => 'Sample Resignation Letter for Moving / Relocation',
                 'sample_letter' => "Dear [Manager Name],\n\nPlease accept this letter as formal notice of my resignation from my position as [Job Title] at [Company Name], effective [Date]. I am relocating to a new city and will be unable to continue working on-site.\n\nThank you very much for your mentorship, support, and collaboration during my time on the team. I truly value the skills and friendships I have built here.\n\nI will work diligently through my final day to document my current projects and train colleagues on ongoing workflows so the transition stays effortless.\n\nSincerely,\n[Your Name]",
                 'tips' => [
                     'Mention your move clearly without needing to reveal your new street address right away.',
@@ -165,7 +161,6 @@ class ResignationCatalog
                 'preset_reason' => 'personal',
                 'preset_tone' => 'formal',
                 'preset_days' => 14,
-                'draft_note' => 'DRAFT — Please review and approve final copy for the Personal Reasons landing page.',
                 'when_to_use' => [
                     'heading' => 'Keeping Personal Matters Private in HR Records',
                     'paragraphs' => [
@@ -173,7 +168,7 @@ class ResignationCatalog
                         'Using brief, dignified phrasing such as "due to personal and family commitments" communicates seriousness and professionalism while fully protecting your privacy.',
                     ],
                 ],
-                'sample_heading' => 'Sample Resignation Letter for Personal Reasons (DRAFT)',
+                'sample_heading' => 'Sample Resignation Letter for Personal Reasons',
                 'sample_letter' => "Dear [Manager Name],\n\nPlease accept this letter as formal notice that I must resign from my position as [Job Title] at [Company Name] due to personal and family commitments. My final working day will be [Date].\n\nI want to thank you and the team for your understanding, guidance, and support throughout my employment here. This decision was not made lightly.\n\nDuring my remaining time, I will do my utmost to organize project files, document key tasks, and ensure a smooth handover for the team.\n\nSincerely,\n[Your Name]",
                 'tips' => [
                     'Keep private medical, legal, or family specifics out of the written document.',
@@ -212,7 +207,6 @@ class ResignationCatalog
                 'preset_reason' => 'no_reason',
                 'preset_tone' => 'urgent',
                 'preset_days' => 2,
-                'draft_note' => 'DRAFT — Please review and approve final copy for the Short Notice landing page.',
                 'when_to_use' => [
                     'heading' => 'How to Handle Resigning With Short Notice',
                     'paragraphs' => [
@@ -220,7 +214,7 @@ class ResignationCatalog
                         'Check your written employment agreement before submitting an immediate resignation: some contracts specify notice obligations or bonus/PTO payout terms tied to notice length under local employment rules.',
                     ],
                 ],
-                'sample_heading' => 'Sample Short Notice Resignation Letter (DRAFT)',
+                'sample_heading' => 'Sample Short Notice Resignation Letter',
                 'sample_letter' => "Dear [Manager Name],\n\nPlease accept this letter as formal notice that I am resigning from my role as [Job Title] at [Company Name]. Due to unexpected personal circumstances, I am unable to provide the standard two weeks notice, and my final working day will be [Date].\n\nI sincerely apologize for any inconvenience this short timeline creates for the team. I have prepared clear handover notes summarizing my open deliverables and file locations so the transition remains as smooth as possible.\n\nThank you for your understanding and for the opportunities I have had here.\n\nSincerely,\n[Your Name]",
                 'tips' => [
                     'Prepare a clean 1-page handover summary (current tasks, client contacts, key document paths) before sending your letter.',

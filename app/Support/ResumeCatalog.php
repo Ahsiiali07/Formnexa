@@ -526,7 +526,7 @@ class ResumeCatalog
                 'popular' => true,
                 'badge' => 'ATS Verified',
                 'tagline' => 'Crisp royal-navy top banner with centered name, split left-right contact strip, 2-col skills & clean single-column history.',
-                'description' => 'Ultra-clean top-ribbon layout tailored for Educators, Coaches, Analysts, and Program Leaders seeking 100% ATS readability.',
+                'description' => 'Ultra-clean top-ribbon layout tailored for Educators, Coaches, Analysts, and Program Leaders seeking clean ATS readability.',
                 'tags' => ['Top Ribbon', 'Single Column', '2-Col Skills'],
                 'preset_content' => $build([
                     'personal' => [
@@ -767,7 +767,7 @@ class ResumeCatalog
                 'popular' => true,
                 'badge' => 'Modern Minimal',
                 'tagline' => 'Clean Vercel & Stripe-inspired top-band geometry with sharp hairline rules, compact metrics & crisp 65/35 balance.',
-                'description' => 'Precision engineering resume built for maximum recruiter scannability and 100% ATS text parsing.',
+                'description' => 'Precision engineering resume built for maximum recruiter scannability and clean ATS text parsing.',
                 'tags' => ['Stripe Style', 'Zero Clutter', 'ATS Ready'],
                 'preset_content' => $build([
                     'personal' => [

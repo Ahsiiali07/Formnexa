@@ -34,7 +34,7 @@ The Earnings table records every component of pay **before** taxes or withholdin
 | Line Item | How Calculated | Purpose |
 |---|---|---|
 | **Regular Earnings** | Hours × Hourly Rate, or fixed period salary | Base pay for standard contracted hours |
-| **Overtime Pay (e.g., 1.5x)** | Overtime Hours × Overtime Rate | Extra wages for eligible overtime hours (`TODO: verify` local overtime rules) |
+| **Overtime Pay (e.g., 1.5x)** | Overtime Hours × Overtime Rate | Additional pay for overtime hours where eligible under employer policy or local rules |
 | **Allowances & Stipends** | Fixed monthly or period allowance | Housing, medical, meal, or transport lines common on international slips |
 | **Bonus / Commission** | Current period amount + YTD | Performance incentives, holiday bonuses, or sales commissions |
 
@@ -42,15 +42,15 @@ Adding all rows in this section yields **Total Gross Pay** for the pay period.
 
 ## 3. Taxes and Deductions
 
-Right next to or beneath Earnings, the Deductions section subtracts mandatory taxes and authorized workplace benefits from gross pay. Because tax brackets and statutory rules vary widely by country, state, and filing status (`TODO: verify` applicable withholding tables with local payroll rules), pay stubs separate withholdings cleanly:
+Right next to or beneath Earnings, the Deductions section subtracts applicable taxes and authorized workplace benefits from gross pay. Because tax brackets and withholding rules vary widely by country, state, and filing status, enter deductions directly from your payroll calculations:
 
-### Statutory Taxes & Government Contributions
-- **Federal / National Income Tax Withheld:** Calculated from employee tax forms (such as IRS Form W-4 in the US) and tax authority brackets.
-- **Social Insurance / FICA / Provident Contributions:** Payroll-mandated retirement or healthcare programs such as Social Security and Medicare in the US, National Insurance in the UK, or EOBI/EPF elsewhere (`TODO: verify` exact statutory rates and wage caps).
+### Taxes & Social Contributions
+- **Federal / National Income Tax Withheld:** Calculated from employee tax forms (such as IRS Form W-4 in the US) and applicable tax brackets.
+- **Social Insurance / Payroll Contributions:** Retirement, healthcare, or social insurance deductions required in the relevant jurisdiction (such as Social Security and Medicare in the US or National Insurance in the UK—check local rates and caps).
 - **State, Provincial, or Municipal Taxes:** Applicable regional income or local occupational taxes.
 
 ### Pre-Tax and Post-Tax Benefits
-- **Pre-Tax Deductions:** Health insurance, dental/vision plans, Flexible Spending Accounts (FSA), Health Savings Accounts (HSA), or retirement contributions (such as 401(k)) deducted prior to certain taxes (`TODO: verify` pre-tax eligibility rules).
+- **Pre-Tax Deductions:** Health insurance, dental/vision plans, Flexible Spending Accounts (FSA), Health Savings Accounts (HSA), or retirement contributions (such as 401(k)) where eligible before certain taxes apply.
 - **Post-Tax Deductions:** Life insurance, union dues, charitable giving, or court-ordered garnishments deducted after tax withholding.
 
 ## 4. Net Pay (Take-Home Pay) & Payment Confirmation
@@ -72,7 +72,7 @@ Whether you are an employee reviewing payday deposits or an owner signing off on
 ## Common Questions About Reading a Pay Stub
 
 ### Why Is My Federal or Income Tax Withheld Different From My Friend's?
-Even when two coworkers earn identical gross salaries, tax withholding varies based on filing status, claimed dependents, pre-tax health or retirement elections, and state or local jurisdiction (`TODO: verify` specific withholding calculations under your tax authority).
+Even when two coworkers earn identical gross salaries, tax withholding varies based on filing status, claimed dependents, pre-tax benefit elections, and state or local tax tables.
 
 ### How Long Should Employees Save Pay Stubs?
 Employees commonly keep each year's pay stubs until they receive and reconcile annual tax forms (such as W-2 or P60 certificates) and retain final year-end summaries for personal loan, rental, or tax audit records.
@@ -82,7 +82,7 @@ Employees commonly keep each year's pay stubs until they receive and reconcile a
 When using Formnexa's [free paystub generator](/paystub-generator) to format internal payroll summaries for employees or household staff:
 - **Manual Tax & Deduction Entry:** Formnexa does not compute federal, state, or regional tax brackets automatically. You enter verified tax and deduction lines manually using **+ Add Deduction**, and the generator totals gross pay, subtracts your entered deductions, and computes preview YTD estimates cleanly.
 - **Browser-Memory Privacy:** Company, employee, and masked SSN last-4 fields stay in your browser memory while editing and render directly to PDF in memory on download—no records are stored in a database.
-- **Legitimate Payroll Use Only:** Formnexa is strictly for employers, small businesses, and freelancers documenting genuine payroll records. Never use generated documents to misrepresent income.
+- **Legitimate Payroll Use Only:** Formnexa is strictly for employers, small businesses, and freelancers creating accurate internal payroll records. Never use generated documents to misrepresent income.
 
 Next, learn the difference between regional names in [Paystub vs. Payslip vs. Salary Slip](/blog/paystub-vs-payslip-vs-salary-slip) or walk through calculations in [Gross Pay vs. Net Pay Explained](/blog/gross-pay-vs-net-pay-explained). Employers issuing monthly South Asian or Gulf statements can also jump directly to our [Salary Slip Generator](/salary-slip-generator). For official US employment tax guidance, see the [IRS Employment Taxes Portal](https://www.irs.gov/businesses/small-businesses-self-employed/employment-taxes).
 MD,
@@ -118,21 +118,21 @@ Knowing which terminology and format matches your local team keeps HR documentat
 
 In the United States and Canada, the phrase *paystub* (or *pay stub* / *check stub*) dates back to the detachable paper summary torn off physical paychecks. Modern electronic paystubs preserve that detailed breakdown:
 - Explicit hours worked multiplied by hourly rates (`80.0 hrs × $35.00`) alongside salaried entries.
-- Line-by-line federal income tax (FIT), FICA (Social Security and Medicare), state income tax (SIT), and pre-tax 401(k)/health deductions (`TODO: verify` mandatory state-by-state stub disclosures).
+- Line-by-line federal income tax (FIT), FICA (Social Security and Medicare), state income tax (SIT), and pre-tax retirement or health deductions where applicable (check state-by-state paystub disclosure rules).
 - Prominent **Current Period** vs. **Year-to-Date (YTD)** summary boxes.
 
 ## 2. UK, European, and Commonwealth Payslips
 
 Across the United Kingdom, Ireland, Europe, and Australia, the document is almost always called a *payslip*. Instead of North American withholding abbreviations, UK and European payslips commonly emphasize:
 - An employee's tax code and National Insurance (NI) number (in the UK; see [GOV.UK Payslips Guidance](https://www.gov.uk/payslips) for statutory UK rules).
-- Workplace pension scheme contributions and student loan repayments (`TODO: verify` local statutory deductions).
+- Workplace pension scheme contributions and student loan repayments where applicable under local rules.
 - Monthly settlement schedules matching standard salaried contracts.
 
 ## 3. South Asian & Gulf Salary Slips
 
 In Pakistan, India, the UAE, Saudi Arabia, and surrounding markets, employers issue monthly *salary slips*. Three conventions make them distinct:
 - **Monthly frequency:** Most permanent corporate jobs pay once per month at month-end rather than bi-weekly.
-- **Basic + Allowance split:** Gross salary is typically broken into **Basic Salary** plus separate allowances—most notably **House Rent Allowance (HRA)**, **Medical Allowance**, and **Conveyance / Transport Allowance** (`TODO: verify` local tax exemptions on allowances).
+- **Basic + Allowance split:** Gross salary is typically broken into **Basic Salary** plus separate allowances—most notably **House Rent Allowance (HRA)**, **Medical Allowance**, and **Conveyance / Transport Allowance** (check local payroll rules for tax treatment of allowances).
 - **Local tax & ID identifiers:** NTN and CNIC references in Pakistan, PAN/TAN and EPF/UAN references in India, or company Trade License/TRN and Emirates ID references in the UAE.
 
 ## What All Three Documents Must Share
@@ -156,13 +156,13 @@ Small startups hiring international remote talent often confuse employee payslip
 Yes. International companies with staff in both North America and South Asia or the Gulf regularly configure US-style bi-weekly paystubs for US staff alongside monthly allowance-based salary slips for overseas staff.
 
 ### Do Banks Accept Digital PDF Salary Slips?
-Financial institutions and landlords generally verify income using official employer-issued payroll records paired with matching bank statements (`TODO: verify` specific bank documentation criteria in your country). Always keep accurate employer-issued records archived safely.
+Financial institutions and landlords generally verify income using official employer-issued payroll records paired with supporting bank statements (specific documentation criteria vary by lender and country). Always keep accurate employer-issued records archived safely.
 
 ### Why Do Employers Prefer Standardized Monthly Salary Slips vs. Generic Receipts?
-A generic payment receipt confirms cash changed hands, whereas a structured paystub, payslip, or salary slip itemizes exactly how base salary, allowances, overtime, and statutory deductions produced that net amount. That extra transparency prevents payroll disputes and gives employees clear documentation for tax filing and budgeting.
+A generic payment receipt confirms cash changed hands, whereas a structured paystub, payslip, or salary slip itemizes how base salary, allowances, overtime, and deductions produced that net amount. That extra transparency prevents payroll disputes and gives employees clear documentation for tax filing and budgeting.
 
-### What Happens When Local Statutory Terms Differ Across Cross-Border Subsidiaries?
-Remote-first startups often create standardized templates where line-item names match local labor rules in each branch—labeling FICA/FIT for North America, PAYE/NI for the UK, and Basic Salary + Allowances for South Asia and the Gulf (`TODO: verify` local statutory labels per branch). Using clear country-specific terminology helps local payroll auditors, mortgage underwriters, and team members read statements immediately without confusion.
+### What Happens When Local Payroll Terminology Differs Across Cross-Border Subsidiaries?
+Remote-first startups often create standardized templates where line-item names match familiar local conventions in each office branch—labeling US tax withholdings on North American paystubs, UK PAYE and National Insurance headings on British payslips, and Basic Salary plus itemized Allowances on South Asian and Gulf salary slips. Using familiar regional labels helps local payroll administrators, accounting teams, and employees read statements smoothly without confusion during monthly salary reconciliations.
 
 ## Selecting the Right Formnexa Tool
 
@@ -198,7 +198,7 @@ Understanding exactly how payroll moves from gross pay to net pay prevents confu
 
 ### How to Calculate Gross Pay
 - **Salaried Employees:** Divide annual base salary by the number of pay periods in the year (12 for monthly, 24 for semi-monthly, 26 for bi-weekly, or 52 for weekly), then add any bonuses, stipends, or allowances earned that cycle.
-- **Hourly Employees:** Multiply regular hours worked by the hourly rate, add any eligible overtime (`overtime hours × overtime rate`), and add any period bonuses (`TODO: verify` local overtime rules and thresholds).
+- **Hourly Employees:** Multiply regular hours worked by the hourly rate, add any eligible overtime (`overtime hours × overtime rate`), and add any period bonuses under applicable overtime rules.
 
 ### How to Calculate Net Pay
 > **Net Pay = Total Gross Pay − Pre-Tax Benefit Deductions − Payroll & Income Taxes − Post-Tax Deductions**
@@ -211,7 +211,7 @@ Let's walk through a realistic bi-weekly paycheck for an hourly employee earning
 
 1. **Compute Base Wages:** `80 hours × $30.00 = $2,400.00`
 2. **Add Period Bonus:** `$2,400.00 + $200.00 = $2,600.00 Total Gross Pay`
-3. **Subtract Authorized Benefit & Tax Deductions** *(entered manually from verified payroll tables; `TODO: verify` actual tax rates)*:
+3. **Subtract Authorized Benefit & Tax Deductions** *(illustrative figures—enter verified withholding figures from your payroll tables)*:
    - Pre-Tax Health Insurance Contribution: `$100.00`
    - Pre-Tax Retirement Savings Plan: `$125.00`
    - Federal / Income Tax Withheld: `$290.00`
@@ -228,7 +228,7 @@ If the employee received four identical paychecks from January 1 onward, **Year-
 
 ## Worked Example 2: Monthly Salaried Employee (Allowances & Deductions)
 
-Monthly salary calculations look slightly different when an employee earns a fixed package split across allowances—common on salary slips in Pakistan, India, and Gulf countries (`TODO: verify` local statutory deduction exemptions):
+Monthly salary calculations look slightly different when an employee earns a fixed package split across allowances—common on salary slips in Pakistan, India, and Gulf countries (check local payroll rules for any tax exemptions on allowances):
 
 1. **Basic Salary:** `120,000.00`
 2. **House Rent & Transport Allowances:** `30,000.00 + 10,000.00 = 40,000.00`
@@ -238,15 +238,15 @@ Monthly salary calculations look slightly different when an employee earns a fix
 
 ## Common Misunderstandings About Gross vs. Net Pay
 
-- **"Does overtime change my tax rate permanently?"** A single large bonus or heavy overtime week may look like higher withholding in that paycheck, though annual tax liability reconciles across total yearly earnings when you file your annual return (`TODO: verify` annual tax reconciliation rules in your jurisdiction).
+- **"Does overtime change my tax rate permanently?"** A single large bonus or heavy overtime week may look like higher withholding in that paycheck, though annual tax liability reconciles across total yearly earnings when you file your annual return according to local tax rules.
 - **"Why is my gross pay lower than my employer's total cost?"** Employers typically pay additional employer-side payroll taxes, insurance contributions, or statutory benefits above gross pay. Those employer costs usually do not come out of your paycheck.
-- **"Do pre-tax deductions reduce social security or only income taxes?"** Treatment varies significantly depending on country and benefit type—for example, US HSA contributions versus 401(k) contributions follow different FICA rules (`TODO: verify` specific statutory exemptions before running payroll).
+- **"Do pre-tax deductions reduce social security or only income taxes?"** Treatment varies depending on country, plan structure, and local payroll regulations—confirm which taxes each benefit deduction offsets before running payroll.
 
 ## Common Deductions That Reduce Gross Pay to Net Pay
 
 When assembling deduction lines on an employee statement, keep these three buckets organized cleanly:
 
-- **Pre-Tax Deductions:** Medical, dental, or vision premiums, Health Savings Accounts (HSA), and qualifying retirement plans often reduce taxable gross income before certain income taxes apply (`TODO: verify` regional tax rules).
+- **Pre-Tax Deductions:** Medical, dental, or vision premiums, Health Savings Accounts (HSA), and qualifying retirement plans may reduce taxable gross income where permitted by local tax rules.
 - **Mandatory Statutory Taxes:** Income tax withholdings, national pension/social security taxes, and applicable state/provincial taxes determined from employee tax forms and official tables.
 - **Post-Tax Deductions:** Union dues, wage garnishments, supplemental life insurance, or repayment of salary advances taken after tax calculations.
 
@@ -258,7 +258,7 @@ When assembling deduction lines on an employee statement, keep these three bucke
 ## How Pre-Tax vs. Post-Tax Deductions Change Take-Home Pay
 
 Suppose two employees both earn **$3,000.00 gross pay** and both contribute **$200.00** toward workplace benefits:
-- **Employee A contributes $200.00 pre-tax:** Income taxes apply only to the remaining taxable **$2,800.00** base (`TODO: verify` which taxes exempt pre-tax benefits under your country's tax rules), slightly reducing total taxes withheld.
+- **Employee A contributes $200.00 pre-tax (where eligible):** Income taxes apply only to the remaining taxable **$2,800.00** base, slightly reducing total taxes withheld.
 - **Employee B contributes $200.00 post-tax:** Income taxes apply to the full **$3,000.00** gross pay first, and **$200.00** comes out afterward.
 
 Organizing pre-tax lines separately on a pay stub helps employees verify why taxable wages shown on annual tax certificates sometimes differ slightly from total annual gross pay. Keeping clean records across every cycle also avoids year-end surprises during personal tax preparation or lender income reviews.
@@ -293,7 +293,7 @@ Before opening any PDF maker, confirm these four foundational records are accura
 
 1. **Approved Time & Attendance Logs:** Verified regular hours, overtime hours, and approved paid or unpaid leave (track weekly hours cleanly beforehand using Formnexa's [Free Timesheet Generator](/timesheet-generator)).
 2. **Employment Agreement & Pay Rate:** Written record of agreed hourly rate, monthly salary, allowances, or bonus rules.
-3. **Verified Tax & Benefit Figures:** Current employee withholding elections (such as IRS Form W-4 in the US) and official tax tables or accountant calculations (`TODO: verify` federal, state, and local employer tax registration and withholding laws before running payroll).
+3. **Verified Tax & Benefit Figures:** Current employee withholding elections (such as IRS Form W-4 in the US) and official tax tables or accountant calculations (confirm federal, state, and local employer tax registration and withholding obligations before running payroll).
 4. **Year-to-Date (YTD) Spreadsheet or Ledger:** Cumulative sums of gross wages, taxes withheld, and net pay issued since January 1 so every stub tracks accurately toward year-end reporting.
 
 ## Step 2: Calculate Taxes & Deductions Accurately
@@ -301,7 +301,7 @@ Before opening any PDF maker, confirm these four foundational records are accura
 Formnexa's generator is a **formatting and record tool**—while it multiplies `hours × rate` and subtracts entered deductions automatically to compute net pay, **it does not calculate statutory tax brackets automatically**.
 
 Before typing numbers into the Deductions panel:
-- Confirm current tax withholding rates via official tax authority guidance or your bookkeeper (`TODO: verify` local statutory rates and filing deadlines).
+- Confirm current tax withholding rates via official tax authority guidance or your bookkeeper before finalizing pay period deductions.
 - Check whether pre-tax deductions (like qualifying health premiums) reduce taxable income prior to withholding calculation.
 - Keep separate books for employer-paid payroll taxes (employer contributions normally appear in company accounting records rather than reducing employee take-home pay).
 
@@ -316,27 +316,27 @@ Once your math is double-checked:
 6. Populate your earnings lines and click **+ Add Deduction** to record every verified tax and benefit subtraction manually.
 7. Verify Gross Pay, Total Deductions, and Net Pay in the live preview, then click **Download PDF Paystub**.
 
-*Legitimate Use Reminder:* Formnexa is built strictly for employers, small businesses, and freelancers creating genuine payroll records. Never generate false or misleading income documents.
+*Legitimate Use Reminder:* Formnexa is built strictly for employers, small businesses, and freelancers creating accurate internal payroll records. Never generate false or misleading income documents.
 
 ## Step 4: Deliver Privately and Archive Copies
 
-- Deliver pay stubs privately directly to the employee (avoid shared public links) on or before payday, matching local state or national delivery rules (`TODO: verify` whether written vs. electronic consent rules apply in your jurisdiction).
+- Deliver pay stubs privately directly to the employee (avoid shared public links) on or before payday, following any applicable consent or delivery rules for electronic pay statements.
 - Retain copies of payroll ledgers, timesheets, and tax filings in secure encrypted storage for required statutory retention windows (see [U.S. Department of Labor FLSA Recordkeeping](https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping) for US federal retention baselines).
 
 ## Common Small-Business Payroll Mistakes to Avoid
 
-1. **Treating full-time staff like contractors without checking classification:** Calling a full-time employee a freelancer to skip payroll withholdings can create significant tax penalties (`TODO: verify` worker classification rules such as IRS guidelines in the US).
+1. **Skipping proper worker classification review:** Always verify whether a worker legally qualifies as an employee or independent contractor under your country's tax and labor rules before choosing between payroll withholding and contractor invoicing.
 2. **Guessing tax percentages instead of checking current tables:** Tax thresholds update annually; always confirm current rates before finalizing deductions.
 3. **Forgetting to save YTD cumulative totals:** Reconciling December W-2 or annual tax certificates becomes painful if monthly statements do not track cumulative totals accurately.
 4. **Printing full Social Security or National ID numbers:** Always mask sensitive ID numbers on PDFs (`***-**-5821`) to minimize identity exposure if an email is forwarded.
 
 ## Simple 3-Point Payroll Reconciliation Before Sending
 
-Before sending employee PDFs on payday, complete this two-minute accuracy check:
-- **Cross-check bank totals:** Confirm that the sum of every employee's **Net Pay** on their pay stubs matches the total ACH/bank transfers scheduled to leave your business payroll account.
-- **Confirm YTD accumulation:** Make sure each employee's current period gross pay and deductions add cleanly onto prior-period YTD totals in your spreadsheet.
-- **Keep sensitive tax numbers masked:** Verify only masked digits (`***-**-5821`) appear in visible PDF exports rather than full taxpayer IDs.
-- **Archive matching timecards:** Store signed or approved weekly timesheets alongside every processed payroll batch so hours can always be verified later.
+Before sending employee PDFs on payday, complete this quick four-point accuracy review across every statement:
+- **Cross-check bank totals:** Confirm that the sum of every employee's **Net Pay** on their pay stubs matches the total ACH or bank transfers scheduled to leave your business payroll account for that pay cycle.
+- **Confirm YTD accumulation:** Make sure each employee's current period gross pay and entered deductions add cleanly onto prior-period Year-to-Date totals in your company payroll spreadsheet.
+- **Keep sensitive tax numbers masked:** Verify only masked digits (`***-**-5821`) appear in visible PDF exports rather than exposing full taxpayer or national identity numbers.
+- **Archive matching timecards:** Store signed or approved weekly timesheets alongside every finalized payroll batch so recorded work hours, overtime additions, and approved leave adjustments can always be verified quickly later.
 
 ## When to Upgrade From Manual Pay Stubs to Payroll Software
 
@@ -365,13 +365,13 @@ MD,
         'content' => <<<'MD'
 A standard **salary slip format for Pakistan, India, and the UAE** is issued monthly and splits gross pay into **Basic Salary** plus structured monthly allowances (such as House Rent, Medical, and Conveyance), followed by region-specific deductions and net bank transfer totals. You can build and download a clean monthly PDF in PKR, INR, AED, or SAR right away with Formnexa's [free salary slip generator](/salary-slip-generator).
 
-Important note before structuring payroll: statutory payslip requirements, income tax thresholds, and social contribution rules vary widely by country, employer size, and free-zone or local labor law (`TODO: verify` current national and local labor regulations before finalizing payroll formulas). Treat the breakdown below as a guide to common corporate formatting conventions.
+Important note before structuring payroll: statutory payslip requirements, income tax thresholds, and social contribution rules vary widely by country, employer size, and free-zone or local labor rules—always confirm current local regulations before finalizing payroll formulas. Treat the breakdown below as a guide to common corporate formatting conventions.
 
 ## Typical Salary Slip Fields by Country
 
 | Field | Pakistan (PKR) | India (INR) | UAE & Gulf (AED / SAR) |
 |---|---|---|---|
-| **Pay Schedule** | Monthly | Monthly | Monthly (WPS transfer common in UAE—`TODO: verify`) |
+| **Pay Schedule** | Monthly | Monthly | Monthly (bank transfer / local payroll schedule) |
 | **Employer Reg / Tax ID** | Company NTN / Reg # | Company PAN / TAN / GST | Trade License / TRN # |
 | **Employee Identifier** | Employee Code + Masked CNIC | Employee Code + Masked PAN / UAN | Employee ID + Masked Emirates ID |
 | **Common Earnings Rows** | Basic Pay, House Rent (HRA), Medical, Conveyance | Basic Pay, HRA, Special Allowance, Conveyance | Basic Salary, Housing Allowance, Transport Allowance |
@@ -382,7 +382,7 @@ Important note before structuring payroll: statutory payslip requirements, incom
 Unlike US hourly paystubs, HR teams across Pakistan, India, and Gulf countries routinely split a fixed monthly compensation package into clear building blocks:
 
 ### 1. Basic Salary
-The foundational fixed pay component (`e.g., PKR 140,000` or `AED 10,000`). Employers frequently use Basic Salary as the reference base for calculating overtime, gratuity/end-of-service settlements, or provident fund contributions (`TODO: verify` applicable labor rules in your jurisdiction).
+The foundational fixed pay component (`e.g., PKR 140,000` or `AED 10,000`). Employers frequently use Basic Salary as the reference base for overtime, end-of-service settlements, or provident fund calculations where applicable under local contracts and labor rules.
 
 ### 2. Monthly Allowances
 - **House Rent Allowance (HRA / Housing):** Fixed monthly housing support component.
@@ -391,9 +391,9 @@ The foundational fixed pay component (`e.g., PKR 140,000` or `AED 10,000`). Empl
 - **Variable Pay / Bonus:** Performance incentives or arrears added to the current month's gross pay.
 
 ### 3. Itemized Deductions (Entered Manually)
-- **Pakistan (PKR):** Applicable income tax withheld under current slabs, EOBI contributions, or company Provident Fund deductions where eligible (`TODO: verify` current FBR income tax slabs and EOBI caps).
-- **India (INR):** Employees' Provident Fund (EPF), state-level Professional Tax, and Income Tax TDS (`TODO: verify` current Indian tax slabs and EPF statutory limits).
-- **UAE & Saudi Arabia (AED / SAR):** Salary advance repayments, unpaid leave adjustments, or other agreed deductions (while personal salary income tax is generally absent in UAE/KSA, GOSI/social security applies for eligible nationals—`TODO: verify` local labor & GOSI mandates).
+- **Pakistan (PKR):** Income tax withheld, employee social insurance, or company Provident Fund deductions entered according to your company's current payroll tables.
+- **India (INR):** Provident Fund, Professional Tax, or Income Tax TDS lines entered according to your payroll register and current local thresholds.
+- **UAE & Saudi Arabia (AED / SAR):** Salary advance repayments, unpaid leave adjustments, or applicable regional social security and employer-agreed deductions.
 
 ## Clean Worked Monthly Salary Slip Example
 
@@ -418,17 +418,17 @@ Here is how a clean monthly statement organizes totals for a salaried team membe
 
 ## Common Mistakes to Avoid When Preparing Regional Salary Slips
 
-1. **Lumping salary and allowances into one undifferentiated line:** Breaking out Basic Salary separately from House Rent and Conveyance allowances makes annual leave settlements, tax reconciliations, and employee loan applications far clearer.
-2. **Forgetting to adjust unpaid leave or overtime transparently:** Itemize overtime additions or unpaid-day adjustments on their own lines so employees see how Net Pay was derived.
-3. **Leaving out pay period dates or company registration numbers:** Always display start/end dates (`e.g., Nov 1 – Nov 30`) and official company name/registration references clearly at the top.
+1. **Lumping salary and allowances into one undifferentiated line:** Breaking out Basic Salary separately from House Rent Allowance, Medical Allowance, and Conveyance allowance makes annual leave settlements, payroll audits, tax reconciliations, and personal expense tracking far clearer for employees and HR teams.
+2. **Forgetting to adjust unpaid leave or overtime transparently:** Itemize overtime additions, shift premiums, performance bonuses, or unpaid-day adjustments on their own dedicated rows so staff see exactly how Net Take-Home Pay was calculated from Gross Salary.
+3. **Leaving out pay period dates or company registration numbers:** Always display start and end calendar dates (`e.g., Nov 1 – Nov 30`), payment transfer date, employee code, and official company name or business registration reference clearly at the top of every monthly document.
 
 ## Regional Employer Checklist Before Issuing Salary Slips
 
-Before generating monthly PDF slips for staff across Pakistan, India, the UAE, or Saudi Arabia, run through four quick operational checks:
-- Verify the **employee bank transfer reference or WPS payroll batch** matches Net Take-Home Salary down to the exact decimal.
-- Confirm any **salary advance repayments, approved unpaid leave days, or overtime hours** are itemized clearly so staff can reconcile their monthly deposit easily.
-- Check whether **statutory contributions (such as EOBI, EPF, or GOSI)** require separate employer-side accounting records (`TODO: verify` local reporting requirements with your regional payroll specialist).
-- Store signed salary registers privately in secure cloud or local accounting storage.
+Before generating and sharing monthly PDF slips for staff across Pakistan, India, the UAE, or Saudi Arabia, run through four practical administrative checks:
+- Verify the **employee bank transfer reference or payroll batch total** matches Net Take-Home Salary down to the exact decimal across your monthly disbursement sheet.
+- Confirm any **salary advance repayments, approved unpaid leave days, or overtime hours** are itemized clearly in the Earnings or Deductions rows so staff can reconcile their monthly bank deposit immediately.
+- Check whether **employee provident fund or social insurance deductions** require separate employer-side ledger records under your company accounting schedule and local payroll rules.
+- Store finalized monthly salary registers privately in secure cloud or local accounting folders with restricted access for future employee verification requests.
 
 ## Step-by-Step: Create a Salary Slip PDF on Formnexa
 
@@ -439,7 +439,7 @@ Before generating monthly PDF slips for staff across Pakistan, India, the UAE, o
 5. Adjust Basic Salary, HRA, and Medical/Conveyance earnings lines, then click **+ Add Deduction** to record verified tax or deduction amounts manually.
 6. Verify **Total Gross Salary**, **Total Deductions**, and **Net Take-Home Pay**, then click **Download PDF Salary Slip**.
 
-*Important Notice:* Formnexa is strictly for employers, small businesses, and freelancers creating genuine payroll records. Never use generated documents to misrepresent income. Because statutory payroll requirements differ by employer and country, always confirm tax and allowance breakdowns with a qualified local payroll advisor.
+*Important Notice:* Formnexa is strictly for employers, small businesses, and freelancers creating accurate internal payroll records. Never use generated documents to misrepresent income. Because statutory payroll requirements differ by employer and country, always confirm tax and allowance breakdowns with a qualified local payroll advisor.
 
 Need a weekly or bi-weekly North American paystub format instead? Visit our [Free Paystub Generator](/paystub-generator), bill overseas clients with our [Free Invoice Generator](/invoice-generator), or read [Paystub vs. Payslip vs. Salary Slip](/blog/paystub-vs-payslip-vs-salary-slip) and [What Is on a Pay Stub? Every Line Explained](/blog/what-is-on-a-pay-stub).
 MD,

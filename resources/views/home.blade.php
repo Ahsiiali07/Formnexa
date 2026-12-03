@@ -18,7 +18,7 @@
         ],
         [
             'q' => 'Can I convert PDF to Word DOCX without losing formatting?',
-            'a' => 'Yes. Formnexa\'s PDF to Word converter reconstructs native paragraphs, tables, headings, and font spacing so you can edit the resulting DOCX in Microsoft Word or Google Docs while keeping layout as closely as possible.',
+            'a' => 'Choose Editable Text to extract digital PDF headings, bullet lists, and paragraphs into native DOCX text (styled in Calibri), or choose Visual Layout (up to 25 pages) to embed rendered page frames inside Word so scanned PDFs and multi-column designs keep their visual layout.',
         ],
         [
             'q' => 'How many document types does Formnexa support?',
@@ -327,7 +327,7 @@
                     <span>All-in-One Professional Workspace</span>
                 </div>
                 <p>
-                    Formnexa is a free online workspace for freelancers, small businesses, and job seekers. Create professional invoices, quotes, receipts, and packing slips in 24 currencies; start an ATS CV online or import an existing resume; and convert PDF files to and from Word DOCX while keeping layout as closely as possible, with zero watermarks and no sign-up required.
+                    Formnexa is a free online workspace for freelancers, small businesses, and job seekers. Create professional invoices, quotes, receipts, and packing slips in 24 currencies; start an ATS CV online or import an existing resume; and convert PDF files to and from Word DOCX using Editable Text or Visual Layout mode (up to 25 MB), with zero watermarks and no sign-up required.
                 </p>
             </div>
         </div>
@@ -456,7 +456,7 @@
                 <div>
                     <span class="fn-card-index">03</span>
                     <h3>PDF &amp; Word Converter</h3>
-                    <p>Convert PDF to DOCX without losing formatting, turn Word into crisp PDFs, or export JPG, Excel &amp; PowerPoint seamlessly.</p>
+                    <p>Convert PDF to editable Word text or Visual Layout DOCX, turn Word into A4 or US Letter PDFs, or export JPG, Excel &amp; PowerPoint.</p>
                     <a href="{{ route('convert.hub') }}" class="fn-card-link">
                         <span>Explore {{ count($converterAll) }} Converters</span>
                         <span aria-hidden="true">&rarr;</span>
@@ -485,7 +485,7 @@
                                     <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
                                 </svg>
                             </div>
-                            <span class="fn-pipeline-status">Fast &bull; Preserves layout</span>
+                            <span class="fn-pipeline-status">Fast &bull; Watermark-free PDF</span>
                         </div>
                         <div class="fn-conv-card fn-conv-pdf">
                             <div class="fn-conv-check">

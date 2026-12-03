@@ -497,7 +497,7 @@ Sharing Microsoft Word documents (`.docx`) across different devices can change h
 
 ### 1. Formnexa Online DOCX to PDF Converter (No Office Needed)
 1. Open Formnexa's free [Word to PDF Converter](/convert/word-to-pdf) on desktop or mobile.
-2. Drop your `.docx` file (up to 25 MB) and choose **A4** or **US Letter** paper size.
+2. Drop your `.docx` file (up to 20 MB) and choose **A4** or **US Letter** paper size.
 3. Click **Convert Word to PDF** and download your watermark-free PDF immediately.
 
 ### 2. Microsoft Word ("Save As" PDF on Windows or Mac)
@@ -532,7 +532,7 @@ MD,
                 'featured_tool_route' => 'convert.tool:pdf-to-powerpoint',
                 'featured_tool_label' => 'Open Free PDF to PowerPoint Converter',
                 'reading_time_minutes' => 6,
-                'is_published' => false,
+                'is_published' => true,
                 'excerpt' => 'Turn PDF reports and slide exports back into 16:9 PowerPoint (.pptx) decks using Exact Visual Slides (Recommended) or Editable Text & Bullets.',
                 'published_at' => now(),
                 'content' => <<<'MD'
@@ -618,7 +618,7 @@ MD,
                 'featured_tool_route' => 'convert.tool:pdf-to-word',
                 'featured_tool_label' => 'Convert PDF to Word on Phone Free',
                 'reading_time_minutes' => 4,
-                'is_published' => false,
+                'is_published' => true,
                 'excerpt' => 'Turn any PDF saved on your Android phone or iPhone into an editable .docx file directly inside Chrome or Safari—no app download or account required.',
                 'published_at' => now(),
                 'content' => <<<'MD'
@@ -723,7 +723,7 @@ Formnexa includes an active **ATS CV checker** directly inside the builder. As y
 - ✓ **100% Selectable Text:** Ensures no flattened bitmap images or unreadable vector paths.
 - ✓ **Reverse-Chronological Date Syntax:** Formats employment dates cleanly (`03/2022 – Present` or `Mar 2022 – Present`).
 - ✓ **Standard Section Ordering:** Keeps contact info, summary, experience, and education in the exact sequence expected by recruiters.
-- ✓ **Zero Watermarks or Hidden Fees:** Unlimited free downloads with no sign-up required.
+- ✓ **Zero Watermarks or Hidden Fees:** Free PDF downloads with no sign-up required.
 
 Ready to improve your interview callback rate? [Browse __TEMPLATE_COUNT__ Free ATS CV Templates](/resume-templates) and convert your CV to ATS format today.
 
@@ -857,7 +857,7 @@ Tap into each section on the **Edit** screen:
 - **Skills:** Add your key technical proficiencies and domain tools.
 
 ### Step 4: Pick an ATS-Friendly Layout
-Tap the **Design** icon in the bottom mobile bar. We recommend clean single-column layouts such as **Wall Street ATS Classic** or **Zurich Swiss Grid**. These layouts display cleanly on both mobile screens and A4 printouts, and automated Applicant Tracking Systems read them with 100% accuracy.
+Tap the **Design** icon in the bottom mobile bar. We recommend clean single-column layouts such as **Wall Street ATS Classic** or **Zurich Swiss Grid**. These layouts display cleanly on both mobile screens and A4 printouts, and automated Applicant Tracking Systems can extract their text cleanly without column scrambling.
 
 ### Step 5: Download Your Free Vector PDF
 Tap the green **Download PDF** button in the mobile header:
@@ -996,11 +996,11 @@ Here is why Canva templates frequently encounter parsing issues:
 
 | Evaluation Factor | Canva Visual CV | ATS-Friendly CV (Formnexa) |
 |---|---|---|
-| **ATS Parsing Accuracy** | ⚠️ Low (Risk of column & skill parsing errors) | ✅ 100% (Linear single-column hierarchy) |
+| **ATS Parsing Accuracy** | ⚠️ Low (Risk of column & skill parsing errors) | ✅ High (Linear single-column hierarchy) |
 | **Corporate Job Portals (Workday, Taleo)** | ❌ Often scrambled | ✅ Fully compliant |
 | **Creative Portfolios / Agencies** | ✅ Excellent visual presentation | ⚠️ Functional, minimal design |
 | **In-Person Interviews** | ✅ Eye-catching printout | ✅ Clean, executive readability |
-| **Cost & Paywalls** | ⚠️ Some templates require Canva Pro or paid elements | ✅ 100% Free vector PDF download, zero watermark |
+| **Cost & Paywalls** | ⚠️ Paid plan or premium element fees may apply in graphic tools | ✅ Free vector PDF download, zero watermark |
 | **Mobile Editing** | ⚠️ Complex drag-and-drop on small screens | ✅ Clean mobile form inputs in browser |
 
 ---
@@ -1214,7 +1214,7 @@ Whether you are archiving online receipts, saving dynamic invoices from an inter
 
 However, standard browser "Print to PDF" dialogs frequently introduce frustrating formatting bugs: header images overlap text, multi-column grids collapse unexpectedly, background colors vanish, and multi-page tables get sliced awkwardly across page boundaries.
 
-Here is a comprehensive guide on how to **convert HTML or a web page to PDF for free**, eliminate common CSS layout errors, and achieve pixel-perfect document rendering.
+Here is a comprehensive guide on how to **convert HTML or a web page to PDF for free**, avoid common print CSS pitfalls, and generate clean A4 or US Letter PDFs.
 
 ---
 
@@ -1310,7 +1310,7 @@ MD,
                 'category_label' => 'Resumes & ATS',
                 'focus_keyword' => 'haas resume template',
                 'meta_title' => 'Haas Resume Template: Free ATS Format for Word & PDF | Formnexa',
-                'meta_description' => 'Download and format the UC Berkeley Haas business school single-column resume template. 100% ATS-friendly layout for finance, consulting, and tech applications.',
+                'meta_description' => 'Download and format the UC Berkeley Haas business school single-column resume template. ATS-friendly layout for finance, consulting, and tech applications.',
                 'featured_tool_route' => 'resume.ats_converter',
                 'featured_tool_label' => 'Convert CV to Haas ATS Format',
                 'reading_time_minutes' => 7,
@@ -1321,7 +1321,7 @@ MD,
 
 When applying for competitive roles in technology, management consulting, venture capital, or Fortune 500 corporate strategy, visual "creative" resumes with multi-column sidebars, skill rating bars, and photo headshots frequently hurt candidate shortlist rates.
 
-Instead, top tier business schools—most notably the **UC Berkeley Haas School of Business**—teach a rigorous, standardized **single-column resume architecture**. Known widely across hiring teams as the **Haas Resume Template**, this layout has become an industry benchmark because it balances human readability with 100% Applicant Tracking System (ATS) parsing accuracy.
+Instead, top tier business schools—most notably the **UC Berkeley Haas School of Business**—teach a rigorous, standardized **single-column resume architecture**. Known widely across hiring teams as the **Haas Resume Template**, this layout has become a widely adopted benchmark because it balances human readability with clean Applicant Tracking System (ATS) text parsing.
 
 Here is an in-depth breakdown of the Haas resume structure, the proven bullet formula, a free copy-paste example, and how you can export your own Haas-style resume in Word (.docx) or vector PDF for free.
 
@@ -1444,9 +1444,9 @@ MD,
 
 When providing freelance services, software engineering, or consulting to corporate clients located in **Germany** or the **United Kingdom**, sending an informal or incomplete invoice can result in delayed payment, rejection by company accounting departments, or tax audits.
 
-Both jurisdictions have strict legal definitions for what constitutes a valid tax invoice. In Germany, invoices must comply with Section 14 of the German VAT Act (*§14 UStG*). In the UK, businesses are governed by HM Revenue and Customs (*HMRC*) regulations.
+Both jurisdictions have specific invoicing conventions overseen by local tax authorities. Always confirm current tax-invoice rules and required wording with a qualified local accountant or tax advisor before billing B2B clients in Germany or the UK.
 
-Here is the exact checklist of what details your invoice must include when billing clients in Germany or the UK.
+Here is a practical checklist of standard fields businesses commonly include when billing clients in Germany or the UK.
 
 ---
 
@@ -1468,46 +1468,35 @@ Every cross-border commercial invoice sent to a German or British business must 
 
 ---
 
-## Invoicing a German Client: Steuernummer, USt-IdNr & B2B Rules (§14 UStG)
+## Invoicing a German Client: Steuernummer, USt-IdNr & Delivery Date
 
-German tax authorities (*Finanzamt*) are famous for regulatory rigor. If you bill a German company, pay attention to these specific fields:
+If you bill a German company, accounts payable teams commonly check for these key fields:
 
 ### 1. Tax Identifiers
-- **If you are based in Germany / EU:** You must state your German Tax Number (*Steuernummer*) or EU VAT Identification Number (*USt-IdNr.*).
-- **If you are an international non-EU freelancer:** State your local country tax registration number (or national business ID) and include your client's valid German VAT ID (which starts with `DE`, e.g., `DE123456789`).
+- **If you are based in Germany / EU:** Typically state your German Tax Number (*Steuernummer*) or EU VAT Identification Number (*USt-IdNr.*).
+- **If you are an international non-EU freelancer:** State your local country tax registration number (or national business ID) and check whether your client's German VAT ID (typically starting with `DE`) should be included.
 
-### 2. The Leistungsdatum (Date of Service Delivery)
-Under §14 Abs. 4 Nr. 6 UStG, an invoice is legally incomplete without the date or month of service provision. Always add a line:
+### 2. Service Supply Period
+Include the date or period during which the services were performed:
 ```text
 Date of supply: October 1, 2026 – October 31, 2026
 ```
 
 ---
 
-## Invoicing a UK Client: VAT Number, Companies House & Post-Brexit Rules
+## Invoicing a UK Client: VAT Number & Companies House Reference
 
 When invoicing a UK business client:
 
-1. **Client Company Registration Number:** While not strictly mandatory for non-UK suppliers, adding the UK client’s 8-digit Companies House number ensures fast matching in enterprise accounts payable systems.
-2. **UK VAT Details:** If you are VAT-registered in the UK, your 9-digit VAT number (prefixed with `GB`) must appear prominently alongside the applicable VAT rate (standard rate is 20%).
-3. **If You Are an Overseas (Non-UK) Supplier:** You do not charge UK VAT. Instead, you invoice the net amount and apply the Reverse Charge note explained below.
+1. **Client Company Registration Number:** Including the UK client’s Companies House number can help enterprise accounts payable systems match vendor records cleanly.
+2. **UK VAT Details:** If you are VAT-registered in the UK, display your UK VAT registration number and applicable VAT breakdown according to current HMRC guidance.
+3. **If You Are an Overseas (Non-UK) Supplier:** Confirm whether UK reverse-charge treatment applies with your accountant before applying `0%` VAT on the invoice.
 
 ---
 
-## Cross-Border Reverse Charge: Exact Legal Clause Wording to Include
+## Cross-Border Reverse Charge Considerations
 
-If you are billing a business client in Germany or the UK from abroad (for example, as a freelancer or software agency based in Asia, the Americas, or elsewhere), **do not add local VAT or sales tax**. 
-
-Under international B2B service provisions, tax liability shifts to the recipient business under the **Reverse Charge Mechanism**.
-
-To protect both you and your client during tax audits, you **must include this exact clause** in your invoice footer:
-
-> **For German / EU B2B Clients:**  
-> *"VAT reverse-charged. Supply of services subject to the reverse charge mechanism under Article 196 of EU VAT Directive 2006/112/EC. Customer to account for VAT."*  
-> *(Optional German translation: "Steuerschuldnerschaft des Leistungsempfängers / Reverse Charge.")*
-
-> **For UK B2B Clients:**  
-> *"Zero-rated cross-border supply of business services. Subject to reverse charge in the United Kingdom under Section 8 of the Value Added Tax Act 1994. Customer accounts for UK VAT."*
+When billing a business client in Germany or the UK from abroad, cross-border B2B services often use a **Reverse Charge** note indicating that the recipient accounts for local VAT where applicable. Always confirm the exact wording and VAT eligibility required for your transaction with your accountant or client's tax team.
 
 ---
 
@@ -1531,7 +1520,7 @@ When sending invoices across international borders, payment friction often cause
 2. Set the document currency to **EUR (€)** or **GBP (£)**.
 3. Enter your business details and your client's registered European address.
 4. In the Tax settings, set the tax rate to `0%` and enter your client's VAT ID.
-5. In the **Notes / Terms** section, paste the standard reverse charge statement provided above.
+5. In the **Notes / Terms** section, add any reverse-charge or VAT note confirmed for your client's region.
 6. Click **Download PDF** to generate an executive vector invoice with zero watermarks.
 MD,
             ],
@@ -1573,19 +1562,16 @@ American corporate accounts payable departments require specific identifiers bef
 
 ---
 
-## Understanding W-8BEN: How to Avoid 30% US Withholding Tax Legally
+## Understanding W-8BEN Documentation for Non-US Contractors
 
-When a US company hires an overseas independent contractor, the IRS requires the US company to verify that the contractor is not a US citizen or tax resident.
+When a US company pays an overseas independent contractor, its finance team commonly requests tax status documentation to verify that the contractor is not a US person or US tax resident. Without completed tax forms on file, US payers may have to apply statutory nonresident withholding under US tax rules.
 
-Without this proof, US tax law requires companies to withhold **30% of your earnings** as foreign withholding tax!
-
-### The Solution: IRS Form W-8BEN
+### Common Form: IRS Form W-8BEN
 - **What it is:** *Certificate of Foreign Status of Beneficial Owner for United States Tax Withholding*.
-- **Who fills it out:** Non-US individuals performing services entirely **outside** the United States.
-- **Why it matters:** By submitting Form W-8BEN, you certify under penalties of perjury that you are a foreign resident and that the income earned is from services performed outside US borders.
-- **Result:** The US client does **zero withholding tax (0%)** and pays your full 100% invoice balance.
+- **Typical use:** Non-US individuals performing services outside the United States.
+- **How to handle it:** Confirm your exact tax status, applicable treaty provisions, and form instructions directly on the official IRS website or with a qualified tax advisor before invoicing.
 
-> **Pro-Tip:** Keep a signed, dated copy of your Form W-8BEN saved in PDF. Whenever you sign a contract with a new US client, attach your W-8BEN alongside your first invoice.
+> **Pro-Tip:** Keep a signed, dated copy of your tax form saved if requested during US vendor onboarding alongside your first invoice.
 
 ---
 
@@ -1651,10 +1637,10 @@ MD,
                 'featured_tool_route' => 'invoice.generator:proforma-invoice-generator',
                 'featured_tool_label' => 'Create Free Proforma Invoice',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'A proforma invoice acts as a binding preliminary quotation before goods are manufactured or delivered, whereas a commercial invoice is a formal demand for payment. Here is how and when to issue each.',
+                'excerpt' => 'A proforma invoice acts as a preliminary quotation before goods are manufactured or delivered, whereas a commercial invoice is a formal demand for payment. Here is how and when to issue each.',
                 'published_at' => now()->subHours(5),
                 'content' => <<<'MD'
-A **proforma invoice** is a preliminary bill of sale sent to a buyer before goods are shipped or services are delivered, showing estimated pricing, delivery terms, and validity dates. Unlike a final commercial **invoice**—which formally demands payment and enters accounting ledgers—a proforma invoice is a non-binding commitment used for budget approval, advance deposits, or customs pre-clearance (`TODO: verify` exact local VAT/customs declaration rules in your country).
+A **proforma invoice** is a preliminary bill of sale sent to a buyer before goods are shipped or services are delivered, showing estimated pricing, delivery terms, and validity dates. Unlike a final commercial **invoice**—which formally demands payment and enters accounting ledgers—a proforma invoice is a non-binding estimate used for budget approval, advance deposits, or preliminary customs paperwork (check local VAT and customs declaration rules with your broker or tax advisor).
 
 > ⚡ **Generate a proforma invoice now:** Create and customize clean proforma PDFs with our [Free Proforma Invoice Generator](/proforma-invoice-generator), or issue final bills with our [Standard Invoice Generator](/invoice-generator).
 
@@ -1690,14 +1676,14 @@ By contrast, a **Commercial Invoice** is the final, legally binding accounting i
 
 Issuing a proforma invoice is best practice in four common business scenarios:
 
-### 1. International Shipping & Customs Pre-Clearance
-Before goods cross international borders, customs border authorities require advance declaration of shipment contents, value, and country of origin to calculate import duties and tariffs.
+### 1. International Shipping & Preliminary Declarations
+Before goods cross international borders, customs brokers or importers often request a preliminary statement of shipment contents, estimated value, and country of origin (confirm specific import/customs documentation requirements with your freight forwarder).
 
 ### 2. Requesting Advance Deposits or Milestones
-If your business requires a 50% upfront deposit before beginning custom manufacturing, software development, or wholesale assembly, a proforma invoice gives the client an official document to route through corporate procurement.
+If your business requires a deposit before beginning custom manufacturing, software development, or wholesale assembly, a proforma invoice gives the client a clear document to route through corporate procurement.
 
-### 3. Letter of Credit (LC) Financing
-In global export trade, commercial banks require a verified proforma invoice to approve credit lines or open letters of credit for international buyers.
+### 3. Trade Financing Documentation
+In cross-border trade, banks often request a proforma invoice when reviewing credit lines or trade financing paperwork (exact document requirements vary by bank and jurisdiction).
 
 ### 4. Preventing Pricing Disputes
 A proforma invoice locks in prices, currency exchange expectations, and estimated delivery dates, protecting both buyer and seller from unexpected scope changes.
@@ -1798,7 +1784,7 @@ While the terms are often confused by first-time entrepreneurs, an invoice and a
 
 ## Essential Elements Every Business Receipt Should Include
 
-To keep clean bookkeeping records (`TODO: verify` local statutory tax-receipt or POS fiscalization rules in your country or state), ensure every receipt includes these core fields:
+To keep clean bookkeeping records (while following any local receipt or fiscalization rules in your country or state), ensure every receipt includes these core fields:
 
 1. **Title:** Must clearly state `RECEIPT` or `PAYMENT RECEIPT` at the top.
 2. **Unique Receipt Number:** Sequential tracking number (e.g., `REC-2026-089`).
@@ -1861,10 +1847,10 @@ MD,
                 'featured_tool_route' => 'invoice.generator:credit-note-generator',
                 'featured_tool_label' => 'Create Free Credit Note',
                 'reading_time_minutes' => 6,
-                'excerpt' => 'When an invoice has already been issued, accounting laws prohibit deleting or editing it. Instead, you issue a credit note to legally cancel or reduce the balance. Here is how it works.',
+                'excerpt' => 'When an invoice has already been issued, standard accounting workflows use a credit note rather than deleting or overwriting it. Here is how a credit note works.',
                 'published_at' => now()->subHours(7),
                 'content' => <<<'MD'
-A **credit note** (or *credit memo*) is a formal accounting document issued by a seller to reduce or cancel the amount owed on a previously sent invoice without deleting the original invoice record. Businesses issue a credit note whenever goods are returned, a billing overcharge occurs, an agreed discount is granted after invoicing, or a billed order is cancelled (`TODO: verify` local VAT/tax credit-note reporting rules with your accountant).
+A **credit note** (or *credit memo*) is a formal accounting document issued by a seller to reduce or cancel the amount owed on a previously sent invoice without deleting the original invoice record. Businesses issue a credit note whenever goods are returned, a billing overcharge occurs, an agreed discount is granted after invoicing, or a billed order is cancelled (confirm local VAT or tax credit-note reporting rules with your accountant).
 
 > ⚡ **Create a credit note PDF free:** Use Formnexa's [Free Credit Note Generator](/credit-note-generator) to reference an existing invoice and export a clean credit memo, or generate standard bills in our [Invoice Generator](/invoice-generator).
 
@@ -1907,7 +1893,7 @@ A credit note is the accounting foundation that justifies a refund. You should n
 
 ## Mandatory Fields on an Accounting Credit Note
 
-Accounting and tax workflows generally link every credit note directly back to the original invoice (`TODO: verify` mandatory statutory credit-note fields in your tax jurisdiction). Include these core fields:
+Accounting workflows generally link every credit note directly back to the original invoice (confirm any local tax-invoice fields required in your jurisdiction). Include these core fields:
 
 1. **Header:** Prominently labelled `CREDIT NOTE` or `CREDIT MEMO`.
 2. **Unique Credit Note Number:** Sequential reference (e.g., `CN-0042`).
@@ -2115,7 +2101,7 @@ Legacy ATS software often reads multi-column tables from left-to-right straight 
 
 ## How to Test Your Resume for ATS Compatibility on Formnexa
 
-You don't need to pay $80/quarter for services like Jobscan. Formnexa provides a **100% free, unlimited ATS resume audit**:
+Formnexa provides a **free ATS resume audit** in your browser with no sign-up required (up to 10 MB per uploaded file):
 
 1. Open Formnexa's [Free ATS Resume Checker](/ats-resume-checker).
 2. Upload your existing resume (PDF, DOCX, or TXT) or paste your text.
@@ -2220,7 +2206,7 @@ MD,
                 'category_label' => 'Invoicing & Billing',
                 'focus_keyword' => 'how to create a paystub online free',
                 'meta_title' => 'How to Make a Paystub Online for Free | Formnexa Guide',
-                'meta_description' => 'Complete guide on how to create an authentic employee paystub or freelance earnings statement. Covers gross pay, tax deductions, YTD calculations, and free PDF maker.',
+                'meta_description' => 'Complete guide on how to create an accurate employee paystub or freelance earnings statement. Covers gross pay, tax deductions, YTD calculations, and free PDF maker.',
                 'featured_tool_route' => 'paystub.studio',
                 'featured_tool_label' => 'Create Free Paystub & Salary Slip Online',
                 'reading_time_minutes' => 6,
@@ -2237,19 +2223,19 @@ In this guide, you will learn the mandatory components of a compliant paystub, h
 
 ## When Do You Need a Paystub?
 
-Paystubs serve as authentic, verifiable documentation of earnings for numerous financial milestones:
+Paystubs serve as itemized earnings documentation for several everyday financial milestones:
 
-- **Apartment Rentals & Lease Agreements:** Landlords and property managers typically require your 2 to 3 most recent paystubs to verify that your gross income is at least 3x the monthly rent.
-- **Mortgage & Home Loan Applications:** Mortgage underwriters scrutinize historical paystubs to verify consistent earnings, base salary, overtime frequency, and tax withholding.
-- **Auto Loans & Bank Financing:** Auto lenders and personal credit lines require proof of steady earnings before approving financing.
-- **Tax Filing (Form 1040, W-2 & 1099 Reconciliation):** Paystubs provide an ongoing record of cumulative taxes withheld, preventing end-of-year tax season surprises.
-- **Small Business Compliance:** Employers are required in most jurisdictions to provide workers with an itemized statement of hours worked, hourly wage, and deductions on or before each scheduled pay day.
+- **Apartment Rentals & Lease Agreements:** Landlords and property managers commonly ask for recent paystubs to confirm steady household income.
+- **Mortgage & Home Loan Applications:** Mortgage lenders often review recent paystubs to verify base salary, hours, and recurring deductions.
+- **Auto Loans & Bank Financing:** Auto lenders and personal credit providers frequently ask for earnings documentation during underwriting.
+- **Tax Filing Reconciliation:** Paystubs give employees an ongoing record of earnings and withholdings alongside annual tax statements.
+- **Small Business Recordkeeping:** Providing workers with an itemized statement of hours, pay rates, and deductions keeps payroll transparent (check your local labor laws for specific statement rules).
 
 ---
 
 ## Anatomy of a Professional Paystub: Key Components
 
-An authentic paystub must clearly break down financial figures into distinct sections:
+A complete paystub clearly breaks down financial figures into distinct sections:
 
 ### 1. Company & Employee Identification
 - **Employer Profile:** Registered business name, corporate address, and Employer Identification Number (**EIN / Tax ID**).
@@ -2262,15 +2248,14 @@ An authentic paystub must clearly break down financial figures into distinct sec
 ### 3. Gross Earnings Breakdown
 Itemize all sources of compensation earned during the period:
 - **Regular Hours:** Hours worked multiplied by the base hourly rate.
-- **Overtime Pay:** Overtime hours at 1.5x the base rate (under FLSA guidelines).
+- **Overtime Pay:** Overtime hours paid at the applicable overtime rate where eligible.
 - **Bonuses, Commissions & Tips:** Additional discretionary or performance incentives.
 - **Total Gross Pay:** The total sum of all earnings before any deductions.
 
 ### 4. Itemized Taxes & Deductions
-Deductions are split into statutory taxes and elective benefits:
-- **Federal Income Tax (FIT):** Based on the employee's IRS Form W-4 filing status.
-- **Social Security (FICA):** 6.2% of gross earnings up to the annual statutory wage cap.
-- **Medicare:** 1.45% of all gross earnings.
+Deductions are typically grouped into statutory taxes and elective benefits (confirm exact withholding figures from official tax tables or your payroll provider):
+- **Federal Income Tax (FIT):** Calculated according to employee tax forms and official federal withholding tables.
+- **Social Security & Medicare (FICA / Payroll Taxes):** Applicable social insurance contributions entered from official payroll rates and wage-cap rules.
 - **State & Local Income Tax (SIT):** Applicable state, provincial, or municipal tax withholding.
 - **Pre-Tax & Post-Tax Benefits:** Health and dental insurance premiums, 401(k) / retirement contributions, or HSA savings.
 

@@ -24,7 +24,7 @@ Understanding what that number actually measures—and what it does not guarante
 
 When people talk about an "ATS score," it helps to separate two very different pieces of software:
 
-1. **Employer Applicant Tracking Systems:** Enterprise recruiting platforms such as Workday, Greenhouse, iCIMS, or Lever receive your file, extract plain text into candidate profile fields, and let recruiters search or filter applications. Most real-world employer systems do not block candidates using a single automated pass/fail percentage score (`TODO: source` for employer-side ATS screening behavior).
+1. **Employer Applicant Tracking Systems:** Enterprise recruiting platforms such as Workday, Greenhouse, iCIMS, or Lever receive your file, extract plain text into candidate profile fields, and let recruiters search or filter applications.
 2. **Diagnostic ATS resume checkers:** Public resume scanners evaluate your document against common parsing rules and job-description keyword alignment to show where important details might break or go unseen.
 
 In Formnexa's diagnostic scoring model (scaled from **10 to 100**), five core categories are evaluated whenever you provide a target job description:
@@ -143,7 +143,7 @@ Keep every date range formatted consistently, such as `Mar 2021 – Present` and
 
 Once your document passes the manual text test, run a full diagnostic audit using Formnexa's [free ATS resume checker](/ats-resume-checker):
 
-1. **Upload or paste text:** Drop in your `.pdf`, `.docx`, or `.txt` resume (max 10 MB), or paste raw resume text directly. No sign-up is required, and scans are unlimited.
+1. **Upload or paste text:** Drop in your `.pdf`, `.docx`, or `.txt` resume (max 10 MB), or paste raw resume text directly—free with no sign-up required.
 2. **Optionally add a target job description:** Paste the role's responsibilities and requirements to inspect matched and missing keywords side by side.
 3. **Inspect all five audit cards:** Review Contact Information, Section Structure, Impact & Action Verbs, ATS Formatting Safety, and Target Keyword Match.
 4. **Apply fixes fast:** Update wording locally, or click **Fix in Resume Builder** to import your parsed content directly into any of Formnexa's [__TEMPLATE_COUNT__ ATS-friendly templates](/resume-templates).
