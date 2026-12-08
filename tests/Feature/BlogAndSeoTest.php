@@ -7,6 +7,7 @@ use App\Models\Invoice;
 use App\Models\Resume;
 use App\Models\User;
 use Database\Seeders\BlogPostSeeder;
+use Database\Seeders\SearchGrowthBlogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -378,8 +379,10 @@ class BlogAndSeoTest extends TestCase
 
         $keptPost = $this->get('/blog/convert-pdf-to-editable-word-without-losing-formatting')
             ->assertStatus(200)
-            ->assertSee('<title>Convert PDF to Word Free: Editable vs Visual Mode | Formnexa</title>', false)
-            ->assertSee('<meta name="description" content="Convert PDF to Word (.docx) free. Learn when Editable Text extracts paragraphs cleanly and when Visual Layout keeps complex pages as images.">', false)
+            ->assertSee('<title>How to Convert PDF to DOCX and Keep the Layout</title>', false)
+            ->assertSee('<meta name="description" content="Convert PDF to Word for free. Choose Editable Text to change the words, or Visual Layout to preserve the original page as an image.">', false)
+            ->assertSee('/samples/conversion-example-visual.docx', false)
+            ->assertSee('/samples/conversion-example-editable.docx', false)
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('/convert/pdf-to-word', false)
             ->assertSee('/convert/word-to-pdf', false)
@@ -457,9 +460,10 @@ class BlogAndSeoTest extends TestCase
 
         $this->get('/convert/pdf-to-powerpoint')
             ->assertStatus(200)
-            ->assertSee('<title>PDF to PowerPoint Converter: PDF to PPTX Free</title>', false)
-            ->assertSee('<meta name="description" content="Convert PDF to editable PowerPoint (PPTX) online. Free and fast. Keeps text, images and layout as close as possible.">', false)
-            ->assertSee('PDF to PPT', false)
+            ->assertSee('<title>PDF to PPTX Converter Free | Formnexa</title>', false)
+            ->assertSee('<meta name="description" content="Convert PDF to PowerPoint (.pptx) for free. Keep charts and layout as slide images, or turn selectable text into editable titles and bullets.">', false)
+            ->assertSee('/samples/conversion-example-editable.pptx', false)
+            ->assertSee('/blog/how-to-convert-pdf-to-powerpoint', false)
             ->assertSee('"@type":"FAQPage"', false);
 
         $this->get('/blog/category/pdf-tools')
@@ -562,9 +566,9 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<meta name="description" content="The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.">', false)
             ->assertSee('/resume-templates/pakistan-cv', false);
 
-        // Prompt E: 2 support posts are seeded active so db:seed never deactivates admin toggles, yet stay noindex & excluded from sitemap
+        // The mobile support post stays out of search while its published URL is accessible.
         $admin = User::factory()->create(['is_admin' => true]);
-        foreach (['how-to-convert-pdf-to-powerpoint', 'how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
+        foreach (['how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
             $post = BlogPost::where('slug', $draftSlug)->firstOrFail();
             $this->assertTrue($post->is_published);
             $this->get('/blog/' . $draftSlug)
@@ -623,7 +627,7 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('/resume-templates/pakistan-cv', false)
             ->assertDontSee('/about', false)
             ->assertDontSee('/how-we-handle-your-files', false)
-            ->assertDontSee('how-to-convert-pdf-to-powerpoint', false)
+            ->assertSee('/blog/how-to-convert-pdf-to-powerpoint', false)
             ->assertDontSee('how-to-convert-pdf-to-word-on-mobile', false);
     }
 
@@ -639,6 +643,7 @@ class BlogAndSeoTest extends TestCase
 
         $this->get('/blog/convert-cv-to-ats-format-free-guide')
             ->assertStatus(200)
+            ->assertSee('Upload your PDF or Word CV to the free ATS Resume Converter')
             ->assertSee("Check your resume's ATS score free")
             ->assertSee('/ats-resume-checker', false)
             ->assertSee('/convert/pdf-to-ats', false)
@@ -672,16 +677,15 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<link rel="canonical" href="http://localhost/blog?page=2">', false);
         $this->get('/non-existent-seo-hygiene-check-404')->assertStatus(404);
 
-        // Step 7: PDF-to-PowerPoint post expanded to 850+ words, has 5 FAQs, stays noindex even when active
-        $pptDraft = BlogPost::where('slug', 'how-to-convert-pdf-to-powerpoint')->firstOrFail();
-        $this->assertTrue($pptDraft->is_published);
-        $this->assertGreaterThanOrEqual(850, str_word_count(strip_tags($pptDraft->content)));
-        $this->get('/blog/how-to-convert-pdf-to-powerpoint')
+        $pptGuide = $this->get('/blog/how-to-convert-pdf-to-powerpoint')
             ->assertStatus(200)
-            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('index,follow', false)
+            ->assertSee('/samples/conversion-example-visual.pptx', false)
+            ->assertSee('/samples/conversion-example-editable.pptx', false)
             ->assertSee('"@type":"FAQPage"', false)
             ->assertSee('/convert/powerpoint-to-pdf', false)
             ->assertSee('/blog/convert-pdf-to-editable-word-without-losing-formatting', false);
+        $this->assertFalse($pptGuide->headers->has('X-Robots-Tag'));
 
         // Step 8: 3 ATS resume example posts are published (>= 1000 words) with sample text & FAQs
         foreach ([
@@ -714,6 +718,37 @@ class BlogAndSeoTest extends TestCase
         }
     }
 
+    public function test_search_growth_seeder_refreshes_target_content_and_activates_all_posts(): void
+    {
+        $this->seed(SearchGrowthBlogSeeder::class);
+        $this->assertDatabaseCount('blog_posts', 4);
+
+        $guide = BlogPost::where('slug', 'how-to-convert-pdf-to-powerpoint')->firstOrFail();
+        $publishedAt = now()->subMonth()->startOfDay();
+        $guide->update([
+            'meta_title' => 'Old title',
+            'published_at' => $publishedAt,
+            'is_published' => false,
+        ]);
+
+        $unrelated = $guide->replicate();
+        $unrelated->slug = 'convert-pdf-to-docx-without-losing-formatting-guide';
+        $unrelated->published_at = null;
+        $unrelated->save();
+
+        $this->get('/convert/pdf-to-powerpoint')->assertOk()->assertDontSee('/blog/how-to-convert-pdf-to-powerpoint', false);
+        $this->seed(SearchGrowthBlogSeeder::class);
+
+        $this->assertDatabaseCount('blog_posts', 5);
+        $this->assertSame(0, BlogPost::where('is_published', false)->count());
+        $guide->refresh();
+        $this->assertSame('How to Convert PDF to PowerPoint (PPTX) in Two Modes', $guide->meta_title);
+        $this->assertTrue($guide->published_at->equalTo($publishedAt));
+        $this->assertSame('Old title', $unrelated->refresh()->meta_title);
+        $this->assertNotNull($unrelated->published_at);
+        $this->get('/convert/pdf-to-powerpoint')->assertOk()->assertSee('/blog/how-to-convert-pdf-to-powerpoint', false);
+    }
+
     public function test_published_sitemap_pages_render_without_cleanup_sweep_leftovers(): void
     {
         $this->seed(BlogPostSeeder::class);
@@ -740,7 +775,7 @@ class BlogAndSeoTest extends TestCase
             $this->assertNotEmpty($paths);
             $this->assertNotContains('/about', $paths);
             $this->assertNotContains('/how-we-handle-your-files', $paths);
-            $this->assertNotContains('/blog/how-to-convert-pdf-to-powerpoint', $paths);
+            $this->assertContains('/blog/how-to-convert-pdf-to-powerpoint', $paths);
             $this->assertNotContains('/blog/how-to-convert-pdf-to-word-on-mobile', $paths);
 
             // Wait-exclude /content-todo.md from being served anywhere

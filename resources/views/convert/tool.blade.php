@@ -172,6 +172,14 @@
                                    class="hidden">
                         </label>
 
+                        @if($meta['slug'] === 'pdf-to-powerpoint')
+                            <div class="flex flex-wrap gap-3 text-xs">
+                                <a href="{{ asset('samples/conversion-example.pdf') }}" download class="font-bold text-[#184f3a] underline">Sample PDF</a>
+                                <a href="{{ asset('samples/conversion-example-visual.pptx') }}" download class="font-bold text-[#184f3a] underline">Visual Slides PPTX</a>
+                                <a href="{{ asset('samples/conversion-example-editable.pptx') }}" download class="font-bold text-[#184f3a] underline">Editable Text PPTX</a>
+                            </div>
+                        @endif
+
                         {{-- Multi-Image Reorder Grid for JPG -> PDF --}}
                         <div x-show="meta.slug === 'jpg-to-pdf' && selectedFiles.length > 0" x-cloak class="space-y-3">
                             <div class="flex items-center justify-between text-xs">

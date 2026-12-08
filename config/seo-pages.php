@@ -105,9 +105,9 @@ return [
     ],
     'resignation-letter-generator' => [
         'title' => 'Free Resignation Letter Generator (Two Weeks Notice)',
-        'description' => 'Write a polite resignation letter in under a minute. Pick your tone and last day, then download PDF or Word. Free, no watermark.',
+        'description' => 'Use a two weeks’ notice example or write your own resignation letter. Customize the wording and last working day, then download a free PDF or Word file.',
         'image' => 'images/og/resignation-letter-generator.jpg',
-        'updated' => $d,
+        'updated' => '2026-12-08',
     ],
     'resignation-letter/new-job' => [
         'title' => 'Resignation Letter for a New Job (Free Template)',
@@ -193,9 +193,9 @@ return [
         'updated' => $d,
     ],
     'convert/pdf-to-powerpoint' => [
-        'title' => 'PDF to PowerPoint Converter: PDF to PPTX Free',
-        'description' => 'Convert PDF to editable PowerPoint (PPTX) online. Free and fast. Keeps text, images and layout as close as possible.',
-        'updated' => $d,
+        'title' => 'PDF to PPTX Converter Free | Formnexa',
+        'description' => 'Convert PDF to PowerPoint (.pptx) for free. Keep charts and layout as slide images, or turn selectable text into editable titles and bullets.',
+        'updated' => '2026-12-08',
     ],
     'convert/pdf-to-excel' => [
         'title' => 'PDF to Excel Converter – Free PDF to XLSX | Formnexa',

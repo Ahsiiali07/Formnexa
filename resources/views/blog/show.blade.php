@@ -172,7 +172,7 @@
                             <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#17211b] tracking-tight">
                                 {{ $post->featured_tool_label ?: 'Open the Matching Formnexa Tool' }}
                             </h2>
-                            <p class="text-xs sm:text-sm text-[#46534b]">Free PDF download, zero watermarks, and no account required.</p>
+                            <p class="text-xs sm:text-sm text-[#46534b]">Free to use, with no watermarks or account required.</p>
                         </div>
                         <a href="{{ $post->resolveToolUrl() }}"
                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#184f3a] hover:bg-[#123e2d] text-white text-xs sm:text-sm font-bold transition shrink-0 whitespace-nowrap">

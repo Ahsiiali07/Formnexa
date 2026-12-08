@@ -17,6 +17,13 @@ class BlogPostSeeder extends Seeder
         BlogPost::where('slug', 'invoice-format-pakistan-pkr-guide')->delete();
         BlogPost::where('slug', 'convert-pdf-to-docx-without-losing-formatting-guide')->delete();
 
+        $this->seedPosts();
+        $this->call(Phase5BlogClusterSeeder::class);
+        $this->call(ActivateBlogPostsSeeder::class);
+    }
+
+    protected function seedPosts(?array $onlySlugs = null): void
+    {
         $posts = [
             [
                 'title' => 'International Invoice Format Guide for Asia, USA & Europe (Free Template)',
@@ -166,22 +173,31 @@ The moment a client pays via card, bank transfer, or cash, issue proof of settle
 MD,
             ],
             [
-                'title' => 'How to Convert PDF to Word (.DOCX) Free: Editable Text vs. Visual Layout',
+                'title' => 'How to Convert PDF to DOCX and Keep the Layout',
                 'slug' => 'convert-pdf-to-editable-word-without-losing-formatting',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
                 'focus_keyword' => 'convert pdf to docx without losing format',
-                'meta_title' => 'Convert PDF to Word Free: Editable vs Visual Mode | Formnexa',
-                'meta_description' => 'Convert PDF to Word (.docx) free. Learn when Editable Text extracts paragraphs cleanly and when Visual Layout keeps complex pages as images.',
+                'meta_title' => 'How to Convert PDF to DOCX and Keep the Layout',
+                'meta_description' => 'Convert PDF to Word for free. Choose Editable Text to change the words, or Visual Layout to preserve the original page as an image.',
                 'featured_tool_route' => 'convert.tool:pdf-to-word',
                 'featured_tool_label' => 'Convert PDF to Word Now (Free)',
                 'reading_time_minutes' => 6,
                 'excerpt' => 'Short answer: pick Editable Text to extract headings, lists, and paragraphs into native Word text, or Visual Layout to embed page frames (up to 25 pages) inside .docx.',
                 'published_at' => now()->subDays(4),
                 'content' => <<<'MD'
-**Quick answer:** To convert a PDF into a `.docx` document for free, upload your file to Formnexa's [PDF to Word Converter](/convert/pdf-to-word). Pick **Editable Text** to extract digital headings, bullet lists, and paragraphs into native Word text (`Calibri` default styling), or choose **Visual Layout** when you want exact page frames (up to **25 pages**) embedded inside `.docx` so multi-column graphics and scanned pages keep their original appearance.
+Use **Visual Layout** to keep the original PDF page as an image inside Word. Use **Editable Text** to change headings, lists, and paragraphs in Word. Formatting such as columns, fonts, and charts may change when you choose Editable Text.
 
-> [Convert PDF to Word Free →](/convert/pdf-to-word) — Supports `.pdf` files up to **25 MB**, offers dual **Editable Text** and **Visual Layout** modes, and exports a `.docx` ready for Microsoft Word, Google Docs, or LibreOffice.
+> [Convert PDF to Word Free](/convert/pdf-to-word) — Upload a PDF up to **25 MB** and download a DOCX. Visual Layout handles up to **25 pages**.
+
+## Compare the Two DOCX Outputs
+
+Start with this [sample PDF](/samples/conversion-example.pdf). It has a heading, a short list, and a bar chart.
+
+- [Editable Text DOCX](/samples/conversion-example-editable.docx) — Select and change the heading or list in Word. The bar chart is left out.
+- [Visual Layout DOCX](/samples/conversion-example-visual.docx) — The chart and page layout stay together as an image inside the document.
+
+If you need slides instead of a Word document, compare the same input in the [PDF to PowerPoint guide](/blog/how-to-convert-pdf-to-powerpoint).
 
 ---
 
@@ -522,13 +538,13 @@ Open your Word document inside LibreOffice Writer and click **File → Export As
 MD,
             ],
             [
-                'title' => 'How to Convert PDF to PowerPoint (PPTX) Without Losing Layout',
+                'title' => 'How to Convert PDF to PowerPoint (PPTX) in Two Modes',
                 'slug' => 'how-to-convert-pdf-to-powerpoint',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
-                'focus_keyword' => 'pdf to pptx',
-                'meta_title' => 'How to Convert PDF to PowerPoint (PPTX) Without Losing Layout',
-                'meta_description' => 'Convert PDF to PowerPoint (PPTX) slides online for free. Learn when to pick Visual Slides vs Editable Text—plus a fast PDF to PPTX tool.',
+                'focus_keyword' => 'how to convert pdf to powerpoint',
+                'meta_title' => 'How to Convert PDF to PowerPoint (PPTX) in Two Modes',
+                'meta_description' => 'Compare two PowerPoint files from the same PDF. See how Visual Slides keeps charts and how Editable Text lets you rewrite the slide text.',
                 'featured_tool_route' => 'convert.tool:pdf-to-powerpoint',
                 'featured_tool_label' => 'Open Free PDF to PowerPoint Converter',
                 'reading_time_minutes' => 6,
@@ -536,9 +552,14 @@ MD,
                 'excerpt' => 'Turn PDF reports and slide exports back into 16:9 PowerPoint (.pptx) decks using Exact Visual Slides (Recommended) or Editable Text & Bullets.',
                 'published_at' => now(),
                 'content' => <<<'MD'
-To convert a PDF into a PowerPoint presentation (`.pptx`) for free, upload your `.pdf` file (up to **25 MB**) to Formnexa's [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint), pick **Exact Visual Slides (Recommended)** to keep charts and slide layouts identical as high-resolution widescreen frames or **Editable Text & Bullets** to rewrite extracted headings and bullet points directly, and click **Convert PDF to PowerPoint**.
+Upload a PDF up to **25 MB** to the [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint). Pick **Exact Visual Slides** to keep charts and page layout as an image on each slide. Pick **Editable Text & Bullets** to turn selectable PDF text into PowerPoint text you can rewrite.
 
-> ⚡ **Convert PDF to PPTX right now:** Open our free [PDF to PowerPoint Converter](/convert/pdf-to-powerpoint) in Chrome, Safari, or Edge—zero sign-up, zero watermarks, and 16:9 widescreen `.pptx` output ready for Microsoft PowerPoint, Google Slides, or Apple Keynote.
+## Compare Two PPTX Files From the Same PDF
+
+The [sample PDF](/samples/conversion-example.pdf) contains a project update with a title, two status lines, and a bar chart. Download both outputs and open them in PowerPoint.
+
+- [Visual Slides PPTX](/samples/conversion-example-visual.pptx) — The heading, list, and chart appear together as a single image on the slide. Choose this when you plan to present the existing design.
+- [Editable Text PPTX](/samples/conversion-example-editable.pptx) — Click the title or body text to rewrite it. The original chart is left out. Choose this when you want to reuse the wording in a new deck.
 
 ---
 
@@ -652,7 +673,9 @@ MD,
                 'excerpt' => 'Many job applications are screened out by automated applicant tracking software before reaching a recruiter. Learn how to convert any CV to an ATS format for free, pick a clean ATS CV template, and export Word and PDF files.',
                 'published_at' => now()->subDays(3),
                 'content' => <<<'MD'
-> ⚡ **First step:** [Check your resume's ATS score free →](/ats-resume-checker) to spot layout errors and missing job keywords before rebuilding your file, or convert an old file directly with our [PDF to ATS Converter](/convert/pdf-to-ats).
+> [Upload your PDF or Word CV to the free ATS Resume Converter](/ats-resume-converter). Review the imported sections, pick a single-column template, and download your updated CV as a PDF.
+
+If you want feedback first, [Check your resume's ATS score free](/ats-resume-checker). For a PDF-only workflow, use the [PDF to ATS Converter](/convert/pdf-to-ats).
 
 If you have applied to dozens of jobs online without getting interview callbacks, your CV might be failing the initial **Applicant Tracking System (ATS)** screen. Software like Workday, Greenhouse, Taleo, and Lever scans hundreds of applicants in seconds, filtering out resumes with unreadable tables, nested graphics, or broken fonts.
 
@@ -670,6 +693,10 @@ When you submit a resume created in Canva, Photoshop, or multi-column layout sof
 - **Header & Footer Placement:** Contact numbers or emails placed inside Word headers often fail to extract.
 
 By contrast, an ATS-friendly CV uses a clean linear structure that maps seamlessly into employer databases.
+
+### Before and After: Move a Sidebar Skill Into the Main CV
+
+Suppose your old CV lists **Excel** only in a sidebar with a four-star rating. In the new CV, add **Microsoft Excel** under a standard **Skills** heading. If it is accurate, add a line under the relevant job such as “Built a weekly Excel sales report using pivot tables.” After importing, check that the skill, job title, and dates appear in the right sections.
 
 ---
 
@@ -1034,6 +1061,8 @@ MD,
 Hiring across Pakistan has shifted sharply toward modern, ATS-readable resumes. Software houses (Systems Ltd, NetSol, 10Pearls), commercial banks (HBL, Meezan, Bank Alfalah), FMCGs, and international remote teams now filter applicants using digital portals—which means bloated bio-data pages get rejected before reaching a recruiter.
 
 > ⚡ **Ready-to-edit template:** Download our [Free Pakistani CV Template (Word and PDF, ATS-Friendly)](/resume-templates/pakistan-cv) or customize it live in the [ATS Resume Builder](/resume-builder?template=pakistan-ats-cv).
+
+Applying for your first job? [Download the editable Word template](/resume-templates/pakistan-cv/download-docx), then use the [Pakistan fresher CV example](/blog/ats-resume-example-fresher-pakistan) to put your degree, final-year project, and internship experience in order.
 
 ---
 
@@ -2296,7 +2325,9 @@ MD,
             ],
         ];
 
-        $posts = array_merge($posts, require __DIR__ . '/data/ats_examples_posts.php');
+        $posts = $onlySlugs === null
+            ? array_merge($posts, require __DIR__ . '/data/ats_examples_posts.php')
+            : array_filter($posts, static fn (array $post): bool => in_array($post['slug'], $onlySlugs, true));
 
         $templateCount = (string) count(ResumeCatalog::templates());
         $generatorCount = (string) count(\App\Http\Controllers\InvoiceController::$generators);
@@ -2310,7 +2341,9 @@ MD,
 
             $existing = BlogPost::where('slug', $post['slug'])->first();
             if ($existing) {
-                if (
+                if ($onlySlugs !== null) {
+                    unset($post['is_published'], $post['published_at']);
+                } elseif (
                     $post['slug'] === 'what-is-an-ats-based-resume-guide'
                     && $existing->created_at !== null
                     && $existing->created_at->lt(Carbon::parse('2026-11-29'))
@@ -2327,7 +2360,5 @@ MD,
                 $post
             );
         }
-
-        $this->call(Phase5BlogClusterSeeder::class);
     }
 }

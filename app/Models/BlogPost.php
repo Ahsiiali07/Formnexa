@@ -17,7 +17,6 @@ class BlogPost extends Model
      * @var list<string>
      */
     public const NOINDEX_DRAFT_SLUGS = [
-        'how-to-convert-pdf-to-powerpoint',
         'how-to-convert-pdf-to-word-on-mobile',
     ];
 

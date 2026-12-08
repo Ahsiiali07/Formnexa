@@ -38,6 +38,7 @@
             <p class="text-base sm:text-lg text-[#55635a] leading-relaxed">
                 Write a polite resignation letter in under a minute. Pick your reason, tone, and last working day, edit any line in the live preview, and download a PDF or Word document with zero watermarks.
             </p>
+            <a href="#two-weeks-notice-example" class="mt-3 inline-block text-sm font-bold text-[#184f3a] underline">See a two weeks’ notice letter example</a>
         </div>
 
         {{-- Reusable Interactive Two-Column Studio --}}
@@ -137,7 +138,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                    <div class="rounded-2xl bg-[#f8f8f3] border border-[#dfe4df] p-5 space-y-3">
+                    <div id="two-weeks-notice-example" class="scroll-mt-24 rounded-2xl bg-[#f8f8f3] border border-[#dfe4df] p-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="font-bold text-sm text-[#17211b]">1. Two Weeks Notice / New Job</h3>
                             <a href="{{ route('letter.resignation.landing', 'new-job') }}" class="text-[11px] font-bold text-[#184f3a] hover:underline">Open preset &rarr;</a>

@@ -161,7 +161,7 @@ class ConverterCatalog
                 'group' => 'from_pdf',
                 'name' => 'PDF to POWERPOINT',
                 'title' => 'PDF to PowerPoint Converter (PDF to PPTX Free)',
-                'tagline' => 'Convert PDF to PPTX or PDF to PPT slides online for free — pick Exact Visual Slides for intact images and layout, or Editable Text & Bullets for quick rewriting.',
+                'tagline' => 'Convert PDF to PPTX for free. Keep charts and layout with Exact Visual Slides, or choose Editable Text & Bullets to rewrite selectable text in PowerPoint.',
                 'accept' => '.pdf,application/pdf',
                 'accept_label' => 'PDF documents (.pdf)',
                 'multiple' => false,

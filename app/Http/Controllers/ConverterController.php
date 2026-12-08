@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlogPost;
 use App\Services\ConverterDispatcher;
 use App\Support\ConverterCatalog;
 use App\Support\ToolSeoCatalog;
@@ -31,10 +32,16 @@ class ConverterController extends Controller
         $meta = ConverterCatalog::find($tool);
         abort_if($meta === null, 404);
 
+        $convSeo = ToolSeoCatalog::converter($tool);
+        $guideSlug = $convSeo['guide_slug'] ?? null;
+        if ($guideSlug && BlogPost::publishedBySlugs([$guideSlug])->isNotEmpty()) {
+            $convSeo['guide_url'] = route('blog.show', $guideSlug);
+        }
+
         return view('convert.tool', [
             'meta' => $meta,
             'groups' => ConverterCatalog::grouped(),
-            'convSeo' => ToolSeoCatalog::converter($tool),
+            'convSeo' => $convSeo,
         ]);
     }
 
