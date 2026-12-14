@@ -92,6 +92,11 @@ return [
         'description' => 'Download free ATS-friendly resume templates. Clean layouts that pass applicant tracking systems.',
         'updated' => $d,
     ],
+    'fpsc-photo-resizer' => [
+        'title' => 'FPSC Photo Resizer Under 30 KB | Formnexa',
+        'description' => 'Crop your application photo on your phone or computer and download a JPEG smaller than 30 KB. See the exact file size before saving.',
+        'updated' => '2026-12-14',
+    ],
     'resume-templates/pakistan-cv' => [
         'title' => 'Free Pakistani CV Template (Word and PDF, ATS-Friendly)',
         'description' => 'Download a free CV template made for Pakistani job applications. ATS-friendly, editable, in Word and PDF.',

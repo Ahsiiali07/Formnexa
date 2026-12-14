@@ -44,6 +44,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-3 pt-1">
+                        <a href="{{ route('fpsc.photo') }}" class="inline-flex items-center px-5 py-3 rounded-xl bg-white border text-sm font-bold">Resize an FPSC application photo</a>
                         <a href="{{ route('resume.builder', ['template' => $template['slug']]) }}"
                            rel="nofollow"
                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#184f3a] hover:bg-[#123e2d] text-white text-sm font-bold shadow-sm transition">

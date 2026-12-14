@@ -88,6 +88,7 @@ Route::get('/templates', [InvoiceController::class, 'templates'])->name('templat
 // Resume Builder & Templates (No Login Required)
 Route::get('/resume-builder', [ResumeController::class, 'builder'])->name('resume.builder');
 Route::get('/resume-templates', [ResumeController::class, 'templates'])->name('resume.templates');
+Route::view('/fpsc-photo-resizer', 'pages.fpsc-photo-resizer')->name('fpsc.photo');
 Route::get('/resume-templates/pakistan-cv', [ResumeController::class, 'pakistanCv'])->name('resume.templates.pakistan');
 Route::get('/resume-templates/pakistan-cv/download-docx', [ResumeController::class, 'downloadPakistanCvDocx'])
     ->middleware('noindex')

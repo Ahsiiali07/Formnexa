@@ -165,6 +165,9 @@
                 @endif
 
                 {{-- Mid/End Tool Callout Box --}}
+                @if($post->slug === 'cv-format-for-jobs-in-pakistan-guide')
+                    <p class="mt-6">Applying through FPSC? <a class="font-bold underline" href="{{ route('fpsc.photo') }}">Resize your application photo to under 30 KB</a>.</p>
+                @endif
                 @if($post->resolveToolUrl())
                     <div class="mt-10 rounded-[24px] bg-[#e8f7ed] border border-[#c8f3dc] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                         <div class="space-y-1.5">
