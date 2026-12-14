@@ -22,7 +22,7 @@ class BlogPostSeeder extends Seeder
         $this->call(ActivateBlogPostsSeeder::class);
     }
 
-    protected function seedPosts(?array $onlySlugs = null): void
+    protected function seedPosts(?array $onlySlugs = null, array $additionalPosts = []): void
     {
         $posts = [
             [
@@ -779,7 +779,7 @@ MD,
                 'content' => <<<'MD'
 **ATS means Applicant Tracking System, software employers use to collect and filter applications.** An **ATS resume** (or **ATS CV**) is a resume formatted with selectable text, clean section headings, and clear dates so hiring software extracts your contact details, work history, education, and skills accurately without scrambling the layout.
 
-> ⚡ **Test your draft right now:** Upload your PDF or DOCX CV to Formnexa's [free ATS Resume Checker](/ats-resume-checker) to check readability, section detection, and keyword coverage in seconds with no sign-up required.
+> [Check whether your CV is ATS-readable](/ats-resume-checker). Upload a PDF or Word resume to see which sections Formnexa detects. Add a job description if you also want to check keyword coverage.
 
 ---
 
@@ -2327,7 +2327,7 @@ MD,
 
         $posts = $onlySlugs === null
             ? array_merge($posts, require __DIR__ . '/data/ats_examples_posts.php')
-            : array_filter($posts, static fn (array $post): bool => in_array($post['slug'], $onlySlugs, true));
+            : array_filter(array_merge($posts, $additionalPosts), static fn (array $post): bool => in_array($post['slug'], $onlySlugs, true));
 
         $templateCount = (string) count(ResumeCatalog::templates());
         $generatorCount = (string) count(\App\Http\Controllers\InvoiceController::$generators);

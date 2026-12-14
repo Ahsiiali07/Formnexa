@@ -275,7 +275,7 @@ MD,
         'category_label' => 'Invoicing & Payroll',
         'focus_keyword' => 'how to make pay stubs for employees',
         'meta_title' => 'How to Create Pay Stubs for Employees (Guide)',
-        'meta_description' => 'Step-by-step small business guide on records to keep, calculating deductions safely, creating employee pay stubs, and when payroll software is needed.',
+        'meta_description' => 'Learn how to create payroll records with a worked example and a free Excel payroll register. Record gross pay, deductions and net pay, then create a pay stub.',
         'featured_tool_route' => 'paystub.studio',
         'featured_tool_label' => 'Create Employee Pay Stubs Online Free',
         'reading_time_minutes' => 6,
@@ -285,7 +285,17 @@ MD,
         'content' => <<<'MD'
 To **create pay stubs for employees**, collect verified hours or monthly salary figures, calculate exact gross pay and tax withholdings using official payroll tables or your accountant, enter each earnings and deduction line into a clean template with Year-to-Date totals, and archive every payroll statement securely. Small employers and freelancers paying staff can format single-period PDF statements anytime using Formnexa's [free paystub generator](/paystub-generator).
 
-Clear pay documentation protects both employer and worker whenever questions arise around overtime, deductions, or year-end tax reconciliations.
+## How to Create Payroll Records
+
+[Download the blank Excel payroll register (.xlsx)](/samples/payroll-register.xlsx). Use one row per employee per pay period. Enter the employee ID, period dates, payment date, currency, gross pay and total deductions. The register calculates net pay when both amounts are filled in. Enter zero for a period with no deductions.
+
+| Employee ID | Pay period | Payment date | Currency | Gross pay | Deductions | Net pay |
+|---|---|---|---|---:|---:|---:|
+| EMP-001 | 1–30 Nov 2026 | 30 Nov 2026 | PKR | 60,000 | 2,500 | 57,500 |
+
+In this example, the approved deductions for the period total PKR 2,500. Subtracting that amount from PKR 60,000 gives a payment of PKR 57,500. Check the result against the payment record. Keep the itemized deduction details with the pay run so you can explain the total later.
+
+Use the same figures in the [salary slip generator](/salary-slip-generator) to give the employee an individual statement. Keep the register for your payroll records.
 
 ## Step 1: Payroll Records to Gather First
 
