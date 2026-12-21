@@ -1428,12 +1428,17 @@ document.addEventListener('alpine:init', () => {
         },
 
         async saveInvoice(callback = null) {
+            if (this.saving) {
+                this.showToast('Saving in progress. Please wait.');
+                return null;
+            }
             this.saving = true;
             try {
                 const saveEndpoint = [window.location.origin, 'api', 'invoices'].join('/');
                 const response = await fetch(saveEndpoint, {
                     method: 'POST',
                     headers: {
+                        'X-Draft-Key': '{{ \Illuminate\Support\Str::uuid() }}',
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

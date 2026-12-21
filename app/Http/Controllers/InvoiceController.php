@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Invoice;
 use App\Models\Resume;
 use App\Services\InvoiceService;
+use App\Services\WebDocumentSave;
 use App\Support\TemplateCatalog;
 use App\Support\ToolSeoCatalog;
 use Illuminate\Http\JsonResponse;
@@ -249,8 +250,8 @@ class InvoiceController extends Controller
         $input = $invoiceService->normalizeInput($request);
         $validated = Validator::make($input, $invoiceService->validationRules())->validate();
 
-        $saved = $invoiceService->save($validated, Auth::id(), $request);
-        $invoice = $saved['invoice'];
+        $invoice = app(WebDocumentSave::class)->run($request, $validated,
+            fn () => $invoiceService->save($validated, Auth::id(), $request));
 
         // Track guest-created invoice UUIDs in session so they can be claimed if user signs up or logs in
         if (!Auth::check() && $request->hasSession()) {

@@ -14,6 +14,52 @@ class AdminAnalyticsTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_draft_retries_are_scoped_to_one_session_and_do_not_merge_changed_content(): void
+    {
+        $this->travelTo(now()->setTime(10, 0));
+        $body = ['invoice_number' => 'ABC', 'items' => [['quantity' => 1, 'unit_price' => 0]]];
+        $headers = ['X-Draft-Key' => 'draft-one'];
+        $first = $this->postJson('/api/invoices', $body, $headers)->assertOk()->json('uuid');
+        $this->postJson('/api/invoices', $body, $headers)->assertOk()->assertJsonPath('uuid', $first);
+        $this->postJson('/api/invoices', $body, ['X-Draft-Key' => 'draft-two'])->assertOk();
+        $this->postJson('/api/invoices', $body + ['from_name' => 'Changed'], $headers)->assertOk();
+        $this->assertDatabaseCount('invoices', 3);
+        $this->flushSession();
+        $this->postJson('/api/invoices', $body, $headers)->assertOk();
+        $this->assertDatabaseCount('invoices', 4);
+        $this->travel(121)->seconds();
+        $this->postJson('/api/invoices', $body, $headers)->assertOk();
+        $this->assertDatabaseCount('invoices', 5);
+        $report = $this->actingAs(User::factory()->create(['is_admin' => true]))->get('/admin')
+            ->assertOk()->assertSee('Document review')->viewData('analytics');
+        $this->assertSame(3, $report['review']['invoices']['Possible duplicate']);
+        $this->assertSame(2, $report['review']['invoices']['Repeat within 60s']);
+        $this->assertEquals(1, $report['saves']->firstWhere('event', 'retry')->total);
+    }
+
+    public function test_save_activity_distinguishes_converter_updates_and_automation_signals_from_visits(): void
+    {
+        $this->freezeTime();
+        $body = ['content' => ResumeCatalog::defaultContent()];
+        $headers = ['X-Draft-Key' => 'ats-one', 'X-Resume-Source' => 'converter'];
+        $uuid = $this->postJson('/api/resumes', $body, $headers)->assertOk()->json('uuid');
+        $this->postJson('/api/resumes', $body, $headers)->assertOk()->assertJsonPath('uuid', $uuid);
+        $this->postJson('/api/resumes', $body + ['uuid' => $uuid])->assertOk();
+        for ($i = 0; $i < 4; $i++) {
+            $this->postJson('/api/resumes', $body + ['title' => "CV $i"])->assertOk();
+        }
+        $this->postJson('/api/resumes', $body, ['User-Agent' => 'ExampleBot'])->assertOk();
+        $this->assertDatabaseCount('resumes', 6);
+        $this->assertDatabaseHas('usage_events', ['event' => 'retry', 'tool' => 'converter']);
+        $this->assertDatabaseHas('usage_events', ['event' => 'update', 'tool' => 'resume']);
+        $this->assertDatabaseHas('usage_events', ['event' => 'burst']);
+        $this->assertDatabaseHas('usage_events', ['event' => 'bot_create']);
+        $report = $this->actingAs(User::factory()->create(['is_admin' => true]))->get('/admin')
+            ->assertOk()->viewData('analytics');
+        $this->assertSame(0, $report['week']['sessions']);
+        $this->assertSame(5, $report['review']['resumes']['Possible duplicate']);
+    }
+
     public function test_report_deduplicates_sessions_and_counts_only_pdf_attachments(): void
     {
         $this->get('/fpsc-photo-resizer', ['Referer' => 'https://www.google.com.pk/search?q=private'])

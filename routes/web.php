@@ -99,7 +99,7 @@ Route::get('/ats-resume-converter', [ResumeController::class, 'atsConverter'])->
 Route::get('/ats-resume-checker', [AtsCheckerController::class, 'index'])->name('resume.checker');
 Route::post('/api/resume/check', [AtsCheckerController::class, 'check'])->name('resume.checker.process');
 Route::post('/api/resumes/import', [ResumeController::class, 'import'])->name('resume.import');
-Route::post('/api/resumes', [ResumeController::class, 'store'])->name('resume.store');
+Route::post('/api/resumes', [ResumeController::class, 'store'])->block(30, 10)->name('resume.store');
 
 // Resignation Letter & Two Weeks Notice Maker
 Route::get('/resignation-letter-generator', [LetterController::class, 'resignation'])->name('letter.resignation');
@@ -211,7 +211,7 @@ Route::get('/{type}', [InvoiceController::class, 'generator'])
     ->name('invoice.generator');
 
 // Save / Update Invoice
-Route::post('/api/invoices', [InvoiceController::class, 'store'])->name('invoice.store');
+Route::post('/api/invoices', [InvoiceController::class, 'store'])->block(30, 10)->name('invoice.store');
 
 // Private / Shareable Invoice Links & PDF (Kept out of search engines with noindex)
 Route::middleware('noindex')->group(function () {

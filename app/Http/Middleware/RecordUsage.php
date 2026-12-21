@@ -13,14 +13,19 @@ class RecordUsage
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
+        $bot = preg_match('/bot|crawler|spider|slurp|headless|facebookexternalhit|lighthouse/i', $request->userAgent() ?? '');
+        $save = $request->attributes->get('document_event');
         if (!$response->isOk() || $request->isMethod('HEAD') || $request->routeIs('admin.*')
-            || $request->user()?->is_admin || $request->prefetch()
-            || preg_match('/bot|crawler|spider|slurp|headless|facebookexternalhit|lighthouse/i', $request->userAgent() ?? '')) {
+            || $request->user()?->is_admin || $request->prefetch() || ($bot && !$save)) {
             return $response;
         }
 
         $type = $response->headers->get('Content-Type', '');
-        if ($request->routeIs('usage.start')) {
+        if ($save) {
+            $event = $bot && in_array($save, ['create', 'burst'], true) ? 'bot_create' : $save;
+            $tool = $request->routeIs('invoice.store') ? 'invoice' :
+                ($request->header('X-Resume-Source') === 'converter' ? 'converter' : 'resume');
+        } elseif ($request->routeIs('usage.start')) {
             $event = 'start';
             $tool = $request->route('tool');
         } elseif ($request->isMethod('GET') && str_starts_with($type, 'text/html')) {

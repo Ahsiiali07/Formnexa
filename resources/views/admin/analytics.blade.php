@@ -96,6 +96,42 @@
             <p>Signing in can place a session in both rows. Records use current ownership.</p>
         </div>
     </div>
+    <h3>Document review · Last 7 days</h3>
+    <div style="overflow-x:auto">
+        <table>
+            <thead><tr><th>Saved records</th><th>Total</th><th>Sample identity</th><th>Empty details</th><th>Possible repeats</th><th>Within 60s</th></tr></thead>
+            <tbody>
+            @foreach(['invoices' => 'Invoices & docs', 'resumes' => 'Resumes'] as $type => $label)
+                <tr>
+                    <td>{{ $label }}</td><td>{{ $week[$type] }}</td>
+                    <td>{{ $review[$type]['Sample names'] ?? $review[$type]['Sample profile'] ?? 0 }}</td>
+                    <td>{{ $type === 'invoices' ? ($review[$type]['Empty details'] ?? 0) : '–' }}</td>
+                    <td>{{ $review[$type]['Possible duplicate'] ?? 0 }}</td>
+                    <td>{{ $review[$type]['Repeat within 60s'] ?? 0 }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
+    <p>Flags can overlap. Repeats match invoice number, type, parties, currency and total, or identical resume content, under the same account or among guests. Different guests can use the same template. The last column shows the subset saved within a minute of the previous match.</p>
+    <div style="margin:18px 0;overflow-x:auto">
+        <h3>Web save activity · Last 7 days</h3>
+        <table>
+            <thead><tr><th>Source</th><th>New</th><th>Edits</th><th>Retries prevented</th><th>Rapid creates</th><th>Bot indicators</th></tr></thead>
+            <tbody>
+            @foreach(['invoice' => 'Invoice tools', 'resume' => 'Resume builder', 'converter' => 'ATS converter'] as $tool => $label)
+                @php($counts = $saves->where('tool', $tool)->pluck('total', 'event'))
+                <tr>
+                    <td>{{ $label }}</td>
+                    <td>{{ $counts->only(['create', 'burst', 'bot_create'])->sum() }}</td>
+                    <td>{{ $counts['update'] ?? 0 }}</td><td>{{ $counts['retry'] ?? 0 }}</td>
+                    <td>{{ $counts['burst'] ?? 0 }}</td><td>{{ $counts['bot_create'] ?? 0 }}</td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+        <p>Web tracking starts with this update and excludes signed-in admins and mobile API calls. New includes flagged creations. A bot-like browser identifier takes priority over rapid activity (fifth and later creations in one session within 60 seconds). Neither proves automation. The ATS converter saves before opening the builder.</p>
+    </div>
     <h3>PDF downloads by document type</h3>
     <div class="usage-grid usage-cards">
         @foreach(['invoice.pdf' => 'Invoices & docs', 'resume.pdf' => 'Resumes', 'paystub.pdf' => 'Paystubs & salary slips', 'letter.resignation.pdf' => 'Resignation letters'] as $routeName => $name)

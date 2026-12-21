@@ -1076,6 +1076,7 @@ document.addEventListener('alpine:init', () => {
 
         skillInput: '',
         saving: false,
+        draftKey: '{{ \Illuminate\Support\Str::uuid() }}',
         downloading: false,
         toast: { visible: false, message: '', type: 'success' },
         toolStartedTracked: false,
@@ -1389,7 +1390,9 @@ Certified Scrum Product Owner (CSPO) - 2021`;
         },
 
         resetToBlank() {
+            if (this.saving) return;
             if (confirm('Clear all fields to start a blank resume?')) {
+                this.draftKey = window.crypto.randomUUID?.() || String(Date.now());
                 this.uuid = '';
                 this.photo_data = '';
                 this.hasCustomCv = false;
@@ -1417,6 +1420,10 @@ Certified Scrum Product Owner (CSPO) - 2021`;
         },
 
         async saveResume() {
+            if (this.saving) {
+                this.showToast('Saving in progress. Please wait.');
+                return null;
+            }
             this.saving = true;
             this.content.density = this.density;
             try {
@@ -1424,6 +1431,7 @@ Certified Scrum Product Owner (CSPO) - 2021`;
                 const response = await fetch(saveEndpoint, {
                     method: 'POST',
                     headers: {
+                        'X-Draft-Key': this.draftKey,
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

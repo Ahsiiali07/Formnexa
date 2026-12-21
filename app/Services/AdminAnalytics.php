@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Invoice;
+use App\Models\Resume;
 use App\Support\ResumeCatalog;
 use App\Support\TemplateCatalog;
 use Illuminate\Support\Collection;
@@ -14,7 +16,11 @@ class AdminAnalytics
         $today = now('Asia/Karachi')->startOfDay()->toImmutable();
         $start = $today->subDays(6);
         $events = DB::table('usage_events')->whereBetween('day', [$start->toDateString(), $today->toDateString()]);
-        $firstDay = DB::table('usage_events')->min('day');
+        $saves = (clone $events)->whereIn('event', ['create', 'burst', 'bot_create', 'retry', 'update'])
+            ->selectRaw('tool, event, COUNT(*) AS total')->groupBy('tool', 'event')->get();
+        $trafficEvents = ['view', 'start', 'pdf'];
+        $events->whereIn('event', $trafficEvents);
+        $firstDay = DB::table('usage_events')->whereIn('event', $trafficEvents)->min('day');
         $pdfs = (clone $events)->where('event', 'pdf')->selectRaw('tool, COUNT(*) AS deliveries')
             ->groupBy('tool')->pluck('deliveries', 'tool');
         $metrics = "COUNT(DISTINCT visitor) AS sessions,
@@ -59,12 +65,21 @@ class AdminAnalytics
             $week[$table] = array_sum(array_column($days, $table));
         }
 
-        $flags = $this->flags($invoices, $resumes);
+        $flags = $this->flags($invoices->sortBy('id'), $resumes->sortBy('id'));
+        $range = [['created_at', '>=', $start->utc()], ['created_at', '<', $today->addDay()->utc()]];
+        $review = $this->flags(
+            Invoice::where($range)->select('id', 'user_id', 'created_at', 'invoice_title', 'invoice_number',
+                'from_name', 'to_name', 'from_email', 'to_email', 'currency', 'total')->lazyById(200),
+            Resume::where($range)->select('id', 'user_id', 'created_at', 'content')->lazyById(100)
+        );
+        foreach ($review as $type => $rows) {
+            $review[$type] = collect($rows)->flatten()->countBy();
+        }
 
-        return compact('week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs');
+        return compact('week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs', 'review', 'saves');
     }
 
-    private function flags(Collection $invoices, Collection $resumes): array
+    private function flags(iterable $invoices, iterable $resumes): array
     {
         $flags = ['invoices' => [], 'resumes' => []];
         $samples = [];
@@ -83,31 +98,37 @@ class AdminAnalytics
 
         // Compare only displayed records. Guest matches can belong to different people.
         $seen = [];
-        foreach ($invoices->sortBy('id') as $invoice) {
+        foreach ($invoices as $invoice) {
             $names = [$invoice->from_name, $invoice->to_name];
             if (in_array($names, $samples, true)) {
                 $flags['invoices'][$invoice->id][] = 'Sample names';
             } elseif (blank($names[0]) && blank($names[1]) && (float) $invoice->total === 0.0) {
                 $flags['invoices'][$invoice->id][] = 'Empty details';
             }
-            $key = serialize($invoice->only(['user_id', 'invoice_title', 'invoice_number', 'from_name',
-                'to_name', 'from_email', 'to_email', 'currency', 'total']));
+            $key = hash('sha256', serialize($invoice->only(['user_id', 'invoice_title', 'invoice_number', 'from_name',
+                'to_name', 'from_email', 'to_email', 'currency', 'total'])));
             if (isset($seen[$key])) {
                 $flags['invoices'][$invoice->id][] = 'Possible duplicate';
+                if ($invoice->created_at && abs($invoice->created_at->timestamp - $seen[$key]) <= 60) {
+                    $flags['invoices'][$invoice->id][] = 'Repeat within 60s';
+                }
             }
-            $seen[$key] = true;
+            $seen[$key] = $invoice->created_at?->timestamp ?? 0;
         }
         $seen = [];
-        foreach ($resumes->sortBy('id') as $resume) {
+        foreach ($resumes as $resume) {
             $person = $resume->content['personal'] ?? [];
             if (in_array([$person['full_name'] ?? null, $person['email'] ?? null], $profiles, true)) {
                 $flags['resumes'][$resume->id][] = 'Sample profile';
             }
-            $key = serialize([$resume->user_id, $resume->content]);
+            $key = hash('sha256', serialize([$resume->user_id, $resume->content]));
             if (isset($seen[$key])) {
                 $flags['resumes'][$resume->id][] = 'Possible duplicate';
+                if ($resume->created_at && abs($resume->created_at->timestamp - $seen[$key]) <= 60) {
+                    $flags['resumes'][$resume->id][] = 'Repeat within 60s';
+                }
             }
-            $seen[$key] = true;
+            $seen[$key] = $resume->created_at?->timestamp ?? 0;
         }
 
         return $flags;

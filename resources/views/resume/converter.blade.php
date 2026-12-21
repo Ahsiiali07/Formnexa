@@ -460,7 +460,10 @@ Certified Scrum Product Owner (CSPO) - 2021`;
                     const saveEndpoint = [window.location.origin, 'api', 'resumes'].join('/');
                     const saveResponse = await fetch(saveEndpoint, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                        headers: {
+                            'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf,
+                            'X-Draft-Key': '{{ \Illuminate\Support\Str::uuid() }}', 'X-Resume-Source': 'converter',
+                        },
                         body: JSON.stringify({
                             title: resumeTitle,
                             template_style: chosenStyle,

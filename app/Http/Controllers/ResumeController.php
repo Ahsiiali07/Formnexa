@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Resume;
 use App\Services\ResumeParser;
 use App\Services\ResumeService;
+use App\Services\WebDocumentSave;
 use App\Support\ResumeCatalog;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -238,8 +239,8 @@ class ResumeController extends Controller
         $input = $resumeService->normalizeInput($request);
         $validated = Validator::make($input, $resumeService->validationRules())->validate();
 
-        $saved = $resumeService->save($validated, Auth::id(), $request);
-        $resume = $saved['resume'];
+        $resume = app(WebDocumentSave::class)->run($request, $validated,
+            fn () => $resumeService->save($validated, Auth::id(), $request));
 
         // Track guest-created resume UUIDs for session & optional signup claiming
         if (!Auth::check() && $request->hasSession()) {
