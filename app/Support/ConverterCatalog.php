@@ -109,7 +109,7 @@ class ConverterCatalog
                 'group' => 'from_pdf',
                 'name' => 'PDF to JPG',
                 'title' => 'Convert PDF Pages to High-Res JPG Images',
-                'tagline' => 'Extract every page of your PDF as crisp high-DPI JPG images or download all pages bundled inside one ZIP.',
+                'tagline' => 'Preview the first 40 PDF pages. Save individual pages as JPG images or download the rendered pages together in a ZIP.',
                 'accept' => '.pdf,application/pdf',
                 'accept_label' => 'PDF documents (.pdf)',
                 'multiple' => false,

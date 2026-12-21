@@ -16,9 +16,7 @@ class BlogPost extends Model
      *
      * @var list<string>
      */
-    public const NOINDEX_DRAFT_SLUGS = [
-        'how-to-convert-pdf-to-word-on-mobile',
-    ];
+    public const NOINDEX_DRAFT_SLUGS = [];
 
     protected $fillable = [
         'user_id',

@@ -66,6 +66,14 @@
                     {!! $renderedHtml !!}
                 </div>
 
+                @if(in_array($post->slug, ['how-to-write-a-resignation-letter', 'how-to-write-two-weeks-notice-resignation-letter-guide', 'how-to-resign-professionally-checklist', 'two-weeks-notice-letter-examples'], true))
+                    <section class="rounded-2xl border border-[#dfe4df] p-6 space-y-3 text-sm leading-relaxed">
+                        <h2 class="text-xl font-extrabold">Choose a resignation letter for your situation</h2>
+                        <p>If you have accepted another role, use the <a class="underline font-bold" href="{{ route('letter.resignation.landing', 'new-job') }}">new job resignation letter</a>. If you prefer to keep the reason private, start with the <a class="underline font-bold" href="{{ route('letter.resignation.landing', 'personal-reasons') }}">personal reasons letter</a>.</p>
+                        <p>Moving before your notice ends? Use the <a class="underline font-bold" href="{{ route('letter.resignation.landing', 'relocation') }}">relocation letter</a> to explain your moving date or the <a class="underline font-bold" href="{{ route('letter.resignation.landing', 'short-notice') }}">short notice letter</a> to request an earlier final day.</p>
+                    </section>
+                @endif
+
                 {{-- Prominent ATS Resume Builder & Template Showcase Widget for Resume Guides --}}
                 @if($post->category === 'resumes' && !empty($resumeTemplates))
                     <div class="mt-10 rounded-3xl bg-gradient-to-b from-[#f2f8f4] to-white border-2 border-[#c8f3dc] p-6 sm:p-8 shadow-sm space-y-6">

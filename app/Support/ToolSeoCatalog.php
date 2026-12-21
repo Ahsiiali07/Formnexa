@@ -545,13 +545,13 @@ class ToolSeoCatalog
             'pdf-to-jpg' => [
                 'steps' => [
                     'Upload any multi-page or single-page `.pdf` file.',
-                    'Select fast preview mode or high-DPI crisp page rasterization.',
-                    'Download every PDF page directly as `.jpg` images (or multi-page ZIP bundle).',
+                    'Choose Standard, High or Ultra Crisp and inspect the page previews.',
+                    'Download a single JPG or save up to 40 rendered pages in a ZIP.',
                 ],
                 'preserved' => 'Renders visual PDF pages accurately into universal JPG images at crisp resolution ideal for social feeds, slides, and previews.',
                 'limitations' => 'JPG converts vector text into flat pixels, so resulting images are not text-editable unless converted to Word instead.',
                 'faqs' => [
-                    ['q' => 'Does PDF to JPG work for multi-page PDFs?', 'a' => 'Yes, every page renders cleanly so you can save individual pages or the full bundle.'],
+                    ['q' => 'Does PDF to JPG work for multi-page PDFs?', 'a' => 'Yes. The browser renders the first 40 pages. Split longer files into smaller PDFs to convert later pages.'],
                     ['q' => 'Is rendering fast and private?', 'a' => 'Pages are rasterized cleanly in your session without adding any watermarks.'],
                     ['q' => 'Can I reverse JPG images back into a PDF?', 'a' => 'Yes, use our JPG to PDF converter anytime.'],
                     ['q' => 'Is there any sign-up gate?', 'a' => 'No sign-up or email gate required.'],
@@ -618,7 +618,7 @@ class ToolSeoCatalog
                     'Download your clean `.xlsx` workbook.',
                 ],
                 'preserved' => 'Identifies structured columnar data and tabular lines from digital PDFs and organizes rows cleanly into native Excel cells.',
-                'limitations' => 'Scanned image PDFs or irregular multi-line wrapped cells may require light column cleanup after opening in Excel.',
+                'limitations' => 'Image-only scans need text recognition first. Wrapped descriptions can split across rows, so check them against the PDF.',
                 'faqs' => [
                     ['q' => 'Should I keep one sheet per page or combine all tables?', 'a' => 'Keep one sheet per page when pages represent distinct reports, or combine onto one sheet for multi-page continuous statements.'],
                     ['q' => 'Does it output real `.xlsx` Excel workbooks?', 'a' => 'Yes, native `.xlsx` files open cleanly in Excel, Google Sheets, and LibreOffice Calc.'],

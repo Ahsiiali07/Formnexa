@@ -42,8 +42,8 @@ return [
     ],
     'purchase-order-generator' => [
         'title' => 'Free Purchase Order Generator – PO Template | Formnexa',
-        'description' => 'Create a purchase order with vendor details, items, delivery terms and totals. Download a clean PDF instantly. Free PO maker with no watermark.',
-        'updated' => $d,
+        'description' => 'Create a purchase order with item quantities, unit prices and delivery terms. Check a worked PO example and download your order as a PDF.',
+        'updated' => '2026-12-21',
     ],
     'sales-order-generator' => [
         'title' => 'Free Sales Order Generator – Sales Order PDF | Formnexa',
@@ -159,8 +159,8 @@ return [
     ],
     'convert/pdf-to-ats' => [
         'title' => 'PDF to ATS Converter: Free ATS-Friendly Resume Format | Formnexa',
-        'description' => 'Convert your PDF resume or CV to an ATS-friendly format in seconds. Free, no signup. Check headings, fonts and keywords before you apply.',
-        'updated' => $d,
+        'description' => 'Convert a PDF resume into an editable, single-column CV. Check reading order, fix misplaced job dates and download your revised resume.',
+        'updated' => '2026-12-21',
     ],
     'convert/jpg-to-pdf' => [
         'title' => 'JPG to PDF Converter – Online JPG to PDF Free | Formnexa',
@@ -189,8 +189,8 @@ return [
     ],
     'convert/pdf-to-jpg' => [
         'title' => 'PDF to JPG Converter – Free PDF to Image | Formnexa',
-        'description' => 'Convert each PDF page to a high-quality JPG image online. Extract pages to crisp images instantly. Free, fast and watermark-free with no sign-up.',
-        'updated' => $d,
+        'description' => 'Save a single PDF page as a JPG or download up to 40 pages in one ZIP. Preview the images and choose from three image scales in your browser.',
+        'updated' => '2026-12-21',
     ],
     'convert/pdf-to-word' => [
         'title' => 'PDF to Word Converter Free Online (.DOCX) | Formnexa',
@@ -204,8 +204,8 @@ return [
     ],
     'convert/pdf-to-excel' => [
         'title' => 'PDF to Excel Converter – Free PDF to XLSX | Formnexa',
-        'description' => 'Extract tables from a PDF into an editable Excel spreadsheet online. Free and watermark-free tabular data conversion with no sign-up required.',
-        'updated' => $d,
+        'description' => 'Convert PDF tables to Excel. Combine rows into one XLSX sheet or keep each page separate, then check your totals against the PDF.',
+        'updated' => '2026-12-21',
     ],
     'convert/pdf-to-pdfa' => [
         'title' => 'PDF to PDF/A Converter – Free Archive PDF | Formnexa',

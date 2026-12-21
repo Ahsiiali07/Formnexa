@@ -153,6 +153,27 @@
 
     {{-- In-Depth Editorial Guide & Educational Context --}}
     <section class="max-w-[1180px] mx-auto px-4 sm:px-6 pb-20 space-y-12">
+        @if(request()->routeIs('convert.pdf_to_ats'))
+            <section class="bg-white rounded-2xl border border-[#dfe4df] p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+                <h2 class="text-xl font-extrabold">Check the reading order of your PDF resume</h2>
+                <p>Copy the first job entry from your PDF into a plain text editor. If a sidebar interrupts the job title or separates it from the dates, correct the order before importing with <strong>Paste Plain Text</strong>.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 rounded-xl p-4">
+                        <h3 class="font-bold mb-2">Mixed columns copied from a PDF</h3>
+                        <p>Support Agent | Skills | Excel<br>North Star Ltd | English | 2022–2025<br>Resolved 35 customer requests per day.</p>
+                    </div>
+                    <div class="bg-[#fbfbf7] rounded-xl p-4">
+                        <h3 class="font-bold mb-2">One job entry in reading order</h3>
+                        <p>Work Experience<br>Support Agent, North Star Ltd, 2022–2025<br>Resolved 35 customer requests per day.</p>
+                    </div>
+                </div>
+                <p>Move Excel and English to their own skills and languages sections. If you cannot select any words, use the original document or run text recognition first. After import, compare each employer, date and contact detail with the original.</p>
+                @if(\App\Models\BlogPost::publishedBySlugs(['how-to-edit-pdf-cv-online-free-guide'])->isNotEmpty())
+                    <p>For layout changes, see <a class="font-bold underline" href="{{ url('/blog/how-to-edit-pdf-cv-online-free-guide') }}">how to edit a PDF CV</a>.</p>
+                @endif
+                <p><a class="font-bold underline" href="{{ route('resume.checker') }}">Check the exported resume</a> for missing sections before applying.</p>
+            </section>
+        @endif
 
         {{-- 3-Step Workflow --}}
         <div class="bg-[#fbfbf7] rounded-3xl border border-[#dfe4df] p-6 sm:p-10 space-y-8">

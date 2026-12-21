@@ -537,6 +537,52 @@ class BlogAndSeoTest extends TestCase
         }
     }
 
+    public function test_tool_examples_and_discovery_links_render_without_javascript(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+        foreach ([
+            '/convert/pdf-to-ats' => 'Mixed columns copied from a PDF',
+            '/purchase-order-generator' => 'PKR 13,800',
+            '/convert/pdf-to-excel' => '=SUM(B2:B4)',
+            '/convert/pdf-to-jpg' => 'How to save one PDF page as a JPG',
+        ] as $path => $example) {
+            $this->get($path)->assertOk()->assertSee($example)
+                ->assertSee('<meta name="robots" content="index,follow', false);
+        }
+        $this->get('/ats-resume-converter')->assertOk()->assertDontSee('Mixed columns copied from a PDF');
+        foreach ([
+            '/convert/pdf-to-ats' => ['/blog/how-to-edit-pdf-cv-online-free-guide'],
+            '/convert/pdf-to-jpg' => ['/blog/how-to-convert-pdf-to-powerpoint'],
+            '/convert/pdf-to-word' => ['/blog/how-to-convert-pdf-to-word-on-mobile'],
+            '/purchase-order-generator' => ['/blog/purchase-order-vs-sales-order-vs-packing-slip'],
+            '/invoice-generator' => ['/blog/invoice-vs-receipt-vs-quote-vs-proforma', '/blog/uk-germany-invoice-requirements-vat-guide'],
+            '/blog/how-to-write-two-weeks-notice-resignation-letter-guide' => [
+                '/resignation-letter/new-job', '/resignation-letter/personal-reasons',
+                '/resignation-letter/relocation', '/resignation-letter/short-notice',
+            ],
+        ] as $source => $targets) {
+            $page = $this->get($source)->assertOk();
+            foreach ($targets as $target) {
+                $page->assertSee('href="'.url($target).'"', false);
+                $this->get($target)->assertOk()->assertSee('<meta name="robots" content="index,follow', false);
+            }
+        }
+    }
+
+    public function test_mobile_guide_seeder_only_refreshes_the_target_article(): void
+    {
+        $this->seed(BlogPostSeeder::class);
+        $post = BlogPost::where('slug', 'how-to-convert-pdf-to-word-on-mobile')->firstOrFail();
+        $date = $post->published_at;
+        $post->update(['content' => 'Previous guide']);
+        $other = BlogPost::where('slug', 'how-to-convert-pdf-to-powerpoint')->firstOrFail();
+        $other->update(['title' => 'Custom title']);
+        $this->seed(\Database\Seeders\MobilePdfGuideSeeder::class);
+        $this->assertStringContainsString('Convert a PDF to Word on Android', $post->refresh()->content);
+        $this->assertTrue($date->equalTo($post->published_at));
+        $this->assertSame('Custom title', $other->refresh()->title);
+    }
+
     public function test_prompt_d_and_e_pakistan_cv_draft_support_and_trust_pages(): void
     {
         $this->seed(BlogPostSeeder::class);
@@ -566,27 +612,27 @@ class BlogAndSeoTest extends TestCase
             ->assertSee('<meta name="description" content="The best CV format for jobs in Pakistan: sections, length, photo, and a free template you can download and edit.">', false)
             ->assertSee('/resume-templates/pakistan-cv', false);
 
-        // The mobile support post stays out of search while its published URL is accessible.
         $admin = User::factory()->create(['is_admin' => true]);
-        foreach (['how-to-convert-pdf-to-word-on-mobile'] as $draftSlug) {
-            $post = BlogPost::where('slug', $draftSlug)->firstOrFail();
-            $this->assertTrue($post->is_published);
-            $this->get('/blog/' . $draftSlug)
-                ->assertStatus(200)
-                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-                ->assertSee('<meta name="robots" content="noindex,nofollow">', false);
+        $slug = 'how-to-convert-pdf-to-word-on-mobile';
+        $post = BlogPost::where('slug', $slug)->firstOrFail();
+        $this->assertTrue($post->is_published);
+        $this->get('/blog/' . $slug)
+            ->assertOk()
+            ->assertHeaderMissing('X-Robots-Tag')
+            ->assertSee('<meta name="robots" content="index,follow', false)
+            ->assertSee('Convert a PDF to Word on iPhone')
+            ->assertSee('Convert a PDF to Word on Android')
+            ->assertSee('Download File Again');
 
-            // When deactivated in admin, guests get 404 and admin sees Draft Preview with noindex
-            $post->update(['is_published' => false]);
-            $this->get('/blog/' . $draftSlug)->assertStatus(404);
-            $this->actingAs($admin)->get('/blog/' . $draftSlug)
-                ->assertStatus(200)
-                ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
-                ->assertSee('<meta name="robots" content="noindex,nofollow">', false)
-                ->assertSee('Draft Preview');
-            auth()->logout();
-            $post->update(['is_published' => true]);
-        }
+        $post->update(['is_published' => false]);
+        $this->get('/blog/' . $slug)->assertNotFound();
+        $this->actingAs($admin)->get('/blog/' . $slug)
+            ->assertOk()
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
+            ->assertSee('<meta name="robots" content="noindex,nofollow">', false)
+            ->assertSee('Draft Preview');
+        auth()->logout();
+        $post->update(['is_published' => true]);
 
         $aboutRes = $this->get('/about')
             ->assertStatus(200)
@@ -628,7 +674,7 @@ class BlogAndSeoTest extends TestCase
             ->assertDontSee('/about', false)
             ->assertDontSee('/how-we-handle-your-files', false)
             ->assertSee('/blog/how-to-convert-pdf-to-powerpoint', false)
-            ->assertDontSee('how-to-convert-pdf-to-word-on-mobile', false);
+            ->assertSee('how-to-convert-pdf-to-word-on-mobile', false);
     }
 
     public function test_growth_guide_steps_1_to_9_links_analytics_og_hygiene_and_draft_clusters(): void
@@ -776,7 +822,7 @@ class BlogAndSeoTest extends TestCase
             $this->assertNotContains('/about', $paths);
             $this->assertNotContains('/how-we-handle-your-files', $paths);
             $this->assertContains('/blog/how-to-convert-pdf-to-powerpoint', $paths);
-            $this->assertNotContains('/blog/how-to-convert-pdf-to-word-on-mobile', $paths);
+            $this->assertContains('/blog/how-to-convert-pdf-to-word-on-mobile', $paths);
 
             // Wait-exclude /content-todo.md from being served anywhere
             $this->get('/content-todo.md')->assertStatus(404);

@@ -936,6 +936,34 @@
 
     <!-- Unique Document-Specific SEO Guide, Checklist, Comparison, FAQ & Related Tools -->
     <section class="no-print mt-14 sm:mt-20 max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+        @if(($config['slug'] ?? '') === 'purchase-order-generator')
+            <section class="bg-white rounded-2xl border border-[#dfe4df] p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+                <h2 class="text-xl font-extrabold">Purchase order example for office supplies</h2>
+                <p>Use your company as the buyer and enter the supplier as the recipient. Give the order a reference such as <strong>PO-1042</strong>. Choose PKR and enter the price for each unit of purchase.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right">
+                        <thead><tr><th class="text-left">Item</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr></thead>
+                        <tbody>
+                            <tr class="border-t"><td class="text-left py-2">A4 paper, 500-sheet ream</td><td>10</td><td>1,200</td><td>12,000</td></tr>
+                            <tr class="border-t"><td class="text-left py-2">Blue pens, box of 12</td><td>3</td><td>600</td><td>1,800</td></tr>
+                        </tbody>
+                        <tfoot><tr class="border-t"><th colspan="3" class="text-left py-2">Subtotal before tax and shipping</th><td>PKR 13,800</td></tr></tfoot>
+                    </table>
+                </div>
+                <p>The supplier prices pens by the box. Entering 36 at the box price would overstate the order by PKR 19,800. In Notes, specify the receiving address, delivery date and whether partial deliveries are acceptable.</p>
+                @if(\App\Models\BlogPost::publishedBySlugs(['purchase-order-vs-sales-order-vs-packing-slip'])->isNotEmpty())
+                    <p>Ask the supplier to quote PO-1042 on the invoice. When the goods arrive, <a class="font-bold underline" href="{{ url('/blog/purchase-order-vs-sales-order-vs-packing-slip') }}">compare the purchase order, sales order and packing slip</a> before approving payment.</p>
+                @endif
+            </section>
+        @elseif(request()->routeIs('invoice.studio'))
+            @php($billingGuides = \App\Models\BlogPost::publishedBySlugs(['invoice-vs-receipt-vs-quote-vs-proforma', 'uk-germany-invoice-requirements-vat-guide'])->keyBy('slug'))
+            @if($billingGuides->has('invoice-vs-receipt-vs-quote-vs-proforma'))
+                <p class="text-sm leading-relaxed">Choosing a document? <a class="font-bold underline" href="{{ url('/blog/invoice-vs-receipt-vs-quote-vs-proforma') }}">Compare an invoice, receipt, quote and proforma</a>.</p>
+            @endif
+            @if($billingGuides->has('uk-germany-invoice-requirements-vat-guide'))
+                <p class="text-sm leading-relaxed">For cross-border billing, review the <a class="font-bold underline" href="{{ url('/blog/uk-germany-invoice-requirements-vat-guide') }}">UK and Germany invoice guide</a>.</p>
+            @endif
+        @endif
         <div class="bg-white rounded-[28px] border border-[#dfe4df] p-6 sm:p-10 space-y-8 shadow-sm">
             @if(!empty($docSeoData['overview']))
                 <div class="space-y-3 pb-6 border-b border-[#dfe4df]">

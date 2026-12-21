@@ -337,11 +337,11 @@
                     <template x-if="meta.slug === 'pdf-to-jpg'">
                         <div class="space-y-4">
                             <div>
-                                <label class="block font-bold text-slate-600 mb-1.5">Output Resolution (DPI)</label>
+                                <label class="block font-bold text-slate-600 mb-1.5">Image scale (first 40 pages)</label>
                                 <select x-model="opts.scale" @change="if(selectedFiles.length) renderPdfPreview()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">
-                                    <option value="1.5">Standard Quality (150 DPI)</option>
-                                    <option value="2.0">High Quality (200 DPI)</option>
-                                    <option value="2.75">Ultra Crisp (300 DPI)</option>
+                                    <option value="1.5">Standard (1.5x)</option>
+                                    <option value="2.0">High (2x)</option>
+                                    <option value="2.75">Ultra Crisp (2.75x)</option>
                                 </select>
                             </div>
                         </div>
@@ -443,6 +443,29 @@
 
         {{-- Server-Rendered Converter SEO Guide, Limitations, Privacy, FAQ & Reverse Links --}}
         <section class="mt-12 sm:mt-16 space-y-8">
+            @if($meta['slug'] === 'pdf-to-jpg')
+                <section class="bg-white rounded-2xl border border-[#dfe4df] p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+                    <h2 class="text-xl font-extrabold">How to save one PDF page as a JPG</h2>
+                    <p>Suppose a certificate is on page 3 of a six-page application. Find page 3 in the preview and use its download button. Open the JPG and check the name and certificate number before sharing. The ZIP includes the other rendered pages too.</p>
+                    <h3 class="font-bold">Which image scale should I choose?</h3>
+                    <p>Start at <strong>2x</strong> for text. Try <strong>1.5x</strong> if the image exceeds an upload limit, or <strong>2.75x</strong> if small print looks jagged. Increasing the scale cannot recover detail missing from a blurry scan.</p>
+                    <p>The browser renders the first <strong>40 pages</strong>. For page 41 or later, save the required page range as a separate PDF first.</p>
+                    @if(\App\Models\BlogPost::publishedBySlugs(['how-to-convert-pdf-to-powerpoint'])->isNotEmpty())
+                        <p>Presenting several pages as slides? See <a class="underline font-bold" href="{{ url('/blog/how-to-convert-pdf-to-powerpoint') }}">how to convert PDF pages to PowerPoint</a>.</p>
+                    @endif
+                </section>
+            @elseif($meta['slug'] === 'pdf-to-excel')
+                <section class="bg-white rounded-2xl border border-[#dfe4df] p-6 sm:p-10 space-y-4 text-sm leading-relaxed">
+                    <h2 class="text-xl font-extrabold">How to check an Excel table extracted from a PDF</h2>
+                    <p>Try selecting a single amount in the original PDF. If the whole page selects as an image, run text recognition (OCR) first. This converter uses the positions of text on the page to infer columns.</p>
+                    <p>For a statement with the same columns on every page, choose <strong>Combine All Tables on One Sheet</strong>. If the final page switches from transactions to a summary, choose <strong>One Sheet per PDF Page</strong> to keep the totals separate.</p>
+                    <h3 class="font-bold">Example: check a three-row invoice</h3>
+                    <p>If the PDF lists 120, 85 and 45, the subtotal should be 250. If those amounts occupy B2 through B4, enter <code>=SUM(B2:B4)</code> in a spare cell. A result of 500 may mean the printed subtotal was included twice. A smaller result can mean a number was imported as text.</p>
+                    <p>Compare the first and last row on each page. Check minus signs, leading zeros in product codes and descriptions that wrap onto a second line before sorting the workbook.</p>
+                </section>
+            @elseif($meta['slug'] === 'pdf-to-word' && \App\Models\BlogPost::publishedBySlugs(['how-to-convert-pdf-to-word-on-mobile'])->isNotEmpty())
+                <p class="text-sm leading-relaxed">Using a phone? Follow the <a class="font-bold underline" href="{{ url('/blog/how-to-convert-pdf-to-word-on-mobile') }}">iPhone and Android PDF to Word guide</a> to choose the right mode and find your DOCX download.</p>
+            @endif
             <div class="bg-white rounded-[26px] border border-[#dfe4df] p-6 sm:p-10 shadow-sm space-y-8">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="space-y-3">

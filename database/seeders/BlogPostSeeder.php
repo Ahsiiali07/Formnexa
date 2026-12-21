@@ -629,34 +629,57 @@ Before presenting or sharing your converted `.pptx` file:
 MD,
             ],
             [
-                'title' => 'How to Convert PDF to Word on Your Phone',
+                'title' => 'How to Convert PDF to Word on iPhone and Android',
                 'slug' => 'how-to-convert-pdf-to-word-on-mobile',
                 'category' => 'pdf-tools',
                 'category_label' => 'PDF & File Conversion',
                 'focus_keyword' => 'convert pdf to word on phone',
-                'meta_title' => 'How to Convert PDF to Word on Your Phone',
-                'meta_description' => 'Convert PDF to editable Word (.docx) on iPhone or Android in mobile Chrome or Safari without installing an app. Free and watermark-free.',
+                'meta_title' => 'How to Convert PDF to Word on iPhone and Android',
+                'meta_description' => 'Turn a PDF into a Word file on your phone. Choose editable text or page images, find the DOCX download and fix common problems with scans.',
                 'featured_tool_route' => 'convert.tool:pdf-to-word',
-                'featured_tool_label' => 'Convert PDF to Word on Phone Free',
+                'featured_tool_label' => 'Convert PDF to Word on Your Phone',
                 'reading_time_minutes' => 4,
                 'is_published' => true,
-                'excerpt' => 'Turn any PDF saved on your Android phone or iPhone into an editable .docx file directly inside Chrome or Safari—no app download or account required.',
+                'excerpt' => 'Choose the right Word output for a phone scan, a CV or a form, then find the downloaded file on your iPhone or Android device.',
                 'published_at' => now(),
                 'content' => <<<'MD'
-> ⚡ **Convert right from your phone:** Open Formnexa's mobile-friendly [PDF to Word Converter](/convert/pdf-to-word) in Safari or Chrome to turn PDFs into editable `.docx` files with zero watermarks.
+Open the [PDF to Word converter](/convert/pdf-to-word) in your phone browser, select a PDF up to **25 MB**, choose **Editable Text & Structure** and tap **Convert PDF to Word**. Open the downloaded DOCX in a Word-compatible editor. If you need the page to look the same and do not need to type over the original words, choose **Exact Visual Layout** instead.
 
-Editing a contract, CV, or assignment PDF on mobile does not require installing heavy third-party apps. Formnexa's responsive converter works directly in iPhone Safari and Android Chrome.
+## Check whether the PDF contains selectable text
 
-## How to Convert PDF to Word on iPhone or Android (3 Steps)
+Open the PDF on your phone and press and hold a word in the middle of a paragraph. Try copying a sentence into a note. If the words appear in the right order, the editable mode is a good starting point. If you can only select the entire page, it may be a photo or scan. Some PDF viewers also restrict selection, so try a second viewer before deciding the file needs text recognition.
 
-1. Open [Formnexa PDF to Word](/convert/pdf-to-word) in your mobile browser.
-2. Tap the upload area and pick your `.pdf` (up to **25 MB**) from Apple **Files**, **Google Drive**, or Android **Downloads**.
-3. Pick **Editable Text** (best for rewriting paragraphs or CVs) or **Visual Layout** (best for preserving multi-column pages frame-by-frame up to **25 pages**), then tap **Convert PDF to Word** and save the `.docx` download.
+- **A CV or assignment:** Use editable text to change a job title or rewrite a paragraph. Check the order of columns after conversion.
+- **A form with a stamp or a diagram:** Use visual layout to put each rendered page into Word as an image. You can move the image in Word, but the words inside it stay part of the picture.
+- **A photographed letter:** To edit the words, run optical character recognition (OCR) on the scan first. Converting the image to DOCX alone does not make the letters editable.
 
-## Tips for Mobile Conversion
+## Convert a PDF to Word on iPhone
 
-- **Scanned camera PDFs:** If you scanned a document with a phone camera, Formnexa does not perform OCR text recognition; it automatically preserves scanned pages in **Visual Layout** mode rather than exporting an empty document.
-- **Next step after editing:** Once edited in Google Docs or mobile Microsoft Word, export back to a locked PDF with [Word to PDF](/convert/word-to-pdf) or open [PDF to Word](/convert/pdf-to-word) again anytime.
+1. If the PDF arrived as an attachment, open it and use the share menu to save a copy to **Files**. Choose a folder you can recognize and note the filename.
+2. In Safari, open [PDF to Word](/convert/pdf-to-word). Tap the upload area and browse to that folder. Choose the PDF, then confirm the filename shown in the converter.
+3. Select the output mode and tap **Convert PDF to Word**. Keep the tab open until the conversion finishes. Confirm the download if Safari asks.
+4. Check the browser download list or open **Files** and search for the filename or **.docx**. The download location depends on your browser settings. If you see a preview, use the share menu to open the document in an editor.
+
+## Convert a PDF to Word on Android
+
+1. Download the PDF from your email or messaging app. In Chrome, open the converter and tap the file selector.
+2. Look in **Recent** or **Downloads**. If the file lives in cloud storage and is missing from the picker, download a local copy first.
+3. Choose **Editable Text & Structure** for paragraphs or **Exact Visual Layout** for page images. Tap **Convert PDF to Word** and wait for the download.
+4. Open the browser download list or the Downloads folder in your file manager. Open the DOCX with Word or another compatible editor and save your changes under a new filename.
+
+## Fix missing text, missing pages or a lost download
+
+**The text will not edit.** Tap a sentence. If a box appears around a whole page, the document contains an image. Go back to the original PDF and try editable mode. If the original has no text layer, use OCR or ask the sender for the source document.
+
+**The last pages are missing.** Visual mode prepares up to **25 pages**. For a 32-page document, save pages 1 through 25 and pages 26 through 32 as two PDFs before converting. Check the final page of both outputs. On a phone with limited memory, use smaller groups.
+
+**The download did not appear.** If the tool shows **Conversion Complete**, tap **Download File Again**. Check the browser download list before uploading a second time. If the file is over 25 MB, save only the pages you need in a smaller PDF.
+
+## Check the Word file before sending it
+
+For example, a two-column CV might place a sidebar phone number between a job title and its dates. Compare the first job entry with the original and move the contact details back to the top. Check names, dates, amounts and the final paragraph. A different page count can be normal when editable text wraps onto new lines.
+
+For a resume, follow the [PDF CV editing guide](/blog/how-to-edit-pdf-cv-online-free-guide). For a document with complex tables, [compare the two Word layouts](/blog/convert-pdf-to-editable-word-without-losing-formatting). Once the edits are complete, use [Word to PDF](/convert/word-to-pdf) if the recipient needs a PDF.
 MD,
             ],
             [
