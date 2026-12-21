@@ -135,6 +135,7 @@ class AdminController extends Controller
         $indexNow = app(IndexNowService::class);
 
         return view('admin.dashboard', [
+            'analytics' => app(\App\Services\AdminAnalytics::class)->report($invoices, $resumes),
             'activeTab' => $activeTab,
             'blogStatus' => $blogStatus,
             'blogSearch' => $blogSearch,

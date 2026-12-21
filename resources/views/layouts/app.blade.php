@@ -4,7 +4,9 @@
     @php
         $gtmId = config('services.gtm.id', 'GTM-53575H77');
         $trackedToolName = null;
-        if (request()->routeIs('invoice.studio')) {
+        if (request()->routeIs('fpsc.photo')) {
+            $trackedToolName = 'fpsc-photo-resizer';
+        } elseif (request()->routeIs('invoice.studio')) {
             $trackedToolName = 'invoice-generator';
         } elseif (request()->routeIs('invoice.generator')) {
             $trackedToolName = (string) request()->route('type');
@@ -29,7 +31,24 @@
     <!-- Privacy-Respecting GTM dataLayer Event Helper (GTM loads deferred / after interaction) -->
     <script>
         window.dataLayer = window.dataLayer || [];
+        @if($trackedToolName && !auth()->user()?->is_admin)
+        let usageStarted = false;
+        function recordToolStart() {
+            if (usageStarted) return;
+            usageStarted = true;
+            fetch(@json(route('usage.start', $trackedToolName, false)), {
+                method: 'POST', keepalive: true,
+                headers: { 'X-CSRF-TOKEN': @json(csrf_token()), 'Accept': 'application/json' }
+            }).catch(() => {});
+        }
+        document.addEventListener('change', function (e) {
+            if (e.isTrusted && e.target.closest('main')) recordToolStart();
+        });
+        @endif
         function track(event, params = {}) {
+            if ((event === 'tool_start' || event === 'tool_started') && typeof recordToolStart === 'function') {
+                recordToolStart();
+            }
             var path = window.location.pathname || '/';
             var raw = (params && typeof params === 'object') ? params : {};
             var toolName = raw.tool_name ? String(raw.tool_name) : @json($trackedToolName);

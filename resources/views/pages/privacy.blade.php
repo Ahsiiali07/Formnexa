@@ -196,6 +196,9 @@
                         Formnexa uses essential session cookies required for website operation, user session continuity, and CSRF security verification. In addition, we load <strong>Google Tag Manager (GTM)</strong> / <strong>Google Analytics 4 (GA4)</strong> (deferred until after initial load or user interaction) to measure aggregate usage events: <code class="font-mono text-xs">tool_view</code> (when a tool loads), <code class="font-mono text-xs">tool_start</code> (when you begin using a tool), and <code class="font-mono text-xs">tool_success</code> (when a conversion, scan, or download completes). These events include <strong>only</strong> the tool name (<code class="font-mono text-xs">tool_name</code>) and page path (<code class="font-mono text-xs">page_path</code>).
                     </p>
                     <p class="text-slate-600 mb-3">
+                        Our own usage report records the day, a random session identifier, broad traffic source, sign-in status, page views, tool starts and PDF deliveries. It does not store full referring URLs or IP addresses. We schedule deletion of these events after 30 days.
+                    </p>
+                    <p>
                         <strong>Zero Personal Data in Telemetry:</strong> We enforce in code that no file names, uploaded file contents, pasted resume text, personal names, email addresses, invoice balances, recipient details, or form field inputs are ever transmitted in analytics events. We do not use invasive cross-site advertising pixels or remarketing trackers.
                     </p>
                 </div>

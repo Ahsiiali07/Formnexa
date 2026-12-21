@@ -70,7 +70,7 @@
             </button>
 
             <button type="button" @click="tab = 'invoices'" class="text-left bg-white rounded-2xl border border-[#dfe4df] hover:border-[#184f3a] p-5 shadow-sm transition cursor-pointer">
-                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#68736d]">Invoices &amp; Docs</div>
+                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#68736d]">Invoices &amp; Docs · All time</div>
                 <div class="font-display text-3xl font-extrabold text-[#17211b] mt-1">{{ $stats['invoices_total'] }}</div>
                 <div class="text-[11px] text-[#536058] mt-1">
                     <span class="font-bold text-[#184f3a]">{{ $stats['invoices_paid'] }} Paid</span> &bull; {{ $stats['invoices_pending'] }} Draft/Due
@@ -78,7 +78,7 @@
             </button>
 
             <button type="button" @click="tab = 'resumes'" class="text-left bg-white rounded-2xl border border-[#dfe4df] hover:border-[#7655d7] p-5 shadow-sm transition cursor-pointer">
-                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6142be]">Resumes Built</div>
+                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6142be]">Resumes · All time</div>
                 <div class="font-display text-3xl font-extrabold text-[#17211b] mt-1">{{ $stats['resumes_total'] }}</div>
                 <div class="text-[11px] text-[#536058] mt-1">{{ $stats['resume_templates_count'] }} templates &bull; {{ count(\App\Support\ResumeCatalog::styles()) }} layout styles</div>
             </button>
@@ -117,6 +117,7 @@
 
         {{-- TAB 1: OVERVIEW --}}
         <div x-show="tab === 'overview'" class="space-y-6">
+            @include('admin.analytics', $analytics)
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {{-- Quick Blogs Status Card --}}
                 <div class="lg:col-span-7 bg-white rounded-3xl border border-[#dfe4df] p-6 shadow-sm space-y-4">
@@ -513,6 +514,9 @@
                                     <tr class="hover:bg-[#fbfbf7]/80">
                                         <td class="px-5 py-3.5 whitespace-nowrap">
                                             <div class="font-bold text-[#17211b]">#{{ $inv->invoice_number }}</div>
+                                            @foreach($analytics['flags']['invoices'][$inv->id] ?? [] as $flag)
+                                                <div class="text-xs font-bold text-amber-700">{{ $flag }}</div>
+                                            @endforeach
                                             <div class="text-[11px] text-[#68736d]">{{ $inv->invoice_title }} &bull; {{ $inv->created_at?->format('M j, Y') }}</div>
                                         </td>
                                         <td class="px-4 py-3.5 text-xs text-[#46534b] max-w-xs truncate">
@@ -588,6 +592,9 @@
                                     <tr class="hover:bg-[#fbfbf7]/80">
                                         <td class="px-5 py-3.5">
                                             <div class="font-bold text-[#17211b]">{{ $res->title }}</div>
+                                            @foreach($analytics['flags']['resumes'][$res->id] ?? [] as $flag)
+                                                <div class="text-xs font-bold text-amber-700">{{ $flag }}</div>
+                                            @endforeach
                                             <div class="text-[11px] text-[#68736d]">{{ $res->created_at?->diffForHumans() }}</div>
                                         </td>
                                         <td class="px-4 py-3.5 text-xs text-[#46534b]">
