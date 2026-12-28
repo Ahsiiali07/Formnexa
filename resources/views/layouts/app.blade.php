@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth bg-[#ffffff]">
 <head>
     @if(!app()->environment('testing') && !(auth()->user()?->is_admin ?? false) && !request()->is('admin*', 'blog-studio*', 'login', 'signup', 'register', 'verify-otp', 'forgot-password', 'reset-password', 'account/*', 'history', 'resume/*', 'invoice/*'))
-        <script>(function(s){s.dataset.zone='12586354',s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+        <script src="https://quge5.com/88/tag.min.js" data-zone="328496" async data-cfasync="false"></script>
     @endif
     @php
         $gtmId = config('services.gtm.id', 'GTM-53575H77');
