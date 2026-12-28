@@ -1,4 +1,8 @@
 {
+  "__commonjsHelpers-Cpj98o6Y.js": {
+    "file": "assets/_commonjsHelpers-Cpj98o6Y.js",
+    "name": "_commonjsHelpers"
+  },
   "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-italic.woff": {
     "file": "assets/dm-sans-latin-400-italic-i6QPgQBE.woff",
     "src": "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-italic.woff"
@@ -127,8 +131,17 @@
     "file": "assets/playfair-display-latin-700-normal-CuDiGg7c.woff2",
     "src": "node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2"
   },
+  "node_modules/pdf-lib/es/index.js": {
+    "file": "assets/es-ef-OvPvp.js",
+    "name": "es",
+    "src": "node_modules/pdf-lib/es/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers-Cpj98o6Y.js"
+    ]
+  },
   "resources/css/app.css": {
-    "file": "assets/app-Dmqm9rAR.css",
+    "file": "assets/app-C-3VzBVC.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -138,18 +151,22 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Dlm8GzfA.js",
+    "file": "assets/app-DXLKtbY9.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
+      "node_modules/pdf-lib/es/index.js",
       "resources/js/pdf-tools.js"
     ]
   },
   "resources/js/pdf-tools.js": {
-    "file": "assets/pdf-tools-DVAkndFQ.js",
+    "file": "assets/pdf-tools-Du29y9yU.js",
     "name": "pdf-tools",
     "src": "resources/js/pdf-tools.js",
-    "isDynamicEntry": true
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers-Cpj98o6Y.js"
+    ]
   }
 }

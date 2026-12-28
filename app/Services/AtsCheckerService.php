@@ -118,6 +118,7 @@ class AtsCheckerService
 
         return [
             'success' => true,
+            'extracted_text' => $resumeText,
             'file_name' => $fileName,
             'overall_score' => $overallScore,
             'grade' => $grade,

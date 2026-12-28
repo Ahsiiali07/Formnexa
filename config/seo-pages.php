@@ -3,6 +3,16 @@
 $d = '2026-11-19';
 
 return [
+    'notice-period-calculator' => [
+        'title' => 'Notice Period Calculator | Last Working Day | Formnexa',
+        'description' => 'Calculate a final day using calendar or working days. Choose weekends, exclude dates and use the result in your resignation letter.',
+        'updated' => '2026-12-28',
+    ],
+    'resume-pdf-compressor' => [
+        'title' => 'Resume PDF Compressor | Check 200 KB, 500 KB & 1 MB',
+        'description' => 'Optimize resume PDF structure in your browser while keeping text. Compare the result with an upload limit and download the smaller file.',
+        'updated' => '2026-12-28',
+    ],
     '/' => [
         'title' => 'Free Invoice Maker, ATS Resume Builder & PDF Tools | Formnexa',
         'description' => 'Create invoices, build ATS-friendly resumes and convert PDF to Word online. ' . count(\App\Http\Controllers\InvoiceController::$generators) . ' business document tools and ' . count(\App\Support\ConverterCatalog::all()) . ' PDF converters. Free, no watermark.',

@@ -4,6 +4,8 @@
     @php
         $gtmId = config('services.gtm.id', 'GTM-53575H77');
         $trackedToolName = null;
+        if (request()->routeIs('notice.calculator')) $trackedToolName = 'notice-period-calculator';
+        if (request()->routeIs('resume.compressor')) $trackedToolName = 'resume-pdf-compressor';
         if (request()->routeIs('fpsc.photo')) {
             $trackedToolName = 'fpsc-photo-resizer';
         } elseif (request()->routeIs('invoice.studio')) {

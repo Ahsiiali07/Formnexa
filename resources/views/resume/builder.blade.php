@@ -9,6 +9,7 @@
 @endsection
 
 @section('content')
+<div class="max-w-3xl mx-auto px-4 pt-6"><a class="underline" href="{{ route('resume.compressor') }}">Resume file too large? Optimize your PDF</a></div>
 <x-schema.tool name="Free ATS Resume Builder" description="Build an ATS-friendly resume with {{ count($allTemplates) }} modern templates or import your existing PDF or DOCX CV." />
 
 <div x-data="resumeStudio(

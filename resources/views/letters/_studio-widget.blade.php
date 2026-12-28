@@ -288,6 +288,14 @@ function resignationStudio(presetReason = @js($presetReason), presetTone = @js($
 
         init() {
             this.setNoticeDays(presetDays || 14);
+            const value = new URLSearchParams(location.search).get('last_day');
+            if (/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+                const date = new Date(value + 'T12:00:00Z');
+                if (!isNaN(date) && date.toISOString().slice(0,10) === value) {
+                    this.last_day = date.toLocaleDateString('en-US', {timeZone:'UTC', month:'long', day:'numeric', year:'numeric'});
+                    this.regenerateLetter();
+                }
+            }
         },
 
         setNoticeDays(days) {

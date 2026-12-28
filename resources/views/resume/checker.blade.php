@@ -128,6 +128,13 @@
 
         {{-- RESULTS SECTION (Appears when scan completes) --}}
         <div x-show="results" x-cloak class="space-y-8 animate-fadeIn" id="ats-results">
+            <details class="bg-white rounded-2xl border p-6">
+                <summary class="font-bold cursor-pointer">Preview the text Formnexa extracted</summary>
+                <p class="text-sm my-3">Check reading order, dates and missing sections. Other applicant tracking systems may extract text differently.</p>
+                <textarea aria-label="Extracted resume text" readonly rows="14" class="w-full border rounded-xl p-3 text-sm" :value="results?.extracted_text || ''"></textarea>
+                <p class="text-sm">Select and copy the text to compare it with your original resume.</p>
+                <a href="{{ url('/resume-pdf-compressor') }}" class="underline">Reduce a resume PDF before uploading it</a>
+            </details>
             
             {{-- Hero Score Banner --}}
             <div class="bg-gradient-to-br from-[#184f3a] to-[#0e3124] text-white rounded-3xl p-6 sm:p-8 shadow-xl">

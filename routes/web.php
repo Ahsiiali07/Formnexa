@@ -18,6 +18,8 @@ use Illuminate\Support\Facades\Route;
 
 // Unified Formnexa Homepage (3 Core Flows: Invoices, Resume Builder, PDF Converters)
 Route::post('/usage/interaction', fn () => response('', 200))->middleware('throttle:20,1')->name('usage.interaction');
+Route::view('/notice-period-calculator', 'pages.notice-period-calculator')->name('notice.calculator');
+Route::view('/resume-pdf-compressor', 'pages.resume-pdf-compressor')->name('resume.compressor');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::post('/usage/start/{tool}', \App\Http\Controllers\ToolStartController::class)
     ->middleware('throttle:60,1')->name('usage.start');

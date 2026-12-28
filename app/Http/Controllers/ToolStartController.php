@@ -12,7 +12,7 @@ class ToolStartController
         $allowed = [
             'resume-builder', 'ats-resume-checker', 'ats-resume-converter',
             'resignation-letter-generator', 'paystub-generator', 'salary-slip-generator',
-            'fpsc-photo-resizer',
+            'fpsc-photo-resizer', 'notice-period-calculator', 'resume-pdf-compressor',
             ...array_column(InvoiceController::$generators, 'slug'),
             ...array_column(ConverterCatalog::all(), 'slug'),
         ];

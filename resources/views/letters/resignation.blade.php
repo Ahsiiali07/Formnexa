@@ -7,6 +7,7 @@
 />
 
 @section('content')
+<div class="max-w-3xl mx-auto px-4 pt-6"><a class="underline" href="{{ route('notice.calculator') }}">Calculate your last working day before writing your letter</a></div>
 <div class="min-h-screen bg-[#fafbfa] text-[#17211b] py-8 sm:py-12"
      x-data="resignationStudio('new_job', 'grateful', 14)"
      x-cloak>
