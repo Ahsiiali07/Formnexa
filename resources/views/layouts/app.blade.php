@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth bg-[#ffffff]">
 <head>
-    @if(!auth()->check() && !app()->environment('testing') && request()->routeIs('home', 'blog.index', 'blog.category', 'blog.show'))
+    @if(!app()->environment('testing') && !(auth()->user()?->is_admin ?? false) && !request()->is('admin*', 'blog-studio*', 'login', 'signup', 'register', 'verify-otp', 'forgot-password', 'reset-password', 'account/*', 'history', 'resume/*', 'invoice/*'))
         <script>(function(s){s.dataset.zone='12586354',s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
     @endif
     @php
