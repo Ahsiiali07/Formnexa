@@ -14,6 +14,25 @@ class AdminAnalyticsTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_download_quality_separates_interaction_repeats_and_bots(): void
+    {
+        $invoice = Invoice::create(['invoice_number' => 'QUALITY']);
+        $url = "/invoice/{$invoice->uuid}/pdf";
+        $this->get($url)->assertOk();
+        $this->post('/usage/interaction')->assertOk();
+        $this->post('/usage/interaction')->assertOk();
+        $this->get($url)->assertOk();
+        $this->get($url, ['User-Agent' => 'ExampleBot'])->assertOk();
+        $this->assertSame(1, DB::table('usage_events')->where('event', 'interact')->count());
+        foreach (['pdf_unverified', 'pdf_engaged', 'pdf_bot'] as $event) {
+            $this->assertSame(1, DB::table('usage_events')->where('event', $event)->count());
+        }
+        $this->assertSame(2, DB::table('usage_events')->where('event', 'pdf_repeat')->count());
+        $this->assertSame(2, DB::table('usage_events')->where('event', 'pdf')->count());
+        $this->actingAs(User::factory()->create(['is_admin' => true]))->get('/admin')
+            ->assertOk()->assertSee('Traffic quality for this period');
+    }
+
     public function test_period_filters_and_csv_export_share_totals_and_daily_dates(): void
     {
         $this->travelTo(now()->setDate(2026, 12, 28)->setTime(10, 0));

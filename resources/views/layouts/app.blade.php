@@ -31,6 +31,21 @@
     <!-- Privacy-Respecting GTM dataLayer Event Helper (GTM loads deferred / after interaction) -->
     <script>
         window.dataLayer = window.dataLayer || [];
+        @if(!auth()->user()?->is_admin)
+        (() => {
+            let sent = false;
+            const confirm = event => {
+                if (sent || !event.isTrusted || document.visibilityState !== 'visible') return;
+                sent = true;
+                fetch(@json(route('usage.interaction', [], false)), {
+                    method: 'POST', keepalive: true,
+                    headers: {'X-CSRF-TOKEN': @json(csrf_token()), 'Accept': 'application/json'}
+                }).catch(() => {});
+            };
+            document.addEventListener('pointerdown', confirm, {passive: true});
+            document.addEventListener('keydown', confirm);
+        })();
+        @endif
         @if($trackedToolName && !auth()->user()?->is_admin)
         let usageStarted = false;
         function recordToolStart() {

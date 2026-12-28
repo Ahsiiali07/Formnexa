@@ -16,7 +16,7 @@ class RecordUsage
         $bot = preg_match('/bot|crawler|spider|slurp|headless|facebookexternalhit|lighthouse/i', $request->userAgent() ?? '');
         $save = $request->attributes->get('document_event');
         if (!$response->isOk() || $request->isMethod('HEAD') || $request->routeIs('admin.*')
-            || $request->user()?->is_admin || $request->prefetch() || ($bot && !$save)) {
+            || $request->user()?->is_admin || $request->prefetch() ) {
             return $response;
         }
 
@@ -25,6 +25,9 @@ class RecordUsage
             $event = $bot && in_array($save, ['create', 'burst'], true) ? 'bot_create' : $save;
             $tool = $request->routeIs('invoice.store') ? 'invoice' :
                 ($request->header('X-Resume-Source') === 'converter' ? 'converter' : 'resume');
+        } elseif ($request->routeIs('usage.interaction')) {
+            $event = 'interact';
+            $tool = null;
         } elseif ($request->routeIs('usage.start')) {
             $event = 'start';
             $tool = $request->route('tool');
@@ -40,6 +43,8 @@ class RecordUsage
             return $response;
         }
 
+        if ($bot && !$save && $event !== 'pdf') return $response;
+
         // A separate random key survives login session rotation. Never log the session cookie.
         $session = $request->session();
         if (!$session->has('usage.visitor')) {
@@ -50,14 +55,33 @@ class RecordUsage
         }
 
         try {
-            DB::table('usage_events')->insert([
+            $record = [
                 'day' => now('Asia/Karachi')->toDateString(),
                 'visitor' => $session->get('usage.visitor'),
                 'source' => $session->get('usage.source'),
                 'registered' => $request->user() !== null,
                 'event' => $event,
                 'tool' => $tool,
-            ]);
+            ];
+            if ($event === 'interact') {
+                if ($session->get('usage.interacted_day') === $record['day']) return $response;
+                $session->put('usage.interacted_day', $record['day']);
+            }
+            if ($event === 'pdf') {
+                $kind = $bot ? 'pdf_bot' : ($session->get('usage.interacted_day') === $record['day'] ? 'pdf_engaged' : 'pdf_unverified');
+                DB::table('usage_events')->insert(array_replace($record, ['event' => $kind]));
+                if ($request->route('uuid')) {
+                    $key = hash('sha256', $tool.'|'.$request->route('uuid'));
+                    $recent = array_filter($session->get('usage.pdf_recent', []), fn ($time) => $time > time() - 600);
+                    if (isset($recent[$key])) {
+                        DB::table('usage_events')->insert(array_replace($record, ['event' => 'pdf_repeat']));
+                    }
+                    $recent[$key] = time();
+                    $session->put('usage.pdf_recent', array_slice($recent, -30, null, true));
+                }
+                if ($bot) return $response;
+            }
+            DB::table('usage_events')->insert($record);
         } catch (\Throwable $error) {
             // A reporting failure must never interrupt a visitor's download.
             report($error);

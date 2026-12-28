@@ -55,6 +55,11 @@ class AdminController extends Controller
             foreach (['invoice.pdf' => 'Invoices & docs', 'resume.pdf' => 'Resumes', 'paystub.pdf' => 'Paystubs & salary slips', 'letter.resignation.pdf' => 'Resignation letters'] as $route => $label) {
                 $write([$label, $report['pdfs'][$route] ?? 0]);
             }
+            $write(['Traffic quality since tracking update', 'Events', 'Sessions']);
+            foreach ($report['quality'] as $event => $row) {
+                $write([$event, $row->total, $row->sessions]);
+            }
+            $write([]);
             fclose($output);
         }, "formnexa-stats-{$start}-to-{$end}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
     }

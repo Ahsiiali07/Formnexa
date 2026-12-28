@@ -1,7 +1,7 @@
 @php
     $today = $days[array_key_last($days)];
     $cards = [
-        'sessions' => 'Visitor sessions', 'views' => 'Page views',
+        'sessions' => 'Recorded sessions', 'views' => 'Page views',
         'invoices' => 'Invoices & docs', 'resumes' => 'Resumes', 'downloads' => 'PDF downloads',
     ];
 @endphp
@@ -110,6 +110,14 @@
             <p>Signing in can place a session in both rows. Records use current ownership.</p>
         </div>
     </div>
+    <h3>Traffic quality for this period</h3>
+    <table><tbody>
+        <tr><td>Sessions with browser interaction</td><td>{{ $quality['interact']->sessions ?? 0 }}</td></tr>
+        @foreach(['pdf_engaged' => 'PDFs after browser interaction that day', 'pdf_unverified' => 'PDFs without confirmed interaction', 'pdf_bot' => 'PDFs with bot-like browser identifiers', 'pdf_repeat' => 'Same document requested again within 10 minutes'] as $key => $label)
+            <tr><td>{{ $label }}</td><td>{{ $quality[$key]->total ?? 0 }}</td></tr>
+        @endforeach
+    </tbody></table>
+    <p>These measurements start with this update. Browser interaction is a signal of human activity, not proof of a unique person. Direct downloads and blocked JavaScript can lack the signal. Repeats overlap other PDF categories. Historical requests cannot be classified retrospectively. Bot-identified downloads are excluded from the main totals.</p>
     <h3>Document review · Last {{ $period }} days</h3>
     <div style="overflow-x:auto">
         <table>

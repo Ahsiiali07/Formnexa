@@ -18,6 +18,8 @@ class AdminAnalytics
         $events = DB::table('usage_events')->whereBetween('day', [$start->toDateString(), $today->toDateString()]);
         $saves = (clone $events)->whereIn('event', ['create', 'burst', 'bot_create', 'retry', 'update'])
             ->selectRaw('tool, event, COUNT(*) AS total')->groupBy('tool', 'event')->get();
+        $quality = (clone $events)->whereIn('event', ['interact', 'pdf_engaged', 'pdf_unverified', 'pdf_bot', 'pdf_repeat'])
+            ->selectRaw('event, COUNT(*) AS total, COUNT(DISTINCT visitor) AS sessions')->groupBy('event')->get()->keyBy('event');
         $trafficEvents = ['view', 'start', 'pdf'];
         $events->whereIn('event', $trafficEvents);
         $firstDay = DB::table('usage_events')->whereIn('event', $trafficEvents)->min('day');
@@ -76,7 +78,7 @@ class AdminAnalytics
             $review[$type] = collect($rows)->flatten()->countBy();
         }
 
-        return compact('period', 'week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs', 'review', 'saves');
+        return compact('period', 'week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs', 'review', 'saves', 'quality');
     }
 
     private function flags(iterable $invoices, iterable $resumes): array
