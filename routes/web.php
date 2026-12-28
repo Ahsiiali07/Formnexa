@@ -156,6 +156,7 @@ Route::middleware(['auth', 'noindex'])->group(function () {
 // Admin Dashboard & Module Management (Blogs Add/Edit/Active/Delete + Invoices, Resumes, Users, SEO)
 Route::middleware(['auth', 'admin', 'noindex'])->group(function () {
     Route::get('/admin', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+    Route::get('/admin/analytics/export', [AdminController::class, 'exportAnalytics'])->name('admin.analytics.export');
     Route::get('/admin/blogs/create', [AdminController::class, 'createBlog'])->name('admin.blogs.create');
     Route::post('/admin/blogs', [AdminController::class, 'storeBlog'])->name('admin.blogs.store');
     Route::get('/admin/blogs/{post:id}/edit', [AdminController::class, 'editBlog'])->name('admin.blogs.edit');

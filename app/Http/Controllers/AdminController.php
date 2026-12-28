@@ -21,12 +21,51 @@ use Illuminate\View\View;
 
 class AdminController extends Controller
 {
+    private function analyticsPeriod(Request $request): int
+    {
+        $validated = $request->validate(['days' => ['sometimes', 'integer', Rule::in([7, 14, 28])]]);
+
+        return (int) ($validated['days'] ?? 7);
+    }
+
+    public function exportAnalytics(Request $request): \Symfony\Component\HttpFoundation\StreamedResponse
+    {
+        $period = $this->analyticsPeriod($request);
+        $report = app(\App\Services\AdminAnalytics::class)->report(collect(), collect(), $period);
+        $start = array_key_first($report['days']);
+        $end = array_key_last($report['days']);
+
+        return response()->streamDownload(function () use ($report, $start, $end) {
+            $output = fopen('php://output', 'w');
+            $write = static fn (array $row) => fputcsv($output, $row, ',', '"', '');
+            $write(['Formnexa usage statistics', $start, $end, 'Asia/Karachi', 'Includes today so far']);
+            $write(['Period totals', 'Visitor sessions', 'Page views', 'PDF downloads', 'Invoices & docs', 'Resumes']);
+            $totals = $report['week'];
+            $write(['Total', $totals['sessions'] ?? 0, $totals['views'] ?? 0, $totals['downloads'] ?? 0, $totals['invoices'], $totals['resumes']]);
+            $write(['Sessions are deduplicated across the selected period; daily sessions may not sum to the total.']);
+            $write([]);
+            $write(['Date (Pakistan time)', 'Traffic tracked', 'Visitor sessions', 'Page views', 'PDF downloads', 'Invoices & docs', 'Resumes']);
+            foreach ($report['days'] as $date => $day) {
+                $write([$date, $day['tracked'] ? 'Yes' : 'No',
+                    $day['tracked'] ? $day['sessions'] : '', $day['tracked'] ? $day['views'] : '',
+                    $day['tracked'] ? $day['downloads'] : '', $day['invoices'], $day['resumes']]);
+            }
+            $write([]);
+            $write(['Document type', 'PDF downloads']);
+            foreach (['invoice.pdf' => 'Invoices & docs', 'resume.pdf' => 'Resumes', 'paystub.pdf' => 'Paystubs & salary slips', 'letter.resignation.pdf' => 'Resignation letters'] as $route => $label) {
+                $write([$label, $report['pdfs'][$route] ?? 0]);
+            }
+            fclose($output);
+        }, "formnexa-stats-{$start}-to-{$end}.csv", ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
     /**
      * Unified Admin Dashboard showing Blogs (Add/Edit/Active/Inactive/Delete)
      * plus all Website Modules data (Invoices, Business Docs, Resumes, Users, Tools & SEO).
      */
     public function dashboard(Request $request): View
     {
+        $period = $this->analyticsPeriod($request);
         $activeTab = (string) $request->query('tab', 'overview');
         $blogStatus = (string) $request->query('blog_status', 'all');
         $blogSearch = trim((string) $request->query('blog_q', ''));
@@ -135,7 +174,7 @@ class AdminController extends Controller
         $indexNow = app(IndexNowService::class);
 
         return view('admin.dashboard', [
-            'analytics' => app(\App\Services\AdminAnalytics::class)->report($invoices, $resumes),
+            'analytics' => app(\App\Services\AdminAnalytics::class)->report($invoices, $resumes, $period),
             'activeTab' => $activeTab,
             'blogStatus' => $blogStatus,
             'blogSearch' => $blogSearch,

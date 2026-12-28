@@ -11,10 +11,10 @@ use Illuminate\Support\Facades\DB;
 
 class AdminAnalytics
 {
-    public function report(Collection $invoices, Collection $resumes): array
+    public function report(Collection $invoices, Collection $resumes, int $period = 7): array
     {
         $today = now('Asia/Karachi')->startOfDay()->toImmutable();
-        $start = $today->subDays(6);
+        $start = $today->subDays($period - 1);
         $events = DB::table('usage_events')->whereBetween('day', [$start->toDateString(), $today->toDateString()]);
         $saves = (clone $events)->whereIn('event', ['create', 'burst', 'bot_create', 'retry', 'update'])
             ->selectRaw('tool, event, COUNT(*) AS total')->groupBy('tool', 'event')->get();
@@ -76,7 +76,7 @@ class AdminAnalytics
             $review[$type] = collect($rows)->flatten()->countBy();
         }
 
-        return compact('week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs', 'review', 'saves');
+        return compact('period', 'week', 'days', 'sources', 'tools', 'audience', 'owners', 'flags', 'pdfs', 'review', 'saves');
     }
 
     private function flags(iterable $invoices, iterable $resumes): array

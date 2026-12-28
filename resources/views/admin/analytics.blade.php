@@ -17,14 +17,28 @@
     .usage table {width:100%;text-align:right;font-variant-numeric:tabular-nums}
     .usage th,.usage td {padding:6px 3px;border-bottom:1px solid #edf1ed}
     .usage tr > :first-child {text-align:left}
-    .usage-chart {display:flex;gap:5px;text-align:center;justify-content:space-between}
-    .usage-chart > div {flex:1;min-width:0}
+    .usage-heading,.usage-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .usage-actions {gap:6px}
+    .usage-actions a {padding:8px 12px;border:1px solid #dbe4dc;border-radius:10px;font-weight:700;white-space:nowrap}
+    .usage-actions a:hover {background:#e8f7ed}
+    .usage-actions a[aria-current="true"],.usage-actions .usage-export {background:#184f3a;color:white;border-color:#184f3a}
+    .usage-grid > div {min-width:0}
+    .usage-chart {display:flex;gap:5px;text-align:center;justify-content:space-between;overflow-x:auto;padding-bottom:6px}
+    .usage-chart > div {flex:1;min-width:42px}
     .usage-chart span {display:flex;align-items:end;height:80px;background:#f6f8f6;border-bottom:1px solid #d6e1da;margin:5px 0}
     .usage-chart i {width:100%;border-radius:5px 5px 0 0}
     .usage-chart small {display:block;font-size:11px}
 </style>
 <section class="usage" aria-label="Usage analytics">
-    <h2>Last 7 days</h2>
+    <div class="usage-heading">
+        <h2>Last {{ $period }} days</h2>
+        <nav class="usage-actions" aria-label="Analytics period and export">
+            @foreach([7, 14, 28] as $option)
+                <a href="{{ route('admin.dashboard', ['days' => $option]) }}" aria-current="{{ $period === $option ? 'true' : 'false' }}">{{ $option }} days</a>
+            @endforeach
+            <a class="usage-export" href="{{ route('admin.analytics.export', ['days' => $period]) }}">Export CSV</a>
+        </nav>
+    </div>
     <p>{{ $days[array_key_first($days)]['label'] }} – {{ $today['label'] }} · Includes today so far · Pakistan time</p>
     <div class="usage-grid usage-cards">
         @foreach($cards as $key => $label)
@@ -34,7 +48,7 @@
         @endforeach
     </div>
     @if(!$week['sessions'])
-        <p>No visits recorded this week. Saved records are counted separately.</p>
+        <p>No visits recorded in this period. Saved records are counted separately.</p>
     @endif
     @if(!$days[array_key_first($days)]['tracked'])
         <p>A dash marks dates before the first recorded visit. Traffic totals only cover tracked days.</p>
@@ -96,7 +110,7 @@
             <p>Signing in can place a session in both rows. Records use current ownership.</p>
         </div>
     </div>
-    <h3>Document review · Last 7 days</h3>
+    <h3>Document review · Last {{ $period }} days</h3>
     <div style="overflow-x:auto">
         <table>
             <thead><tr><th>Saved records</th><th>Total</th><th>Sample identity</th><th>Empty details</th><th>Possible repeats</th><th>Within 60s</th></tr></thead>
@@ -115,7 +129,7 @@
     </div>
     <p>Flags can overlap. Repeats match invoice number, type, parties, currency and total, or identical resume content, under the same account or among guests. Different guests can use the same template. The last column shows the subset saved within a minute of the previous match.</p>
     <div style="margin:18px 0;overflow-x:auto">
-        <h3>Web save activity · Last 7 days</h3>
+        <h3>Web save activity · Last {{ $period }} days</h3>
         <table>
             <thead><tr><th>Source</th><th>New</th><th>Edits</th><th>Retries prevented</th><th>Rapid creates</th><th>Bot indicators</th></tr></thead>
             <tbody>

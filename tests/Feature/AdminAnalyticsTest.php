@@ -14,6 +14,47 @@ class AdminAnalyticsTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_period_filters_and_csv_export_share_totals_and_daily_dates(): void
+    {
+        $this->travelTo(now()->setDate(2026, 12, 28)->setTime(10, 0));
+        foreach ([0, 6, 7, 13, 14, 27, 28] as $offset) {
+            foreach (['view', 'pdf'] as $event) {
+                DB::table('usage_events')->insert([
+                    'day' => now('Asia/Karachi')->subDays($offset)->toDateString(),
+                    'visitor' => (string) \Illuminate\Support\Str::uuid(),
+                    'source' => 'Direct / unknown', 'registered' => false,
+                    'event' => $event, 'tool' => $event === 'pdf' ? 'invoice.pdf' : null,
+                ]);
+            }
+        }
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        foreach ([7 => 2, 14 => 4, 28 => 6] as $period => $count) {
+            $response = $this->get("/admin?days={$period}")->assertOk()
+                ->assertSee("Last {$period} days")->assertSee('Export CSV');
+            $report = $response->viewData('analytics');
+            $this->assertCount($period, $report['days']);
+            $this->assertEquals($count, $report['week']['downloads']);
+            $this->assertEquals($count * 2, $report['week']['sessions']);
+            $start = now('Asia/Karachi')->subDays($period - 1)->toDateString();
+            $export = $this->get("/admin/analytics/export?days={$period}")->assertOk()
+                ->assertDownload("formnexa-stats-{$start}-to-2026-12-28.csv");
+            $rows = array_map(static fn ($line) => str_getcsv($line, ',', '"', ''), explode("\n", trim($export->streamedContent())));
+            $this->assertSame(['Total', (string) ($count * 2), (string) $count, (string) $count, '0', '0'], $rows[2]);
+            $this->assertSame($start, $rows[6][0]);
+            $this->assertSame('2026-12-28', $rows[5 + $period][0]);
+        }
+        $this->get('/admin')->assertOk()->assertSee('Last 7 days');
+        $this->getJson('/admin?days=365')->assertUnprocessable();
+        $this->getJson('/admin/analytics/export?days=365')->assertUnprocessable();
+    }
+
+    public function test_analytics_export_requires_admin_access(): void
+    {
+        $this->get('/admin/analytics/export')->assertRedirect('/login');
+        $this->actingAs(User::factory()->create(['is_admin' => false]))
+            ->get('/admin/analytics/export')->assertForbidden();
+    }
+
     public function test_draft_retries_are_scoped_to_one_session_and_do_not_merge_changed_content(): void
     {
         $this->travelTo(now()->setTime(10, 0));
