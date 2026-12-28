@@ -1,23 +1,43 @@
 @extends('layouts.app')
 @section('content')
-<section class="max-w-3xl mx-auto px-4 py-12 space-y-6">
-<h1 class="text-3xl font-bold">Notice Period Calculator</h1>
-<p>Calculate a final day from your notice date. Confirm the result with your employer before using it in a resignation letter.</p>
-<form id="notice-form" class="bg-white border rounded-2xl p-6 space-y-4">
-<label class="block">Notice date <input type="date" name="start" required class="border rounded p-2"></label>
-<label class="block">Days <input type="number" name="days" value="30" min="1" max="365" required list="presets" class="border rounded p-2"></label>
+<section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-7">
+<header class="max-w-2xl">
+<span class="inline-flex items-center rounded-full bg-[#e8f7ed] px-3 py-1 text-xs font-bold text-[#184f3a]">Free date calculator</span>
+<h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#17211b] mt-3">Notice Period Calculator</h1>
+<p class="text-[#536058] leading-relaxed mt-3">Calculate a possible final day from your notice date. Check the result against your contract and confirm it with your employer.</p>
+</header>
+<form id="notice-form" class="bg-white border border-[#dfe4df] rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
+<div class="grid sm:grid-cols-2 gap-5">
+<label class="block text-sm font-bold text-[#34423a]">Notice date
+<input type="date" name="start" required class="mt-2 block w-full rounded-xl border-[#cbd5ce] focus:border-[#184f3a] focus:ring-[#184f3a]">
+</label>
+<label class="block text-sm font-bold text-[#34423a]">Notice period in days
+<input type="number" name="days" min="1" max="365" value="30" required list="presets" inputmode="numeric" class="mt-2 block w-full rounded-xl border-[#cbd5ce] focus:border-[#184f3a] focus:ring-[#184f3a]">
 <datalist id="presets"><option value="7"><option value="14"><option value="15"><option value="30"><option value="60"><option value="90"></datalist>
-<label class="block">Count <select name="mode" class="border p-2"><option value="calendar">Calendar days</option><option value="working">Working days</option></select></label>
-<label class="block">Weekend for working days <select name="weekend" class="border p-2"><option value="0,6">Saturday and Sunday</option><option value="0">Sunday only</option><option value="5,6">Friday and Saturday</option><option value="">No exclusions</option></select></label>
-<label class="block">Excluded dates for working days <textarea name="holidays" placeholder="2027-01-01, 2027-01-04" class="block w-full border p-2"></textarea></label>
-<label class="block"><input type="checkbox" name="include"> Count the notice date as day one</label>
-<button class="bg-[#184f3a] text-white rounded-xl px-6 py-3">Calculate final day</button>
-<p id="notice-result" role="status"></p><a hidden id="letter-link" class="underline font-bold">Use this date in my resignation letter</a>
+</label>
+<label class="block text-sm font-bold text-[#34423a]">Count
+<select name="mode" class="mt-2 block w-full rounded-xl border-[#cbd5ce] focus:border-[#184f3a] focus:ring-[#184f3a]"><option value="calendar">Calendar days</option><option value="working">Working days</option></select>
+</label>
+<label class="block text-sm font-bold text-[#34423a]">Weekend to skip in working-day mode
+<select name="weekend" class="mt-2 block w-full rounded-xl border-[#cbd5ce] focus:border-[#184f3a] focus:ring-[#184f3a]"><option value="0,6">Saturday and Sunday</option><option value="0">Sunday only</option><option value="5,6">Friday and Saturday</option><option value="">No weekend days</option></select>
+</label>
+<label class="block text-sm font-bold text-[#34423a] sm:col-span-2">Optional dates to skip
+<textarea name="holidays" rows="2" placeholder="YYYY-MM-DD, for example 2027-01-01" class="mt-2 block w-full rounded-xl border-[#cbd5ce] focus:border-[#184f3a] focus:ring-[#184f3a]"></textarea>
+<span class="mt-1 block text-xs font-normal text-[#68736d]">Used only in working-day mode. Public holidays are not added automatically.</span>
+</label>
+</div>
+<label class="flex items-start gap-3 text-sm text-[#34423a]"><input name="include" type="checkbox" class="mt-1 rounded border-[#aebbb1] text-[#184f3a] focus:ring-[#184f3a]">Count the notice date as day one</label>
+<div class="border-t border-[#e8eee9] pt-5">
+<button class="rounded-xl bg-[#184f3a] hover:bg-[#123e2d] px-6 py-3 text-white font-bold">Calculate final day</button>
+<p id="notice-result" role="status" aria-live="polite" class="mt-4 font-bold text-[#17211b]"></p>
+<a hidden id="letter-link" class="mt-3 rounded-xl bg-[#e8f7ed] px-4 py-3 font-bold text-[#184f3a]">Use this date in my resignation letter →</a>
+</div>
 </form>
-<h2 class="text-xl font-bold">How the date is counted</h2>
-<p>The default starts the day after notice. Fourteen calendar days after December 28 ends January 11. Including December 28 gives January 10. Calendar mode includes weekends and holidays. Working-day mode skips only the weekend and dates you choose. Public holidays are not added automatically.</p>
-<p>This tool calculates dates. It does not determine contractual notice requirements. If the period ends on a weekend, confirm your employment end date and final attendance date with your employer.</p>
-<a href="{{ url('/resignation-letter-generator') }}" class="underline">Write a resignation letter</a>
+<section class="bg-[#fbfbf7] border border-[#e5e9e4] rounded-3xl p-6 sm:p-8 space-y-3">
+<h2 class="font-display text-xl font-extrabold text-[#17211b]">How the date is counted</h2>
+<p class="text-sm text-[#536058] leading-relaxed">The default counts from the day after notice. Fourteen calendar days after December 28 ends January 11. Counting December 28 as day one ends January 10. Calendar mode includes weekends and holidays. Working-day mode skips only the weekend and dates you enter.</p>
+<p class="text-sm text-[#536058] leading-relaxed">This tool calculates dates. It does not determine contractual notice requirements. Confirm the relevant final employment and attendance dates with your employer.</p>
+</section>
 </section>
 <script src="{{ asset('js/notice-calculator.js') }}" defer></script>
 @endsection
