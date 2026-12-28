@@ -131,14 +131,15 @@
                         Strict Zero-Sale Commitment & Sharing
                     </h2>
                     <p class="text-slate-600 mb-3">
-                        <strong>We will never sell, rent, license, or barter your personal information or financial data to any third party for marketing, advertising, or data-brokering purposes.</strong>
+                        <strong>Formnexa does not sell or barter your personal or financial information.</strong> Public pages may load advertising from Monetag. Monetag operates that service under its own privacy policy and may process browsing and device data to deliver ads and detect fraud.
                     </p>
                     <p class="text-slate-600 mb-3">
-                        We only share data with trusted infrastructure providers under strict confidentiality agreements:
+                        Formnexa shares information only as needed for the services described here, including these providers:
                     </p>
                     <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-600 pl-2">
                         <li><strong>Infrastructure & Hosting:</strong> Secure cloud servers hosting the application and executing PDF compilation.</li>
                         <li><strong>Transactional Email Services:</strong> Encrypted email relay providers used strictly to dispatch requested invoices.</li>
+                        <li><strong>Advertising:</strong> Monetag may receive the page URL, referral URL, IP address, country or approximate area, browser and operating system details when its ads load. See the <a href="https://monetag.com/privacy/" class="text-teal-600 hover:underline" target="_blank" rel="noopener noreferrer">Monetag Privacy Policy</a> for its handling and available choices.</li>
                         <li><strong>Legal Requirements:</strong> We may disclose information if required to do so by a binding court order, valid legal warrant, or applicable statute.</li>
                     </ul>
                 </div>
@@ -198,8 +199,8 @@
                     <p class="text-slate-600 mb-3">
                         Our own usage report records the day, a random session identifier, broad traffic source, sign-in status, page views, tool starts, PDF deliveries and document save activity, including retries, rapid saves, browser interaction, repeat downloads and bot indicators. It does not store full referring URLs, browser identifiers, document contents or IP addresses. We schedule deletion of these events after 30 days.
                     </p>
-                    <p>
-                        <strong>Zero Personal Data in Telemetry:</strong> We enforce in code that no file names, uploaded file contents, pasted resume text, personal names, email addresses, invoice balances, recipient details, or form field inputs are ever transmitted in analytics events. We do not use invasive cross-site advertising pixels or remarketing trackers.
+                    <p class="text-slate-600">
+                        <strong>Formnexa analytics:</strong> No file names, uploaded file contents, pasted resume text, personal names, email addresses, invoice balances, recipient details, or form field inputs are sent in our analytics events. Separately, the Monetag ad tag can collect the browsing and device details listed above when it runs on a public page. For Monetag’s processing and choices, read its <a href="https://monetag.com/privacy/" class="text-teal-600 hover:underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
                     </p>
                 </div>
 
