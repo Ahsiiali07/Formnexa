@@ -145,6 +145,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="pdf-worker-url" content="{{ asset('vendor/pdfjs/pdf.worker.min.mjs') }}">
+    <meta name="saashub-verification" content="jyjmq16vakqa" />
     @include('partials.seo-head')
 
     <!-- Favicon & Touch Icons (Formnexa Forest Green Brand Mark) -->
