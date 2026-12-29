@@ -111,6 +111,7 @@
         </div>
     </div>
     <h3>Traffic quality for this period</h3>
+<p><strong>{{ $quality['interact']->sessions ?? 0 }} sessions had recorded browser interaction.</strong> This count covers available interaction tracking only. It is not comparable with older untracked dates. PDF deliveries and document creation counts may include repeat activity and are not unique users.</p>
     <table><tbody>
         <tr><td>Sessions with browser interaction</td><td>{{ $quality['interact']->sessions ?? 0 }}</td></tr>
         @foreach(['pdf_engaged' => 'PDFs after browser interaction that day', 'pdf_unverified' => 'PDFs without confirmed interaction', 'pdf_bot' => 'PDFs with bot-like browser identifiers', 'pdf_repeat' => 'Same document requested again within 10 minutes'] as $key => $label)

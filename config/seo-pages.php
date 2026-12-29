@@ -3,6 +3,8 @@
 $d = '2026-11-19';
 
 return [
+    'signature-resizer' => ['title' => 'Signature Resizer - Set Dimensions and KB Limit | Formnexa', 'description' => 'Resize a signature image to a chosen width, height and file limit. Preview and download JPEG.'],
+    'ppsc-photo-resizer' => ['title' => 'PPSC Photo Resizer - Prepare Application JPEG | Formnexa', 'description' => 'Prepare an application photo with custom dimensions and maximum file size. Preview and download JPEG.'],
     'notice-period-calculator' => [
         'title' => 'Notice Period Calculator | Last Working Day | Formnexa',
         'description' => 'Calculate a final day using calendar or working days. Choose weekends, exclude dates and use the result in your resignation letter.',

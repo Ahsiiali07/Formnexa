@@ -16,6 +16,9 @@ use App\Support\ConverterCatalog;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
+Route::view('/signature-resizer', 'pages.signature-resizer')->name('signature.resizer');
+Route::view('/ppsc-photo-resizer', 'pages.ppsc-photo-resizer')->name('ppsc.photo');
+
 // Unified Formnexa Homepage (3 Core Flows: Invoices, Resume Builder, PDF Converters)
 Route::post('/usage/interaction', fn () => response('', 200))->middleware('throttle:20,1')->name('usage.interaction');
 Route::view('/notice-period-calculator', 'pages.notice-period-calculator')->name('notice.calculator');

@@ -5,5 +5,5 @@
         <a class="underline py-2" href="/ats-resume-checker">Check resume text and formatting</a>
         <a class="underline py-2" href="/resume-builder">Build and edit your resume</a>
         <a class="underline py-2" href="/resume-templates/pakistan-cv">Pakistani CV template</a>
-    </div>
+    <a class="underline py-2" href="/signature-resizer">Resize your signature</a><a class="underline py-2" href="/ppsc-photo-resizer">Prepare a PPSC photo</a></div>
 </nav>

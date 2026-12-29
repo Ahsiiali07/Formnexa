@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+<section class="max-w-5xl mx-auto px-4 py-6"><h2 class="text-xl font-bold">Prepare a clear Pakistan job application</h2><p>Match your CV to the vacancy. Include contact details, relevant qualifications, employment dates and examples of your work. For a first job, use projects and internships to demonstrate skills. Check the employer's instructions before including a photo or identity details.</p><p>Use a readable layout and review the exported text. A template cannot guarantee shortlisting or an ATS score.</p><p><a class="underline" href="/signature-resizer">Resize your signature</a> or <a class="underline" href="/ppsc-photo-resizer">prepare your PPSC application photo</a> when the form requests them.</p></section>
+
 @php
     $c = $template['preset_content'] ?? [];
     $p = $c['personal'] ?? [];
