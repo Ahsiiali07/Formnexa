@@ -714,6 +714,16 @@
         </div>
     </footer>
 
+    @if(request()->routeIs('resume.builder', 'resume.ats_converter', 'resume.checker', 'resume.templates.pakistan', 'convert.pdf_to_ats'))
+        @include('partials.career-next-steps')
+    @endif
+    <style>
+        @media (max-width: 640px) {
+            main input:not([type=checkbox]):not([type=radio]), main select, main textarea { font-size: 16px; max-width: 100%; }
+            main { min-width: 0; overflow-wrap: break-word; }
+            main img { max-width: 100%; height: auto; }
+        }
+    </style>
     @stack('scripts')
 </body>
 </html>

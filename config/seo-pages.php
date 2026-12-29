@@ -32,7 +32,7 @@ return [
     ],
     'receipt-generator' => [
         'title' => 'Free Receipt Generator – Payment Receipts | Formnexa',
-        'description' => 'Create a clean payment receipt in seconds. Add line items, tax and payment methods, then download an instant PDF. 100% free with zero watermark.',
+        'description' => 'Make a payment receipt with your business name, items, amount paid and payment method. Preview and download a free PDF without a watermark.',
         'updated' => $d,
     ],
     'quote-generator' => [
@@ -88,7 +88,7 @@ return [
 
     // ---------- Resume ----------
     'resume-builder' => [
-        'title' => 'Free ATS Resume Builder: Create a CV Online | Formnexa',
+        'title' => 'Free Resume Builder ? Download PDF or Word | Formnexa',
         'description' => 'Build an ATS-friendly resume online for free. Pick a template, fill in your details, download as PDF or Word.',
         'updated' => $d,
     ],
