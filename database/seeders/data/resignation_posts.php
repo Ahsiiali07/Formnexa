@@ -7,8 +7,8 @@ return [
         'category' => 'business-docs',
         'category_label' => 'Business Operations',
         'focus_keyword' => 'how to write a resignation letter',
-        'meta_title' => 'How to Write a Resignation Letter (With Examples)',
-        'meta_description' => 'Learn how to write a polite, clear resignation letter in 5 simple steps. Includes structure rules, dos and don’ts, and a ready sample.',
+        'meta_title' => 'How to Write a Resignation Letter (Steps & Example)',
+        'meta_description' => 'Write a clear resignation letter with your notice date, final working day, and a polite handover offer. See a simple example and common mistakes to avoid.',
         'featured_tool_route' => 'letter.resignation',
         'featured_tool_label' => 'Create Your Resignation Letter Free (PDF & Word)',
         'reading_time_minutes' => 6,
@@ -17,6 +17,10 @@ return [
         'published_at' => now()->subHours(4),
         'content' => <<<'MD'
 A well-written **resignation letter** is short, polite, and clear: it confirms your intention to leave your role, states your exact final working day, offers reasonable handover help, and includes a brief thank-you where appropriate. If you want clean formatting without fighting Word margins, you can generate and download one in under a minute using Formnexa's [free resignation letter generator](/resignation-letter-generator) in PDF or Word format.
+
+### What should I include in a resignation letter?
+
+Include the date, your manager or employer's name, a clear statement that you are resigning, your role, your intended final working day, and a short offer to help with handover. Keep the tone professional, save a copy, and check your contract or workplace policy for the notice period before choosing the date.
 
 Because your resignation letter goes directly into your permanent Human Resources personnel file, keeping the tone calm, brief, and respectful protects your professional reputation and future job references regardless of your reason for leaving.
 

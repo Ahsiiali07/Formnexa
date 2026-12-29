@@ -274,8 +274,8 @@ MD,
         'category' => 'invoicing',
         'category_label' => 'Invoicing & Payroll',
         'focus_keyword' => 'how to make pay stubs for employees',
-        'meta_title' => 'Create Payroll Records & Pay Stubs + Free Excel Template',
-        'meta_description' => 'Learn how to create payroll records with a worked example and a free Excel payroll register. Record gross pay, deductions and net pay, then create a pay stub.',
+        'meta_title' => 'How to Create Payroll Records for Employees (Small Business Guide)',
+        'meta_description' => 'Create accurate employee payroll records with a simple register. Learn what to collect, how to record gross pay and deductions, calculate net pay, and retain pay stubs.',
         'featured_tool_route' => 'paystub.studio',
         'featured_tool_label' => 'Create Employee Pay Stubs Online Free',
         'reading_time_minutes' => 6,
@@ -286,6 +286,18 @@ MD,
 To **create pay stubs for employees**, collect verified hours or monthly salary figures, calculate exact gross pay and tax withholdings using official payroll tables or your accountant, enter each earnings and deduction line into a clean template with Year-to-Date totals, and archive every payroll statement securely. Small employers and freelancers paying staff can format single-period PDF statements anytime using Formnexa's [free paystub generator](/paystub-generator).
 
 ## How to Create Payroll Records
+
+### What should an employee payroll record include?
+
+At minimum, keep the employee identifier, pay-period dates, payment date, currency, gross earnings, each deduction and its basis, net pay, and payment confirmation. Keep timesheets and approvals that support the figures with the register. Requirements and retention periods depend on location, so check applicable labor and tax authority rules.
+
+### How do you create payroll records step by step?
+
+1. Confirm the employee classification, agreed pay rate, and pay-period dates.
+2. Gather approved hours, leave, salary, allowances, and bonuses for that period.
+3. Calculate gross wages, then apply deductions using current official guidance or reviewed payroll calculations. Do not guess tax rates.
+4. Subtract deductions from gross pay to calculate net pay, then reconcile it to the payment sent.
+5. Update year-to-date totals, issue the employee statement, and securely retain the register and supporting records.
 
 [Download the blank Excel payroll register (.xlsx)](/samples/payroll-register.xlsx). Use one row per employee per pay period. Enter the employee ID, period dates, payment date, currency, gross pay and total deductions. The register calculates net pay when both amounts are filled in. Enter zero for a period with no deductions.
 

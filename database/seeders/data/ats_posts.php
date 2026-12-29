@@ -7,8 +7,8 @@ return [
         'category' => 'resumes',
         'category_label' => 'Resumes & ATS',
         'focus_keyword' => 'what is a good ats score',
-        'meta_title' => 'ATS Resume Score Explained: What Is a Good Score?',
-        'meta_description' => 'Find out what a good ATS resume score is, what checkers measure, why scores vary between tools, and how to improve yours free.',
+        'meta_title' => 'What Is a Good ATS Resume Score? What the Number Means',
+        'meta_description' => 'A good ATS score is a useful checklist, not a hiring guarantee. Learn what resume checkers measure, why scores differ, and how to improve yours.',
         'featured_tool_route' => 'resume.checker',
         'featured_tool_label' => 'Check Your ATS Score Free (No Sign-Up)',
         'reading_time_minutes' => 6,
@@ -17,6 +17,10 @@ return [
         'published_at' => now()->subHours(1),
         'content' => <<<'MD'
 A strong **ATS resume score** is typically **80 or above out of 100**, which indicates that your contact details, standard section headings, action-oriented bullet points, and target job keywords can be read cleanly by automated hiring software. You can check where your current draft stands right now with Formnexa's [free ATS resume checker](/ats-resume-checker) without creating an account.
+
+### What is a good ATS score?
+
+There is no universal passing score: each resume checker uses its own criteria, and employers' applicant tracking systems do not all grade resumes with one shared number. Treat around 80 or higher in a diagnostic checker as a prompt to review the document, not a promise of an interview. Check that contact details and section headings parse correctly, then match relevant skills to the job description truthfully.
 
 Understanding what that number actually measures—and what it does not guarantee—helps you spend time fixing structural issues that matter to recruiters instead of chasing a mythical 100% score.
 
